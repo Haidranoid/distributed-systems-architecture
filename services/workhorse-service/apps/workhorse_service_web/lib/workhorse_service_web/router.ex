@@ -5,7 +5,7 @@ defmodule WorkhorseServiceWeb.Router do
     plug :accepts, ["json"]
   end
 
-  scope "/api/v1/workhorse-service", WorkhorseServiceWeb do
+  scope "/api/v1", WorkhorseServiceWeb do
     pipe_through :api
 
     resources "/jobs", JobController, only: [:index, :show, :create]
@@ -20,7 +20,7 @@ defmodule WorkhorseServiceWeb.Router do
     # as long as you are also using SSL (which you should anyway).
     import Phoenix.LiveDashboard.Router
 
-    scope "/api/v1/workhorse-service/dev" do
+    scope "/api/v1/dev" do
       pipe_through [:fetch_session, :protect_from_forgery]
 
       live_dashboard "/dashboard", metrics: WorkhorseServiceWeb.Telemetry
