@@ -1,8 +1,8 @@
-using PostsService.DTOs;
+using PostsService.DTOs.Requests;
+using PostsService.DTOs.Responses;
 using PostsService.Mappers;
 using PostsService.Models;
 using PostsService.Repositories;
-using PostsService.Requests;
 
 namespace PostsService.Services;
 
@@ -15,24 +15,24 @@ public class PostService : IPostService
         _repository = repository;
     }
 
-    public async Task<IEnumerable<PostDto>> GetAllAsync()
+    public async Task<IEnumerable<PostResponse>> GetAllAsync()
     {
         var posts = await _repository.GetAllAsync();
 
-        return PostMapper.ToDto(posts);
+        return PostMapper.ToPostResponse(posts);
     }
 
-    public async Task<PostDto?> GetByIdAsync(long id)
+    public async Task<PostResponse?> GetByIdAsync(long id)
     {
         var post = await _repository.GetByIdAsync(id);
 
         if (post is null)
             return null;
 
-        return PostMapper.ToDto(post);
+        return PostMapper.ToPostResponse(post);
     }
 
-    public async Task<PostDto> CreateAsync(CreatePostRequest createPostRequest)
+    public async Task<PostResponse> CreateAsync(CreatePostRequest createPostRequest)
     {
         var postToCreate = new Post
         {
@@ -42,10 +42,10 @@ public class PostService : IPostService
 
         await _repository.CreateAsync(postToCreate);
 
-        return PostMapper.ToDto(postToCreate);
+        return PostMapper.ToPostResponse(postToCreate);
     }
 
-    public async Task<PostDto?> UpdateAsync(long id, UpdatePostRequest updatePostRequest)
+    public async Task<PostResponse?> UpdateAsync(long id, UpdatePostRequest updatePostRequest)
     {
         var postToUpdate = await _repository.GetByIdAsync(id);
 
@@ -62,7 +62,7 @@ public class PostService : IPostService
 
         await _repository.UpdateAsync(postToUpdate);
 
-        return PostMapper.ToDto(postToUpdate);
+        return PostMapper.ToPostResponse(postToUpdate);
     }
 
     public async Task<bool> DeleteAsync(long id)

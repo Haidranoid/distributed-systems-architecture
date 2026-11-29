@@ -1,6 +1,6 @@
-namespace PostsService.DTOs;
+namespace PostsService.DTOs.Responses;
 
-public class PostDto
+public class PostResponse
 {
     public long Id { get; set; }
     public string Title { get; set; } = string.Empty;

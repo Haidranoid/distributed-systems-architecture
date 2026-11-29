@@ -1,4 +1,4 @@
-using PostsService.Requests;
+using PostsService.DTOs.Requests;
 using PostsService.Services;
 using Microsoft.AspNetCore.Mvc;
 

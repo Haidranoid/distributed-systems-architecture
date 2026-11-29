@@ -1,13 +1,13 @@
-using PostsService.DTOs;
+using PostsService.DTOs.Responses;
 using PostsService.Models;
 
 namespace PostsService.Mappers;
 
 public static class PostMapper
 {
-    public static PostDto ToDto(Post post)
+    public static PostResponse ToPostResponse(Post post)
     {
-        return new PostDto
+        return new PostResponse
         {
             Id = post.Id,
             Title = post.Title,
@@ -15,8 +15,8 @@ public static class PostMapper
         };
     }
 
-    public static IEnumerable<PostDto> ToDto(IEnumerable<Post> posts)
+    public static IEnumerable<PostResponse> ToPostResponse(IEnumerable<Post> posts)
     {
-        return posts.Select(ToDto);
+        return posts.Select(ToPostResponse);
     }
 }

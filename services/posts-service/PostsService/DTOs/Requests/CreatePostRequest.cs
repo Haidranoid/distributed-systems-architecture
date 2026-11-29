@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace PostsService.Requests;
+namespace PostsService.DTOs.Requests;
 
 public class CreatePostRequest
 {
