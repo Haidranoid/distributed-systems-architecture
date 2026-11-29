@@ -51,7 +51,7 @@ defmodule WorkhorseServiceJobs.Jobs do
   """
   def create_job(attrs) do
     %Job{}
-    |> Job.changeset(attrs)
+    |> Job.create_changeset(attrs)
     |> Repo.insert()
   end
 
@@ -69,7 +69,7 @@ defmodule WorkhorseServiceJobs.Jobs do
   """
   def update_job(%Job{} = job, attrs) do
     job
-    |> Job.changeset(attrs)
+    |> Job.update_changeset(attrs)
     |> Repo.update()
   end
 

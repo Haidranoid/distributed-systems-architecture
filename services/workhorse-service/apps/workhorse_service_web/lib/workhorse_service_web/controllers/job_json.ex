@@ -1,6 +1,6 @@
 defmodule WorkhorseServiceWeb.JobJSON do
   alias WorkhorseServiceJobs.Jobs.Job
-  alias WorkhorseServiceWeb.Responses.Jobs.JobResponse
+  # alias WorkhorseServiceWeb.Responses.Jobs.JobResponse
 
   @doc """
   Renders a list of jobs.
@@ -13,7 +13,7 @@ defmodule WorkhorseServiceWeb.JobJSON do
   Renders a single job.
   """
   def show(%{job: job}) do
-    %{data: JobResponse.to_response(job)}
+    %{data: data(job)}
   end
 
   defp data(%Job{} = job) do

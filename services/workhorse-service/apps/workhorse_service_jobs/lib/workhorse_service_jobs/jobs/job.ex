@@ -13,11 +13,23 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
   end
 
   @doc false
-  def changeset(job, attrs \\ %{}) do
+  def changeset(job, attrs) do
     job
     |> cast(attrs, [:name, :status, :scheduled_at, :started_at, :completed_at])
-    |> validate_required([:name, :status])
+    |> validate_required([:name, :status, :scheduled_at, :started_at, :completed_at])
+  end
 
-    # |> validate_required([:name, :status, :scheduled_at, :started_at, :completed_at])
+  # CREATE 
+  def create_changeset(job, attrs) do
+    job
+    |> cast(attrs, [:name, :status])
+    |> validate_required([:name, :status])
+  end
+
+  # UPDATE 
+  def update_changeset(job, attrs) do
+    job
+    |> cast(attrs, [:name, :status, :scheduled_at])
+    |> validate_required([:name, :status])
   end
 end
