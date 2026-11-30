@@ -1,4 +1,4 @@
-package org.dsa.shared.core.utils;
+package org.dsa.shared.starter.utils;
 
 import lombok.Getter;
 import org.springframework.security.oauth2.core.OAuth2TokenValidator;

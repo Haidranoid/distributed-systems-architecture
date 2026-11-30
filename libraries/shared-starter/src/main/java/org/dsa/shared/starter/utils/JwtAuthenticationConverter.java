@@ -1,4 +1,4 @@
-package org.dsa.shared.core.utils;
+package org.dsa.shared.starter.utils;
 
 import lombok.NonNull;
 import org.springframework.core.convert.converter.Converter;

@@ -1,4 +1,4 @@
-package org.dsa.shared.core.messaging.producers;
+package org.dsa.shared.starter.producers;
 
 import lombok.RequiredArgsConstructor;
 import org.dsa.shared.core.messaging.contracts.KafkaEvent;
