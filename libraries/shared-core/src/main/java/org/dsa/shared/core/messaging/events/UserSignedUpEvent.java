@@ -4,4 +4,5 @@ import lombok.Builder;
 
 @Builder
 public record UserSignedUpEvent(Long accountId, String username, String email)
-    implements AuthEvent {}
+    implements AuthEvent {
+}

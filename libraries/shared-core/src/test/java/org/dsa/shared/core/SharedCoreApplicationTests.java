@@ -5,5 +5,6 @@ import org.junit.jupiter.api.Test;
 class SharedCoreApplicationTests {
 
   @Test
-  void contextLoads() {}
+  void contextLoads() {
+  }
 }

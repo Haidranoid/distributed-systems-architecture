@@ -4,4 +4,5 @@ import lombok.Builder;
 
 @Builder
 public record AccountUpdatedEvent(Long accountId, String username, String email)
-    implements AccountEvent {}
+    implements AccountEvent {
+}

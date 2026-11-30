@@ -1,4 +1,4 @@
-package org.dsa.shared.core.constants;
+package org.dsa.shared.starter.constants;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

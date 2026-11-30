@@ -1,8 +1,9 @@
 package org.dsa.shared.core.error;
 
-import java.time.LocalDateTime;
 import lombok.Builder;
 import lombok.Data;
+
+import java.time.LocalDateTime;
 
 @Data
 @Builder

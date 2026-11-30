@@ -1,7 +1,8 @@
 plugins {
     id 'java-library'
-    id 'io.freefair.lombok' version '9.8.3'
     id 'maven-publish'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'io.freefair.lombok' version '9.8.3'
 }
 
 group = 'org.dsa.shared'
@@ -69,14 +70,15 @@ ext {
     set('springBootVersion', "4.2.0")
 }
 
-dependencies {
-    implementation platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+    }
+}
 
+dependencies {
     api 'io.jsonwebtoken:jjwt-api:0.13.0'
-    implementation 'org.springframework.security:spring-security-core'
-    implementation 'org.springframework.kafka:spring-kafka'
-    implementation 'org.springframework:spring-web'
-    implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-resource-server'
+    implementation 'org.springframework:spring-web:7.1.0'
     runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.13.0'
     runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.13.0'
 

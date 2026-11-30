@@ -1,14 +1,15 @@
-package org.dsa.shared.core.utils;
+package org.dsa.shared.starter.utils;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.SignatureAlgorithm;
+import lombok.Getter;
+
 import java.security.KeyFactory;
 import java.security.PrivateKey;
 import java.security.PublicKey;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
 import java.util.Base64;
-import lombok.Getter;
 
 @Getter
 public class AlgorithmKeyPair {

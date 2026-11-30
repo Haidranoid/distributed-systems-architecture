@@ -4,4 +4,5 @@ import lombok.Builder;
 
 @Builder
 public record UserLoggedOutEvent(Long accountId, String username, String email)
-    implements AuthEvent {}
+    implements AuthEvent {
+}

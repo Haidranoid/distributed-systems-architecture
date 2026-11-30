@@ -1,7 +1,8 @@
-package org.dsa.shared.core.properties;
+package org.dsa.shared.starter.properties;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.util.List;
-import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "application.security.jwt")
 public record JwtProperties(
@@ -11,4 +12,5 @@ public record JwtProperties(
     Long accessTokenExpiration,
     Long refreshTokenExpiration,
     String issuer,
-    List<String> audience) {}
+    List<String> audience) {
+}

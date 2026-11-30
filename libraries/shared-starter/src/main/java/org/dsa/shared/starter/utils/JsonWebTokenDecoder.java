@@ -1,12 +1,13 @@
 package org.dsa.shared.core.utils;
 
-import java.security.PublicKey;
-import java.security.interfaces.RSAPublicKey;
 import lombok.Getter;
 import org.springframework.security.oauth2.core.OAuth2TokenValidator;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
+
+import java.security.PublicKey;
+import java.security.interfaces.RSAPublicKey;
 
 @Getter
 public class JsonWebTokenDecoder {
