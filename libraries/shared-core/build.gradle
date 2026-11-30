@@ -66,19 +66,21 @@ publishing {
     }
 }
 
+/*
 ext {
     set('springBootVersion', "4.2.0")
 }
+*/
 
 dependencyManagement {
     imports {
-        mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+        mavenBom "org.springframework.boot:spring-boot-dependencies:${"4.2.0"}"
     }
 }
 
 dependencies {
     api 'io.jsonwebtoken:jjwt-api:0.13.0'
-    implementation 'org.springframework:spring-web:7.1.0'
+    implementation 'org.springframework:spring-web'
     runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.13.0'
     runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.13.0'
 
