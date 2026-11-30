@@ -13,7 +13,7 @@ plugins {
     id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
     id 'io.freefair.lombok' version '9.8.3'
-    id 'org.dsa.shared.shared-plugin' version '1.0.0'
+    id 'org.dsa.shared.shared-plugin' version '2.0.0'
 }
 
 //apply plugin: 'org.dsa.shared.shared-plugin'
@@ -110,17 +110,19 @@ snapshots {
 ext {
     set('springBootVersion', "4.2.0")
     set('springCloudVersion', "2026.0.0")
+    set('googleGuavaVersion', "33.8.0-jre")
 }
 
 dependencyManagement {
     imports {
         mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
         mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+        mavenBom "com.google.guava:guava-bom:${"33.8.0-jre"}"
     }
 }
 
 dependencies {
-    implementation 'org.dsa.shared:shared-starter:2.0.0'
+    implementation 'org.dsa.shared:shared-starter-web:2.0.0'
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0'
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
@@ -140,7 +142,7 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
     //jvmArgs "-javaagent:${configurations.testRuntimeClasspath.find { it.name.contains('mockito-core') }}", '-Xshare:off'
-    jvmArgs "-javaagent:${configurations.testRuntimeClasspath.find { it.name.contains('mockito-core') }.absolutePath}"
+    //jvmArgs "-javaagent:${configurations.testRuntimeClasspath.find { it.name.contains('mockito-core') }.absolutePath}"
 }
 
 test {

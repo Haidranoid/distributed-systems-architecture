@@ -4,8 +4,8 @@ import org.dsa.services.authenticationservice.controller.AuthenticationControlle
 import org.dsa.services.authenticationservice.controller.advice.GlobalControllerAdvice;
 import org.dsa.services.authenticationservice.fixture.AuthenticationDtoFixtures;
 import org.dsa.services.authenticationservice.service.AuthenticationService;
-import org.dsa.shared.core.constants.Role;
 import org.dsa.shared.core.exception.InvalidCredentialsException;
+import org.dsa.shared.starter.constants.Role;
 import org.dsa.shared.starter.test.annotations.WebSliceEnvironment;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

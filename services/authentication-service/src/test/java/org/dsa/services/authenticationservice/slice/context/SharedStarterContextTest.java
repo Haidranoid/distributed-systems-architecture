@@ -1,9 +1,10 @@
 package org.dsa.services.authenticationservice.slice.context;
 
-import org.dsa.shared.core.utils.AlgorithmKeyPair;
-import org.dsa.shared.core.utils.JsonWebTokenDecoder;
-import org.dsa.shared.core.utils.JwtAuthenticationConverter;
-import org.dsa.shared.starter.autoconfig.SecurityAutoConfig;
+
+import org.dsa.shared.starter.utils.AlgorithmKeyPair;
+import org.dsa.shared.starter.utils.JsonWebTokenDecoder;
+import org.dsa.shared.starter.utils.JwtAuthenticationConverter;
+import org.dsa.shared.starterweb.autoconfig.SecurityAutoConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.ConfigDataApplicationContextInitializer;
