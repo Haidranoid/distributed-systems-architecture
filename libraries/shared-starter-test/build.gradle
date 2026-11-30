@@ -97,7 +97,7 @@ publishing {
 ext {
     set('jUnitVersion', "5.14.4")
     set('mockitoVersion', "5.20.0")
-    set('springBootVersion', "4.1.1")
+    set('springBootVersion', "4.2.0")
     set('testContainersVersion', "1.21.4")
 }
 

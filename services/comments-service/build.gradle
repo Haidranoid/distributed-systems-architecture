@@ -2,7 +2,7 @@ plugins {
     id 'java'
     id 'maven-publish'
     id 'jacoco'
-    id 'org.springframework.boot' version '4.2.0-RC2'
+    id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
     id 'io.freefair.lombok' version '9.8.3'
     id 'org.dsa.shared.shared-plugin' version '1.0.0'
@@ -89,7 +89,7 @@ configurations {
 
 ext {
     set('googleGuavaVersion', "33.8.0-jre")
-    set('springCloudVersion', "2026.0.0-RC2")
+    set('springCloudVersion', "2026.0.0")
     set('springOpenApiVersion', "3.2.0")
     set('springReactorVersion', "2025.0.8")
     set('springSecurityVersion', "7.1.2")

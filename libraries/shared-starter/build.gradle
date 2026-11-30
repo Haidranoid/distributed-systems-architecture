@@ -94,7 +94,7 @@ publishing {
 }
 
 ext {
-    set('springBootVersion', "4.1.1")
+    set('springBootVersion', "4.2.0")
     set('googleGuavaVersion', "33.7.2-jre")
 }
 
