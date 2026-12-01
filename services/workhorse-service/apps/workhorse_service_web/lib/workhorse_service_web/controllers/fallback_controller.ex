@@ -13,4 +13,12 @@ defmodule WorkhorseServiceWeb.FallbackController do
     |> put_view(html: WorkhorseServiceWeb.ErrorHTML, json: WorkhorseServiceWeb.ErrorJSON)
     |> render(:"404")
   end
+
+  # TODO: check this
+  # def call(conn, {:error, %Ecto.Changeset{} = changeset}) do
+  #  conn
+  #  |> put_status(:unprocessable_entity)
+  #  |> put_view(json: WorkhorseServiceWeb.ChangesetJSON)
+  #  |> render(:error, changeset: changeset)
+  # end
 end

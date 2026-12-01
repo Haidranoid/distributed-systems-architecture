@@ -4,7 +4,7 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
 
   schema "jobs" do
     field(:name, :string)
-    field(:status, :string)
+    field(:status, :string, default: "pending")
     field(:scheduled_at, :utc_datetime)
     field(:started_at, :utc_datetime)
     field(:completed_at, :utc_datetime)
@@ -22,14 +22,14 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
   # CREATE 
   def create_changeset(job, attrs) do
     job
-    |> cast(attrs, [:name, :status])
-    |> validate_required([:name, :status])
+    |> cast(attrs, [:name])
+    |> validate_required([:name])
   end
 
   # UPDATE 
   def update_changeset(job, attrs) do
     job
-    |> cast(attrs, [:name, :status, :scheduled_at])
+    |> cast(attrs, [:name, :status])
     |> validate_required([:name, :status])
   end
 end

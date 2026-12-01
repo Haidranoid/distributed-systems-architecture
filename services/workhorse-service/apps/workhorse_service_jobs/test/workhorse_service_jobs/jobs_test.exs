@@ -8,7 +8,13 @@ defmodule WorkhorseServiceJobs.JobsTest do
 
     import WorkhorseServiceJobs.JobsFixtures
 
-    @invalid_attrs %{name: nil, status: nil, started_at: nil, scheduled_at: nil, completed_at: nil}
+    @invalid_attrs %{
+      name: nil,
+      status: nil,
+      started_at: nil,
+      scheduled_at: nil,
+      completed_at: nil
+    }
 
     test "list_jobs/0 returns all jobs" do
       job = job_fixture()
@@ -21,7 +27,13 @@ defmodule WorkhorseServiceJobs.JobsTest do
     end
 
     test "create_job/1 with valid data creates a job" do
-      valid_attrs = %{name: "some name", status: "some status", started_at: ~U[2026-11-21 19:22:00Z], scheduled_at: ~U[2026-11-21 19:22:00Z], completed_at: ~U[2026-11-21 19:22:00Z]}
+      valid_attrs = %{
+        name: "some name",
+        status: "some status",
+        started_at: ~U[2026-11-21 19:22:00Z],
+        scheduled_at: ~U[2026-11-21 19:22:00Z],
+        completed_at: ~U[2026-11-21 19:22:00Z]
+      }
 
       assert {:ok, %Job{} = job} = Jobs.create_job(valid_attrs)
       assert job.name == "some name"
@@ -37,7 +49,14 @@ defmodule WorkhorseServiceJobs.JobsTest do
 
     test "update_job/2 with valid data updates the job" do
       job = job_fixture()
-      update_attrs = %{name: "some updated name", status: "some updated status", started_at: ~U[2026-11-22 19:22:00Z], scheduled_at: ~U[2026-11-22 19:22:00Z], completed_at: ~U[2026-11-22 19:22:00Z]}
+
+      update_attrs = %{
+        name: "some updated name",
+        status: "some updated status",
+        started_at: ~U[2026-11-22 19:22:00Z],
+        scheduled_at: ~U[2026-11-22 19:22:00Z],
+        completed_at: ~U[2026-11-22 19:22:00Z]
+      }
 
       assert {:ok, %Job{} = job} = Jobs.update_job(job, update_attrs)
       assert job.name == "some updated name"
