@@ -9,6 +9,8 @@ import org.springframework.stereotype.Service;
 import java.util.Date;
 import java.util.Map;
 
+
+// TODO: use "user_id" as subject (sub) when signing and all related flow of JWTs
 @Service
 @RequiredArgsConstructor
 public class JwtSignerService {
