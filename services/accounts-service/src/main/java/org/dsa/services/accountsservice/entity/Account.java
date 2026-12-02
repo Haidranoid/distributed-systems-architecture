@@ -3,7 +3,7 @@ package org.dsa.services.accountsservice.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
-import org.dsa.shared.core.constants.Role;
+import org.dsa.shared.starter.constants.Role;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 

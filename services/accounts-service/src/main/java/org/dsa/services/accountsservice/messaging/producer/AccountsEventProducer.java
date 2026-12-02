@@ -3,7 +3,7 @@ package org.dsa.services.accountsservice.messaging.producer;
 import org.dsa.shared.core.messaging.contracts.KafkaEvent;
 import org.dsa.shared.core.messaging.contracts.KafkaProducerTopic;
 import org.dsa.shared.core.messaging.events.AccountEvent;
-import org.dsa.shared.core.messaging.producers.KafkaEventPublisher;
+import org.dsa.shared.starter.producers.KafkaEventPublisher;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
