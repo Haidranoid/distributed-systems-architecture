@@ -59,17 +59,19 @@ repositories {
 ext {
     set('springBootVersion', "4.2.0")
     set('springCloudVersion', "2026.0.0")
+    set('googleGuavaVersion', "33.8.0-jre")
 }
 
 dependencyManagement {
     imports {
         mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
         mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+        mavenBom "com.google.guava:guava-bom:${"33.8.0-jre"}"
     }
 }
 
 dependencies {
-    implementation 'org.dsa.shared:shared-starter:2.0.0'
+    implementation 'org.dsa.shared:shared-starter-web:2.0.0'
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.cloud:spring-cloud-starter-config'
@@ -85,7 +87,7 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
     //jvmArgs "-javaagent:${configurations.testRuntimeClasspath.find { it.name.contains('mockito-core') }}", '-Xshare:off'
-    jvmArgs "-javaagent:${configurations.testRuntimeClasspath.find { it.name.contains('mockito-core') }.absolutePath}"
+    //jvmArgs "-javaagent:${configurations.testRuntimeClasspath.find { it.name.contains('mockito-core') }.absolutePath}"
 }
 
 test {

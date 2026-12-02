@@ -5,8 +5,8 @@ import static org.springframework.security.config.http.SessionCreationPolicy.STA
 import lombok.RequiredArgsConstructor;
 import org.dsa.services.apigateway.handler.CustomAccessDeniedHandler;
 import org.dsa.services.apigateway.handler.CustomAuthenticationEntryPoint;
-import org.dsa.shared.core.utils.JsonWebTokenDecoder;
-import org.dsa.shared.core.utils.JwtAuthenticationConverter;
+import org.dsa.shared.starter.utils.JsonWebTokenDecoder;
+import org.dsa.shared.starter.utils.JwtAuthenticationConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
