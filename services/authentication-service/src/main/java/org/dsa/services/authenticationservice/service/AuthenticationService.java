@@ -9,7 +9,7 @@ import org.dsa.services.authenticationservice.dto.response.AccountResponse;
 import org.dsa.services.authenticationservice.dto.response.AuthenticationResponse;
 import org.dsa.services.authenticationservice.entity.Token;
 import org.dsa.services.authenticationservice.mapper.AuthenticationMapper;
-import org.dsa.services.authenticationservice.messaging.producer.AuthEventProducer;
+//import org.dsa.services.authenticationservice.messaging.producer.AuthEventProducer;
 import org.dsa.services.authenticationservice.properties.Endpoints;
 import org.dsa.services.authenticationservice.repository.TokenRepository;
 
@@ -38,7 +38,7 @@ public class AuthenticationService {
   private final Endpoints endpoints;
   private final TokenRepository tokenRepository;
   private final AuthenticationMapper authMapper;
-  private final AuthEventProducer authEventProducer;
+  //private final AuthEventProducer authEventProducer;
 
   public AuthenticationResponse login(LoginRequest loginRequest) {
     var accountAuthenticated =
@@ -69,13 +69,13 @@ public class AuthenticationService {
     var authResponseDto =
         authMapper.mapToAuthResponseDto(accountAuthenticated, accessToken, refreshToken);
 
-    authEventProducer.publish(
+    /*authEventProducer.publish(
         UserLoggedInEvent.builder()
             .accountId(accountAuthenticated.id())
             .username(accountAuthenticated.username())
             .email(accountAuthenticated.email())
             .build());
-
+*/
     return authResponseDto;
   }
 
@@ -96,13 +96,14 @@ public class AuthenticationService {
 
     var authResponseDto = authMapper.mapToAuthResponseDto(accountCreated, accessToken, refreshToken);
 
+    /*
     authEventProducer.publish(
         UserSignedUpEvent.builder()
             .accountId(accountCreated.id())
             .username(accountCreated.username())
             .email(accountCreated.email())
             .build());
-
+*/
     return authResponseDto;
   }
 
