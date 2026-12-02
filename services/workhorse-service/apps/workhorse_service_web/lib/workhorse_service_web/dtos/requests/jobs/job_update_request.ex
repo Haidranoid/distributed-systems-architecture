@@ -1,4 +1,4 @@
-defmodule WorkhorseServiceWeb.Requests.Jobs.JobCreateRequest do
+defmodule WorkhorseServiceWeb.Dtos.Requests.Jobs.JobUpdateRequest do
   use Ecto.Schema
   import Ecto.Changeset
 
@@ -12,7 +12,6 @@ defmodule WorkhorseServiceWeb.Requests.Jobs.JobCreateRequest do
   def changeset(request, attrs \\ %{}) do
     request
     |> cast(attrs, [:name, :scheduled_at])
-    |> validate_required([:name])
     |> validate_length(:name, min: 3, max: 100)
   end
 end
