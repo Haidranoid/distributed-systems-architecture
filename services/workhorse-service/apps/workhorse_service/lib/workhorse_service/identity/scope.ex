@@ -5,7 +5,6 @@ defmodule WorkhorseService.Identity.Scope do
 
   defstruct [
     :username,
-    :email,
     :role,
     permissions: []
   ]
