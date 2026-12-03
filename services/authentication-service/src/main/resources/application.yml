@@ -51,3 +51,4 @@ application:
         - audit-service
         - media-generation-service
         - posts-service
+        - workhorse-service
