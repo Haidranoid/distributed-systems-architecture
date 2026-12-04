@@ -1,12 +1,20 @@
 defmodule WorkhorseServiceWeb.Router do
   use WorkhorseServiceWeb, :router
 
+  alias WorkhorseServiceWeb.Plugs
+
   pipeline :api do
     plug :accepts, ["json"]
   end
 
+  pipeline :authenticated_api do
+    plug :accepts, ["json"]
+    plug Plugs.Authenticate
+    plug Plugs.LoadScope
+  end
+
   scope "/api/v1", WorkhorseServiceWeb do
-    pipe_through :api
+    pipe_through :authenticated_api
 
     resources "/jobs", JobController, only: [:index, :show, :create]
   end
