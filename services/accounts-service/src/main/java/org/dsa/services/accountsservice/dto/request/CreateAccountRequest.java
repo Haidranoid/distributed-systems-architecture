@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
-import org.dsa.shared.starter.constants.Role;
+import org.dsa.shared.core.contracts.Roles;
 import org.jspecify.annotations.NonNull;
 
 @Builder
@@ -15,7 +15,7 @@ public record CreateAccountRequest(
     @NotBlank String lastName,
     @NotBlank @Email String email,
     @NotBlank String password,
-    @NotNull Role role) {
+    @NotNull Roles roles) {
   @Override
   public @NonNull String toString() {
     return MoreObjects.toStringHelper(this)
@@ -24,7 +24,7 @@ public record CreateAccountRequest(
         .add("lastName", lastName)
         .add("email", email)
         .add("password", "[PROTECTED]")
-        .add("role", role)
+        .add("roles", roles)
         .toString();
   }
 }

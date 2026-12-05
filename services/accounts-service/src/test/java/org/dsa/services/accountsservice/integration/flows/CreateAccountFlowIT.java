@@ -2,7 +2,7 @@ package org.dsa.services.accountsservice.integration.flows;
 
 import org.dsa.services.accountsservice.dto.response.AccountResponse;
 import org.dsa.services.accountsservice.fixture.AccountDtoFixtures;
-import org.dsa.shared.starter.test.integration.SpringBootIntegrationTest;
+import org.dsa.shared.starterwebtest.integration.SpringBootIntegrationTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;

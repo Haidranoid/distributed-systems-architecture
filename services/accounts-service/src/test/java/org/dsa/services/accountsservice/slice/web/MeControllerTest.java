@@ -4,8 +4,8 @@ import org.dsa.services.accountsservice.controller.MeController;
 import org.dsa.services.accountsservice.controller.advice.GlobalControllerAdvice;
 import org.dsa.services.accountsservice.fixture.AccountDtoFixtures;
 import org.dsa.services.accountsservice.service.MeService;
-import org.dsa.shared.core.constants.Role;
-import org.dsa.shared.starter.test.annotations.WebSliceEnvironment;
+import org.dsa.shared.core.contracts.Roles;
+import org.dsa.shared.starterwebtest.annotations.WebSliceEnvironment;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,7 +44,7 @@ public class MeControllerTest {
         .andExpect(status().isAccepted())
         .andExpect(jsonPath("$.id").value(1L))
         .andExpect(jsonPath("$.username").value("ronald"))
-        .andExpect(jsonPath("$.role").value(Role.USER.name()));
+        .andExpect(jsonPath("$.roles").value(Roles.USER.name()));
   }
 
   @Test

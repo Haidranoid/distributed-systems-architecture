@@ -2,7 +2,7 @@ package org.dsa.services.accountsservice.factory;
 
 import net.datafaker.Faker;
 import org.dsa.services.accountsservice.entity.Account;
-import org.dsa.shared.core.constants.Role;
+import org.dsa.shared.core.contracts.Roles;
 
 public class AccountTestDataFactory {
 
@@ -16,7 +16,7 @@ public class AccountTestDataFactory {
         .password(faker.credentials().password())
         .firstName(faker.name().firstName())
         .lastName(faker.name().lastName())
-        .role(Role.USER)
+        .roles(Roles.USER)
         .build();
   }
 }

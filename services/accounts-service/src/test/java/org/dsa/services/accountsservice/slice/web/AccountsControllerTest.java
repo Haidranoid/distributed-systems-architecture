@@ -5,7 +5,7 @@ import org.dsa.services.accountsservice.controller.advice.GlobalControllerAdvice
 import org.dsa.services.accountsservice.fixture.AccountDtoFixtures;
 import org.dsa.services.accountsservice.service.AccountService;
 import org.dsa.shared.core.exception.AccountNotFoundException;
-import org.dsa.shared.starter.test.annotations.WebSliceEnvironment;
+import org.dsa.shared.starterwebtest.annotations.WebSliceEnvironment;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -34,7 +34,7 @@ public class AccountsControllerTest {
   @MockitoBean
   private AccountService accountService;
 
-  // @WithMockUser(Role = "ADMIN")
+  // @WithMockUser(Roles = "ADMIN")
   @Test
   @DisplayName("GET /api/v1/accounts returns 200 when accounts list is not empty")
   public void getAllAccounts_whenAccountsIsNotEmpty_shouldReturn200() throws Exception {

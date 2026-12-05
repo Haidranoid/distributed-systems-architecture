@@ -6,7 +6,7 @@ import org.dsa.services.accountsservice.entity.Account;
 import org.dsa.services.accountsservice.fixture.AccountDtoFixtures;
 import org.dsa.services.accountsservice.fixture.AccountFixtures;
 import org.dsa.services.accountsservice.mapper.AccountMapper;
-import org.dsa.shared.core.constants.Role;
+import org.dsa.shared.core.contracts.Roles;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -26,7 +26,7 @@ public class AccountMapperTest {
     assertThat(account.getLastName()).isEqualTo("Rogers");
     assertThat(account.getEmail()).isEqualTo("admin@email.com");
     assertThat(account.getPassword()).isEqualTo("<PASSWORD>");
-    assertThat(account.getRole()).isEqualTo(Role.ADMIN);
+    assertThat(account.getRoles()).isEqualTo(Roles.ADMIN);
   }
 
   @Test
@@ -40,6 +40,6 @@ public class AccountMapperTest {
     assertThat(dto.firstName()).isEqualTo("Steve");
     assertThat(dto.lastName()).isEqualTo("Rogers");
     assertThat(dto.email()).isEqualTo("admin@email.com");
-    assertThat(dto.role()).isEqualTo(Role.ADMIN);
+    assertThat(dto.roles()).isEqualTo(Roles.ADMIN);
   }
 }

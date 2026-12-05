@@ -5,7 +5,7 @@ import org.dsa.services.accountsservice.dto.request.UpdateAccountPasswordRequest
 import org.dsa.services.accountsservice.dto.request.UpdateAccountRequest;
 import org.dsa.services.accountsservice.dto.request.VerifyAccountCredentialsRequest;
 import org.dsa.services.accountsservice.dto.response.AccountResponse;
-import org.dsa.shared.core.constants.Role;
+import org.dsa.shared.core.contracts.Roles;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -20,7 +20,7 @@ public class AccountDtoFixtures {
         .email("ronald@email.com")
         .firstName("Ronald")
         .lastName("Flag")
-        .role(Role.USER)
+        .roles(Roles.USER)
         .build();
   }
 
@@ -31,7 +31,7 @@ public class AccountDtoFixtures {
         .email("ronald@email.com")
         .firstName("Ronald")
         .lastName("Flag")
-        .role(Role.USER)
+        .roles(Roles.USER)
         .build();
   }
 
@@ -46,7 +46,7 @@ public class AccountDtoFixtures {
         .email("admin@email.com")
         .firstName("Steve")
         .lastName("Rogers")
-        .role(Role.ADMIN)
+        .roles(Roles.ADMIN)
         .build();
   }
 
@@ -57,7 +57,7 @@ public class AccountDtoFixtures {
         .lastName("Rogers")
         .email("admin@email.com")
         .password("<PASSWORD>")
-        .role(Role.ADMIN)
+        .roles(Roles.ADMIN)
         .build();
   }
 
@@ -75,7 +75,7 @@ public class AccountDtoFixtures {
         .lastName("Widow")
         .email("manager@email.com")
         .password("<PASSWORD>")
-        .role(Role.MANAGER)
+        .roles(Roles.MANAGER)
         .build();
   }
 
@@ -85,7 +85,7 @@ public class AccountDtoFixtures {
         .lastName("Rogers")
         .email("manager@email.com")
         // .password("<PASSWORD>")
-        .role(Role.ADMIN)
+        .roles(Roles.ADMIN)
         .build();
   }
 
@@ -96,7 +96,7 @@ public class AccountDtoFixtures {
         .firstName("Steve")
         .lastName("Rogers")
         .email("manager@email.com")
-        .role(Role.ADMIN)
+        .roles(Roles.ADMIN)
         .build();
   }
 

@@ -142,7 +142,7 @@ dependencies {
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
     runtimeOnly 'org.postgresql:postgresql'
 
-    testImplementation 'org.dsa.shared:shared-starter-test:2.0.0'
+    testImplementation 'org.dsa.shared:shared-starter-web-test:2.0.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

@@ -1,7 +1,7 @@
 package org.dsa.services.accountsservice.fixture;
 
 import org.dsa.services.accountsservice.entity.Account;
-import org.dsa.shared.core.constants.Role;
+import org.dsa.shared.core.contracts.Roles;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +17,7 @@ public class AccountFixtures {
         .lastName("Flag")
         .email("ronald@email.com")
         .password("<PASSWORD>")
-        .role(Role.USER)
+        .roles(Roles.USER)
         .build();
   }
 
@@ -32,7 +32,7 @@ public class AccountFixtures {
         .lastName("Rogers")
         .email("admin@email.com")
         .password("<PASSWORD>")
-        .role(Role.ADMIN)
+        .roles(Roles.ADMIN)
         .build();
   }
 
@@ -43,7 +43,7 @@ public class AccountFixtures {
         .lastName("Widow")
         .email("manager@email.com")
         .password("<PASSWORD>")
-        .role(Role.MANAGER)
+        .roles(Roles.MANAGER)
         .build();
   }
 
@@ -55,7 +55,7 @@ public class AccountFixtures {
         .lastName("Rogers")
         .email("admin@email.com")
         .password("<PASSWORD>")
-        .role(Role.ADMIN)
+        .roles(Roles.ADMIN)
         .enabled(true)
         .build();
   }
@@ -68,7 +68,7 @@ public class AccountFixtures {
         .lastName("Widow")
         .email("manager@email.com")
         .password("<PASSWORD>")
-        .role(Role.MANAGER)
+        .roles(Roles.MANAGER)
         .enabled(true)
         .build();
   }
@@ -81,7 +81,7 @@ public class AccountFixtures {
             .password("<PASSWORD>")
             .firstName("Steve")
             .lastName("Rogers")
-            .role(Role.ADMIN)
+            .roles(Roles.ADMIN)
             .build());
   }
 

@@ -3,7 +3,7 @@ package org.dsa.services.accountsservice.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
-import org.dsa.shared.starter.constants.Role;
+import org.dsa.shared.core.contracts.Roles;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -42,7 +42,7 @@ public class Account implements UserDetails {
 
   @NonNull
   @Enumerated(EnumType.STRING)
-  private Role role;
+  private Roles roles;
 
   @Builder.Default
   private boolean enabled = true;
@@ -55,7 +55,7 @@ public class Account implements UserDetails {
 
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
-    return role.getAuthorities();
+    return roles.getAuthorities();
   }
 
   @Override

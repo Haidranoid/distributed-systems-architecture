@@ -5,10 +5,10 @@ import org.dsa.services.accountsservice.fixture.AccountFixtures;
 import org.dsa.services.accountsservice.mapper.AccountMapper;
 import org.dsa.services.accountsservice.repository.AccountRepository;
 import org.dsa.services.accountsservice.service.MeService;
-import org.dsa.shared.core.constants.Role;
 import org.dsa.shared.core.exception.AccountNotFoundException;
 import org.dsa.shared.core.exception.UnauthorizedException;
-import org.dsa.shared.core.utils.CurrentSession;
+import org.dsa.shared.core.contracts.Roles;
+import org.dsa.shared.starterweb.utils.CurrentSession;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -49,7 +49,7 @@ public class MeServiceTest {
     assertEquals(1L, session.id());
     assertEquals("ronald", session.username());
     assertEquals("ronald@email.com", session.email());
-    assertEquals(Role.USER, session.role());
+    assertEquals(Roles.USER, session.roles());
   }
 
   @Test

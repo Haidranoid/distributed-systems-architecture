@@ -15,7 +15,7 @@ public class AccountMapper {
         .lastName(dto.lastName())
         .email(dto.email())
         .password(dto.password())
-        .role(dto.role())
+        .roles(dto.roles())
         .build();
   }
 
@@ -26,7 +26,7 @@ public class AccountMapper {
         .firstName(account.getFirstName())
         .lastName(account.getLastName())
         .email(account.getEmail())
-        .role(account.getRole())
+        .roles(account.getRoles())
         .build();
   }
 }
