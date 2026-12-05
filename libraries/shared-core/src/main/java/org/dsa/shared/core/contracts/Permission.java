@@ -1,4 +1,4 @@
-package org.dsa.shared.starter.constants;
+package org.dsa.shared.core.contracts;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

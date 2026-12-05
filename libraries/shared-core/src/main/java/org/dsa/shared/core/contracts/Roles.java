@@ -1,4 +1,4 @@
-package org.dsa.shared.starter.constants;
+package org.dsa.shared.core.contracts;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +13,7 @@ import static org.dsa.shared.starter.constants.Permission.*;
 
 @Getter
 @RequiredArgsConstructor
-public enum Role {
+public enum Roles {
   USER(Collections.emptySet()),
 
   MANAGER(Set.of(MANAGER_CREATE, MANAGER_READ, MANAGER_UPDATE, MANAGER_DELETE)),
