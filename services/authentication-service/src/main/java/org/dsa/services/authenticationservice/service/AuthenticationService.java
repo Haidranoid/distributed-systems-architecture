@@ -10,13 +10,13 @@ import org.dsa.services.authenticationservice.dto.response.AuthenticationRespons
 import org.dsa.services.authenticationservice.entity.Token;
 import org.dsa.services.authenticationservice.mapper.AuthenticationMapper;
 //import org.dsa.services.authenticationservice.messaging.producer.AuthEventProducer;
+import org.dsa.services.authenticationservice.messaging.producer.AuthEventProducer;
 import org.dsa.services.authenticationservice.properties.Endpoints;
 import org.dsa.services.authenticationservice.repository.TokenRepository;
-
+import org.dsa.shared.core.contracts.Permission;
 import org.dsa.shared.core.exception.InvalidCredentialsException;
 import org.dsa.shared.core.messaging.events.UserLoggedInEvent;
 import org.dsa.shared.core.messaging.events.UserSignedUpEvent;
-import org.dsa.shared.starter.constants.Permission;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -38,7 +38,7 @@ public class AuthenticationService {
   private final Endpoints endpoints;
   private final TokenRepository tokenRepository;
   private final AuthenticationMapper authMapper;
-  //private final AuthEventProducer authEventProducer;
+  private final AuthEventProducer authEventProducer;
 
   public AuthenticationResponse login(LoginRequest loginRequest) {
     var accountAuthenticated =
@@ -51,10 +51,10 @@ public class AuthenticationService {
       throw new InvalidCredentialsException();
     }
 
-    var roles = List.of(accountAuthenticated.role().name());
+    var roles = List.of(accountAuthenticated.roles().name());
 
     var scopes =
-        accountAuthenticated.role().getPermissions().stream()
+        accountAuthenticated.roles().getPermissions().stream()
             .map(Permission::getPermission)
             .toList();
 
@@ -69,13 +69,13 @@ public class AuthenticationService {
     var authResponseDto =
         authMapper.mapToAuthResponseDto(accountAuthenticated, accessToken, refreshToken);
 
-    /*authEventProducer.publish(
+    authEventProducer.publish(
         UserLoggedInEvent.builder()
             .accountId(accountAuthenticated.id())
             .username(accountAuthenticated.username())
             .email(accountAuthenticated.email())
             .build());
-*/
+
     return authResponseDto;
   }
 
@@ -96,14 +96,13 @@ public class AuthenticationService {
 
     var authResponseDto = authMapper.mapToAuthResponseDto(accountCreated, accessToken, refreshToken);
 
-    /*
     authEventProducer.publish(
         UserSignedUpEvent.builder()
             .accountId(accountCreated.id())
             .username(accountCreated.username())
             .email(accountCreated.email())
             .build());
-*/
+
     return authResponseDto;
   }
 

@@ -9,10 +9,10 @@ import org.dsa.services.authenticationservice.properties.Endpoints;
 import org.dsa.services.authenticationservice.repository.TokenRepository;
 import org.dsa.services.authenticationservice.service.AuthenticationService;
 import org.dsa.services.authenticationservice.service.JwtSignerService;
+import org.dsa.shared.core.contracts.Permission;
 import org.dsa.shared.core.exception.InvalidCredentialsException;
 import org.dsa.shared.core.messaging.events.UserLoggedInEvent;
 import org.dsa.shared.core.messaging.events.UserSignedUpEvent;
-import org.dsa.shared.starter.constants.Permission;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -60,9 +60,9 @@ class AuthenticationServiceTest {
     var refreshToken = AuthenticationDtoFixtures.randomRefreshToken();
     var authResponseDto = AuthenticationDtoFixtures.loginAuthResponseDto(1L);
 
-    var roles = List.of(accountAuthenticated.role().name());
+    var roles = List.of(accountAuthenticated.roles().name());
     var scopes =
-        accountAuthenticated.role().getPermissions().stream()
+        accountAuthenticated.roles().getPermissions().stream()
             .map(Permission::getPermission)
             .toList();
 

@@ -5,8 +5,8 @@ import org.dsa.services.authenticationservice.controller.advice.GlobalController
 import org.dsa.services.authenticationservice.fixture.AuthenticationDtoFixtures;
 import org.dsa.services.authenticationservice.service.AuthenticationService;
 import org.dsa.shared.core.exception.InvalidCredentialsException;
-import org.dsa.shared.starter.constants.Role;
-import org.dsa.shared.starter.test.annotations.WebSliceEnvironment;
+import org.dsa.shared.core.contracts.Roles;
+import org.dsa.shared.starterwebtest.annotations.WebSliceEnvironment;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,7 +56,7 @@ public class AuthenticationControllerTest {
                 .value("refresh-token-añsldfjañeifaisdfjalsdkjfasldfjasñldfkjasñldfkj"))
         .andExpect(jsonPath("$.accountResponse.id").value(1L))
         .andExpect(jsonPath("$.accountResponse.email").value("admin@email.com"))
-        .andExpect(jsonPath("$.accountResponse.role").value(Role.ADMIN.name()));
+        .andExpect(jsonPath("$.accountResponse.roles").value(Roles.ADMIN.name()));
   }
 
   @Test
@@ -99,6 +99,6 @@ public class AuthenticationControllerTest {
                 .value("refresh-token-añsldfjañeifaisdfjalsdkjfasldfjasñldfkjasñldfkj"))
         .andExpect(jsonPath("$.accountResponse.id").value(1L))
         .andExpect(jsonPath("$.accountResponse.email").value("manager@email.com"))
-        .andExpect(jsonPath("$.accountResponse.role").value(Role.MANAGER.name()));
+        .andExpect(jsonPath("$.accountResponse.roles").value(Roles.MANAGER.name()));
   }
 }

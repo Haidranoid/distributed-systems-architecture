@@ -7,7 +7,7 @@ import lombok.Builder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import org.dsa.services.authenticationservice.constant.FieldType;
-import org.dsa.shared.starter.constants.Role;
+import org.dsa.shared.core.contracts.Roles;
 import org.jspecify.annotations.NonNull;
 
 @Builder
@@ -17,7 +17,7 @@ public record SignupRequest(
     @NotBlank String lastName,
     @NotBlank @Email String email,
     @NotBlank String password,
-    @NotNull Role role) {
+    @NotNull Roles roles) {
   @Override
   public @NonNull String toString() {
     return new ToStringBuilder(this, ToStringStyle.SHORT_PREFIX_STYLE)
@@ -26,7 +26,7 @@ public record SignupRequest(
         .append("lastName", lastName)
         .append("email", email)
         .append("password", FieldType.REDACTED)
-        .append("role", role)
+        .append("roles", roles)
         .toString();
   }
 }

@@ -2,8 +2,8 @@ package org.dsa.services.authenticationservice.service;
 
 import io.jsonwebtoken.Jwts;
 import lombok.RequiredArgsConstructor;
-import org.dsa.shared.starter.properties.JwtProperties;
-import org.dsa.shared.starter.utils.AlgorithmKeyPair;
+import org.dsa.shared.core.properties.JwtProperties;
+import org.dsa.shared.starterweb.utils.AlgorithmKeyPair;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;

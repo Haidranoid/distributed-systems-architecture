@@ -110,14 +110,12 @@ snapshots {
 ext {
     set('springBootVersion', "4.2.0")
     set('springCloudVersion', "2026.0.0")
-    set('googleGuavaVersion', "33.8.0-jre")
 }
 
 dependencyManagement {
     imports {
         mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
         mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
-        mavenBom "com.google.guava:guava-bom:${"33.8.0-jre"}"
     }
 }
 
@@ -135,7 +133,7 @@ dependencies {
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
     runtimeOnly 'org.postgresql:postgresql'
 
-    testImplementation 'org.dsa.shared:shared-starter-test:2.0.0'
+    testImplementation 'org.dsa.shared:shared-starter-web-test:2.0.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

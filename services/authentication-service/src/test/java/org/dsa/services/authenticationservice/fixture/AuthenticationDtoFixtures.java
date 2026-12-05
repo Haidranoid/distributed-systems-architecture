@@ -6,7 +6,7 @@ import org.dsa.services.authenticationservice.dto.request.SignupRequest;
 import org.dsa.services.authenticationservice.dto.response.AccountResponse;
 import org.dsa.services.authenticationservice.dto.response.AuthenticationResponse;
 import org.dsa.services.authenticationservice.entity.Token;
-import org.dsa.shared.starter.constants.Role;
+import org.dsa.shared.core.contracts.Roles;
 
 public class AuthenticationDtoFixtures {
 
@@ -17,7 +17,7 @@ public class AuthenticationDtoFixtures {
         .email("admin@email.com")
         .firstName("Steve")
         .lastName("Rogers")
-        .role(Role.ADMIN)
+        .roles(Roles.ADMIN)
         .build();
   }
 
@@ -28,7 +28,7 @@ public class AuthenticationDtoFixtures {
         .email("admin@email.com")
         .firstName("Steve")
         .lastName("Rogers")
-        .role(Role.ADMIN)
+        .roles(Roles.ADMIN)
         .build();
   }
 
@@ -39,7 +39,7 @@ public class AuthenticationDtoFixtures {
         .firstName("Pedro")
         .lastName("Pascal")
         .email("admin@email.com")
-        .role(Role.MANAGER)
+        .roles(Roles.MANAGER)
         .build();
   }
 
@@ -64,7 +64,7 @@ public class AuthenticationDtoFixtures {
         .lastName("Pascal")
         .email("manager@email.com")
         .password("<PASSWORD>")
-        .role(Role.MANAGER)
+        .roles(Roles.MANAGER)
         .build();
   }
 
@@ -89,7 +89,7 @@ public class AuthenticationDtoFixtures {
                 .email("admin@email.com")
                 .firstName("Steve")
                 .lastName("Rogers")
-                .role(Role.ADMIN)
+                .roles(Roles.ADMIN)
                 .build())
         .build();
   }
@@ -105,7 +105,7 @@ public class AuthenticationDtoFixtures {
                 .email("manager@email.com")
                 .firstName("Pedro")
                 .lastName("Pascal")
-                .role(Role.MANAGER)
+                .roles(Roles.MANAGER)
                 .build())
         .build();
   }
