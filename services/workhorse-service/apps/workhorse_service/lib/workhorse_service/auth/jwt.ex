@@ -1,5 +1,5 @@
-defmodule WorkhorseServiceWeb.Auth.Jwt do
-  @config_app :workhorse_service_web
+defmodule WorkhorseService.Auth.Jwt do
+  @config_app :workhorse_service
 
   @doc """
   Loads authentication-public.key file

@@ -45,8 +45,8 @@ defmodule WorkhorseServiceWeb.MixProject do
       {:gettext, "~> 1.0"},
       {:jason, "~> 1.2"},
       {:bandit, "~> 1.5"},
-      {:jose, "~> 1.11"},
       {:workhorse_service, in_umbrella: true},
+      {:workhorse_service_domain, in_umbrella: true},
       {:workhorse_service_jobs, in_umbrella: true}
     ]
   end

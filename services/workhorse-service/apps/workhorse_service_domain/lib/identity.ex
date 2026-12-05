@@ -1,9 +1,9 @@
-defmodule WorkhorseService.Identity do
+defmodule WorkhorseServiceDomain.Identity do
   @moduledoc """
   The Identity context.
   """
 
-  alias WorkhorseService.Identity.Scope
+  alias WorkhorseServiceDomain.Identity.Scope
 
   def build_scope(claims) do
     roles = Map.get(claims, "roles", [])

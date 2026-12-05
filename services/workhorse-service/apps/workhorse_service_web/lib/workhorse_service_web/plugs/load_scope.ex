@@ -1,7 +1,7 @@
 defmodule WorkhorseServiceWeb.Plugs.LoadScope do
   import Plug.Conn
 
-  alias WorkhorseService.Identity
+  alias WorkhorseServiceDomain.Identity
 
   def init(opts), do: opts
 

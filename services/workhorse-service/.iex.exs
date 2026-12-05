@@ -1,4 +1,3 @@
-# alias WorkhorseService.Accounts
-alias WorkhorseService.Accounts.Scope
+alias WorkhorseService.Auth.Jwt
+alias WorkhorseServiceDomain.Identity
 alias WorkhorseServiceJobs.Jobs
-alias WorkhorseServiceWeb.Auth.Jwt

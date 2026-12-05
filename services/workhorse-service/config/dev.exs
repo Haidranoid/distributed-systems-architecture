@@ -1,5 +1,11 @@
 import Config
 
+# Configure JWT for authentication
+config :workhorse_service,
+  jwt_issuer: "authentication-service",
+  jwt_audience: "workhorse-service",
+  jwt_public_key_path: "apps/workhorse_service/priv/keys/authentication-public.key"
+
 # Configure your database
 config :workhorse_service, WorkhorseService.Repo,
   username: "postgres",
@@ -60,12 +66,7 @@ config :workhorse_service_web, WorkhorseServiceWeb.Endpoint,
 # different ports.
 
 # Enable dev routes for dashboard and mailbox
-# and configure JWT for authentication
-config :workhorse_service_web,
-  dev_routes: true,
-  jwt_issuer: "authentication-service",
-  jwt_audience: "workhorse-service",
-  jwt_public_key_path: "apps/workhorse_service_web/priv/keys/authentication-public.key"
+config :workhorse_service_web, dev_routes: true
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"

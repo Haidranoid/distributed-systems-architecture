@@ -1,4 +1,4 @@
-defmodule WorkhorseService.Identity.Scope do
+defmodule WorkhorseServiceDomain.Identity.Scope do
   # Forces callers to provide :user_id when creating the struct
   # @enforce_keys [:user_id]
   @enforce_keys [:username]
