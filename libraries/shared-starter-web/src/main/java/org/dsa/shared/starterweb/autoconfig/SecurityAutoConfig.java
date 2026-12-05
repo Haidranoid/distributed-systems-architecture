@@ -1,11 +1,11 @@
 package org.dsa.shared.starterweb.autoconfig;
 
 import lombok.RequiredArgsConstructor;
-import org.dsa.shared.starter.properties.JwtProperties;
-import org.dsa.shared.starter.utils.AlgorithmKeyPair;
-import org.dsa.shared.starter.utils.CurrentSession;
-import org.dsa.shared.starter.utils.JsonWebTokenDecoder;
-import org.dsa.shared.starter.utils.JwtAuthenticationConverter;
+import org.dsa.shared.core.properties.JwtProperties;
+import org.dsa.shared.starterweb.utils.AlgorithmKeyPair;
+import org.dsa.shared.starterweb.utils.CurrentSession;
+import org.dsa.shared.starterweb.utils.JsonWebTokenDecoder;
+import org.dsa.shared.starterweb.utils.JwtAuthenticationConverter;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 
@@ -28,7 +28,7 @@ public class SecurityAutoConfig {
 
   @Bean
   public JsonWebTokenDecoder jsonWebTokenDecoder(AlgorithmKeyPair algorithmKeyPair) {
-    return new JsonWebTokenDecoder(jwtProperties.issuer(), algorithmKeyPair.getPublicKey());
+    return new JsonWebTokenDecoder(jwtProperties.issuer(), "", algorithmKeyPair.getPublicKey());
   }
 
   @Bean

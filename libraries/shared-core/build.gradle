@@ -66,26 +66,18 @@ publishing {
     }
 }
 
-/*
-ext {
-    set('springBootVersion', "4.2.0")
-}
-*/
-
-dependencyManagement {
-    imports {
-        mavenBom "org.springframework.boot:spring-boot-dependencies:${"4.2.0"}"
-    }
-}
-
 dependencies {
     api 'io.jsonwebtoken:jjwt-api:0.13.0'
-    implementation 'org.springframework:spring-web'
+    api 'com.google.guava:guava:33.8.0-jre'
+    api 'org.springframework.kafka:spring-kafka:4.2.0'
+    api 'org.springframework.security:spring-security-core:7.2.0'
+    api 'org.springframework:spring-web:7.1.0'
+    api 'org.springframework.boot:spring-boot-autoconfigure:4.2.0'
     runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.13.0'
     runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.13.0'
 
-    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test:4.2.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.1.3'
 }
 
 tasks.named('test') {

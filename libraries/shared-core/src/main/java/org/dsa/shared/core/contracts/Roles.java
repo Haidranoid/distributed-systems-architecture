@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static org.dsa.shared.starter.constants.Permission.*;
+import static org.dsa.shared.core.contracts.Permission.*;
 
 @Getter
 @RequiredArgsConstructor

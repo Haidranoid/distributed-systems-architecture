@@ -103,8 +103,8 @@ dependencyManagement {
 }
 
 dependencies {
-    api 'org.dsa.shared:shared-starter:2.0.0'
-    implementation 'org.springframework.boot:spring-boot-autoconfigure'
+    api 'org.dsa.shared:shared-core:2.0.0'
+    api 'org.springframework.boot:spring-boot-starter-security-oauth2-resource-server'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
