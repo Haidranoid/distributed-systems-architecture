@@ -38,7 +38,7 @@ public class AuthenticationService {
   private final Endpoints endpoints;
   private final TokenRepository tokenRepository;
   private final AuthenticationMapper authMapper;
-  private final AuthEventProducer authEventProducer;
+  //private final AuthEventProducer authEventProducer;
 
   public AuthenticationResponse login(LoginRequest loginRequest) {
     var accountAuthenticated =
@@ -62,20 +62,19 @@ public class AuthenticationService {
     claims.put("roles", roles);
     claims.put("scope", String.join(" ", scopes));
 
-    var accessToken = jwtSignerService.generateAccessToken(accountAuthenticated.username(), claims);
+    var accessToken = jwtSignerService.generateAccessToken(String.valueOf(accountAuthenticated.id()), claims);
+    var refreshToken = jwtSignerService.generateRefreshToken(String.valueOf(accountAuthenticated.id()));
 
-    var refreshToken = jwtSignerService.generateRefreshToken(accountAuthenticated.username());
+    var authResponseDto = authMapper.mapToAuthResponseDto(accountAuthenticated, accessToken, refreshToken);
 
-    var authResponseDto =
-        authMapper.mapToAuthResponseDto(accountAuthenticated, accessToken, refreshToken);
-
+    /*
     authEventProducer.publish(
         UserLoggedInEvent.builder()
             .accountId(accountAuthenticated.id())
             .username(accountAuthenticated.username())
             .email(accountAuthenticated.email())
             .build());
-
+    */
     return authResponseDto;
   }
 
@@ -88,21 +87,21 @@ public class AuthenticationService {
       throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid request body");
     }
 
-    var accessToken =
-        jwtSignerService.generateAccessToken(accountCreated.username(), new HashMap<>());
+    var accessToken = jwtSignerService.generateAccessToken(accountCreated.username(), new HashMap<>());
     var refreshToken = jwtSignerService.generateRefreshToken(accountCreated.username());
 
     saveAccountToken(accountCreated.id(), accessToken);
 
     var authResponseDto = authMapper.mapToAuthResponseDto(accountCreated, accessToken, refreshToken);
 
+    /*
     authEventProducer.publish(
         UserSignedUpEvent.builder()
             .accountId(accountCreated.id())
             .username(accountCreated.username())
             .email(accountCreated.email())
             .build());
-
+    */
     return authResponseDto;
   }
 

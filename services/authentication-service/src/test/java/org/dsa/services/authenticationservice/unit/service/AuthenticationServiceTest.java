@@ -46,8 +46,8 @@ class AuthenticationServiceTest {
   private TokenRepository tokenRepository;
   @Mock
   private AuthenticationMapper authMapper;
-  @Mock
-  private AuthEventProducer authEventProducer;
+  //@Mock
+  //private AuthEventProducer authEventProducer;
 
   @InjectMocks
   private AuthenticationService authenticationService;
@@ -76,15 +76,16 @@ class AuthenticationServiceTest {
         AccountResponse.class))
         .thenReturn(accountAuthenticated);
 
-    when(jwtSignerService.generateAccessToken(accountAuthenticated.username(), claims))
+    when(jwtSignerService.generateAccessToken(String.valueOf(accountAuthenticated.id()), claims))
         .thenReturn(accessToken);
 
-    when(jwtSignerService.generateRefreshToken(accountAuthenticated.username()))
+    when(jwtSignerService.generateRefreshToken(String.valueOf(accountAuthenticated.id())))
         .thenReturn(refreshToken);
 
     when(authMapper.mapToAuthResponseDto(accountAuthenticated, accessToken, refreshToken))
         .thenReturn(authResponseDto);
 
+    /*
     Mockito.doNothing()
         .when(authEventProducer)
         .publish(
@@ -93,7 +94,7 @@ class AuthenticationServiceTest {
                 .username(accountAuthenticated.username())
                 .email(accountAuthenticated.email())
                 .build());
-
+    */
     var session = authenticationService.login(loginDto);
 
     assertEquals(accessToken, session.accessToken());
@@ -156,6 +157,7 @@ class AuthenticationServiceTest {
         .thenReturn(authResponseDto);
 
     // TODO: verify method params
+    /*
     Mockito.doNothing()
         .when(authEventProducer)
         .publish(
@@ -164,7 +166,7 @@ class AuthenticationServiceTest {
                 .username(accountCreated.username())
                 .email(accountCreated.email())
                 .build());
-
+    */
     var authResponse = authenticationService.signup(signupDto);
 
     assertEquals(accessToken, authResponse.accessToken());
@@ -193,6 +195,7 @@ class AuthenticationServiceTest {
         .thenReturn(authResponseDto);
 
     // TODO: verify method params
+    /*
     Mockito.doNothing()
         .when(authEventProducer)
         .publish(
@@ -201,7 +204,7 @@ class AuthenticationServiceTest {
                 .username(accountCreated.username())
                 .email(accountCreated.email())
                 .build());
-
+    */
     authenticationService.signup(signupDto);
 
     verify(tokenRepository)
