@@ -5,9 +5,9 @@ plugins {
     id 'io.freefair.lombok' version '9.8.3'
 }
 
-group = 'org.dsa.shared'
-version = '2.0.0'
-description = 'starter-web'
+group = 'org.dsa.shared.starter'
+version = '2.1.0'
+description = 'web'
 
 java {
     toolchain {
@@ -103,7 +103,7 @@ dependencyManagement {
 }
 
 dependencies {
-    api 'org.dsa.shared:shared-core:2.0.0'
+    api 'org.dsa.shared:core:2.1.0'
     api 'org.springframework.boot:spring-boot-starter-security-oauth2-resource-server'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'

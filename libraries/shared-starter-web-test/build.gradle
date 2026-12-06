@@ -1,12 +1,13 @@
+//file:noinspection VulnerableLibrariesLocal
 plugins {
     id 'java-library'
     id 'maven-publish'
     id 'io.freefair.lombok' version '9.8.3'
 }
 
-group = 'org.dsa.shared'
-version = '2.0.0'
-description = 'starter-web-test'
+group = 'org.dsa.shared.starter'
+version = '2.1.0'
+description = 'web-test'
 
 java {
     toolchain {

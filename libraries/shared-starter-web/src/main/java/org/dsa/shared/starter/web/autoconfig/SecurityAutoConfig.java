@@ -1,11 +1,11 @@
-package org.dsa.shared.starterweb.autoconfig;
+package org.dsa.shared.starter.web.autoconfig;
 
 import lombok.RequiredArgsConstructor;
 import org.dsa.shared.core.properties.JwtProperties;
-import org.dsa.shared.starterweb.utils.AlgorithmKeyPair;
-import org.dsa.shared.starterweb.utils.CurrentSession;
-import org.dsa.shared.starterweb.utils.JsonWebTokenDecoder;
-import org.dsa.shared.starterweb.utils.JwtAuthenticationConverter;
+import org.dsa.shared.starter.web.utils.AlgorithmKeyPair;
+import org.dsa.shared.starter.web.utils.CurrentSession;
+import org.dsa.shared.starter.web.utils.JsonWebTokenDecoder;
+import org.dsa.shared.starter.web.utils.JwtAuthenticationConverter;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 

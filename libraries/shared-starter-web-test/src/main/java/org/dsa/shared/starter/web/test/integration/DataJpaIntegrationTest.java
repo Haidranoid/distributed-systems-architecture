@@ -1,6 +1,6 @@
-package org.dsa.shared.starterwebtest.integration;
+package org.dsa.shared.starter.web.test.integration;
 
-import org.dsa.shared.starterwebtest.annotations.IntegrationEnvironment;
+import org.dsa.shared.starter.web.test.annotations.IntegrationEnvironment;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
 @DataJpaTest

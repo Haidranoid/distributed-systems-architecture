@@ -1,4 +1,4 @@
-package org.dsa.shared.starterweb;
+package org.dsa.shared.starter.web;
 
 import org.junit.jupiter.api.Test;
 

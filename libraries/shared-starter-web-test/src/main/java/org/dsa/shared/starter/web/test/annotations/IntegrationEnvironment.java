@@ -1,7 +1,7 @@
-package org.dsa.shared.starterwebtest.annotations;
+package org.dsa.shared.starter.web.test.annotations;
 
 import java.lang.annotation.*;
-import org.dsa.shared.starterwebtest.config.ContainersTestConfig;
+import org.dsa.shared.starter.web.test.config.ContainersTestConfig;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
 
