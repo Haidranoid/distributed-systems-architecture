@@ -101,4 +101,48 @@ defmodule WorkhorseServiceJobs.Jobs do
   def change_job(%Job{} = job, attrs \\ %{}) do
     Job.changeset(job, attrs)
   end
+
+  @doc """
+  Returns the list of valid job statuses.
+
+  ## Examples
+
+      iex> list_status()
+      [:created, :scheduled, :canceled, :running, :failed, :success]
+
+  """
+  @spec list_status() :: [Job.status()]
+  def list_status, do: Ecto.Enum.values(Job, :status)
+
+  @doc """
+  Casts a status string or a list of status strings into valid job status atoms.
+
+  Any invalid or unrecognized values are ignored and filtered out.
+
+  ## Examples
+
+      iex> cast_status("running")
+      [:running]
+
+      iex> cast_status(["created", "invalid", "success"])
+      [:created, :success]
+      
+      iex> cast_status(nil)
+      []
+
+  """
+  @spec cast_status(String.t() | [String.t()] | term()) :: [Job.status()]
+  def cast_status(status) when is_binary(status), do: validate_status(status)
+
+  def cast_status(list_status) when is_list(list_status),
+    do: Enum.flat_map(list_status, &cast_status/1)
+
+  def cast_status(_), do: []
+
+  defp validate_status(status) when is_binary(status) do
+    case Ecto.Enum.cast_value(Job, :status, status) do
+      {:ok, valid_atom} -> [valid_atom]
+      :error -> []
+    end
+  end
 end
