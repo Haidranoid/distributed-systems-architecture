@@ -1,7 +1,7 @@
 package org.dsa.services.authenticationservice.integration.flows;
 
 import org.dsa.services.authenticationservice.fixture.AuthenticationDtoFixtures;
-import org.dsa.shared.starterwebtest.integration.SpringBootIntegrationTest;
+import org.dsa.shared.starter.web.test.integration.SpringBootIntegrationTest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;

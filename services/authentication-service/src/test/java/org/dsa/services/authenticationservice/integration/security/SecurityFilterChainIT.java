@@ -1,6 +1,6 @@
 package org.dsa.services.authenticationservice.integration.security;
 
-import org.dsa.shared.starterwebtest.integration.SpringBootIntegrationTest;
+import org.dsa.shared.starter.web.test.integration.SpringBootIntegrationTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.MockMvc;

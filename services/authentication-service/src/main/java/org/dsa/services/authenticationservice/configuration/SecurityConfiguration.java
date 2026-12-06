@@ -1,8 +1,8 @@
 package org.dsa.services.authenticationservice.configuration;
 
 import lombok.RequiredArgsConstructor;
-import org.dsa.shared.starterweb.utils.JsonWebTokenDecoder;
-import org.dsa.shared.starterweb.utils.JwtAuthenticationConverter;
+import org.dsa.shared.starter.web.utils.JsonWebTokenDecoder;
+import org.dsa.shared.starter.web.utils.JwtAuthenticationConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;

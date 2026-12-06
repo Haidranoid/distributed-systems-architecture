@@ -6,7 +6,7 @@ import org.dsa.services.authenticationservice.fixture.AuthenticationDtoFixtures;
 import org.dsa.services.authenticationservice.service.AuthenticationService;
 import org.dsa.shared.core.exception.InvalidCredentialsException;
 import org.dsa.shared.core.contracts.Roles;
-import org.dsa.shared.starterwebtest.annotations.WebSliceEnvironment;
+import org.dsa.shared.starter.web.test.annotations.WebSliceEnvironment;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
