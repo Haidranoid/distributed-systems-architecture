@@ -1,8 +1,8 @@
 defmodule WorkhorseServiceDomain.Identity.Roles do
-  @roles [:admin, :manager, :user]
-  @role_strings Enum.map(@roles, &Atom.to_string/1)
-
   @type t :: :admin | :manager | :user
+
+  @roles [:admin, :manager, :user]
+  @roles_as_strings Enum.map(@roles, &Atom.to_string/1)
 
   for role <- @roles do
     def unquote(role)(), do: unquote(role)
@@ -28,12 +28,11 @@ defmodule WorkhorseServiceDomain.Identity.Roles do
   end
 
   @doc """
-  Verifies if some of the roles is not a valid role
-  declared in Roles
+  Verifies if some of the roles is invalid
   """
   def from_strings(roles) when is_list(roles) do
     roles
-    |> Enum.filter(&(&1 in @role_strings))
+    |> Enum.filter(&(&1 in @roles_as_strings))
     |> Enum.map(&String.to_existing_atom/1)
   end
 end

@@ -2,9 +2,26 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
   use Ecto.Schema
   import Ecto.Changeset
 
+  @type status :: :created | :scheduled | :canceled | :running | :failure | :success
+
+  @type t :: %__MODULE__{
+          id: integer() | nil,
+          name: String.t() | nil,
+          status: status() | nil,
+          scheduled_at: DateTime.t() | nil,
+          started_at: DateTime.t() | nil,
+          completed_at: DateTime.t() | nil,
+          inserted_at: NaiveDateTime.t() | nil,
+          updated_at: NaiveDateTime.t() | nil
+        }
+
   schema "jobs" do
     field(:name, :string)
-    field(:status, :string, default: "pending")
+
+    field(:status, Ecto.Enum,
+      values: [:created, :scheduled, :canceled, :running, :failure, :success]
+    )
+
     field(:scheduled_at, :utc_datetime)
     field(:started_at, :utc_datetime)
     field(:completed_at, :utc_datetime)

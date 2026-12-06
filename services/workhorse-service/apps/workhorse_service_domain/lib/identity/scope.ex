@@ -1,8 +1,6 @@
 defmodule WorkhorseServiceDomain.Identity.Scope do
   alias WorkhorseServiceDomain.Identity.Roles
 
-  @enforce_keys [:user_id]
-
   @type t :: %__MODULE__{
           user_id: String.t(),
           username: String.t() | nil,
@@ -10,6 +8,7 @@ defmodule WorkhorseServiceDomain.Identity.Scope do
           permissions: [String.t()]
         }
 
+  @enforce_keys [:user_id]
   defstruct [
     :user_id,
     :username,
