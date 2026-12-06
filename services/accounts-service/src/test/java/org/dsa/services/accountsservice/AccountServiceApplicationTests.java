@@ -1,6 +1,6 @@
 package org.dsa.services.accountsservice;
 
-import org.dsa.shared.starterwebtest.annotations.IntegrationEnvironment;
+import org.dsa.shared.starter.web.test.annotations.IntegrationEnvironment;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

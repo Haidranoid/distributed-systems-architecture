@@ -8,7 +8,7 @@ import org.dsa.services.accountsservice.service.MeService;
 import org.dsa.shared.core.exception.AccountNotFoundException;
 import org.dsa.shared.core.exception.UnauthorizedException;
 import org.dsa.shared.core.contracts.Roles;
-import org.dsa.shared.starterweb.utils.CurrentSession;
+import org.dsa.shared.starter.web.utils.CurrentSession;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

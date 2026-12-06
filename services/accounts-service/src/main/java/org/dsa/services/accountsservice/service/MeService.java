@@ -7,7 +7,7 @@ import org.dsa.services.accountsservice.mapper.AccountMapper;
 import org.dsa.services.accountsservice.repository.AccountRepository;
 import org.dsa.shared.core.exception.AccountNotFoundException;
 import org.dsa.shared.core.exception.UnauthorizedException;
-import org.dsa.shared.starterweb.utils.CurrentSession;
+import org.dsa.shared.starter.web.utils.CurrentSession;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
