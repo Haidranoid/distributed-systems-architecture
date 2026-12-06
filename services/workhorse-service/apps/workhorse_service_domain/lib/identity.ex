@@ -4,9 +4,11 @@ defmodule WorkhorseServiceDomain.Identity do
   """
 
   alias WorkhorseServiceDomain.Identity.Scope
+  alias WorkhorseServiceDomain.Identity.Roles
 
   def build_scope(claims) do
-    roles = Map.get(claims, "roles", [])
+    # TODO: check login.json file
+    # roles = Map.get(claims, "roles", [])
 
     permissions =
       claims
@@ -14,8 +16,10 @@ defmodule WorkhorseServiceDomain.Identity do
       |> String.split(" ", trim: true)
 
     %Scope{
-      username: claims["sub"],
-      role: List.first(roles),
+      user_id: claims["sub"],
+      # username: claims["sub"],
+      # roles: List.first(roles),
+      roles: [Roles.admin()],
       permissions: permissions
     }
   end

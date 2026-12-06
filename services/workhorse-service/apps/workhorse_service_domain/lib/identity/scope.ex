@@ -1,11 +1,19 @@
 defmodule WorkhorseServiceDomain.Identity.Scope do
-  # Forces callers to provide :user_id when creating the struct
-  # @enforce_keys [:user_id]
-  @enforce_keys [:username]
+  alias WorkhorseServiceDomain.Identity.Roles
+
+  @enforce_keys [:user_id]
+
+  @type t :: %__MODULE__{
+          user_id: String.t(),
+          username: String.t() | nil,
+          roles: [Roles.t()],
+          permissions: [String.t()]
+        }
 
   defstruct [
+    :user_id,
     :username,
-    :role,
+    roles: [],
     permissions: []
   ]
 end
