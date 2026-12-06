@@ -5,22 +5,19 @@ defmodule WorkhorseServiceDomain.Identity do
 
   alias WorkhorseServiceDomain.Identity.Scope
   alias WorkhorseServiceDomain.Identity.Roles
+  alias WorkhorseServiceDomain.Identity.Permissions
 
-  def build_scope(claims) do
-    # TODO: check login.json file
-    # roles = Map.get(claims, "roles", [])
+  def build_scope(claims) when is_map(claims) do
+    with {:ok, roles} <- Roles.to_atoms(claims["roles"]),
+         {:ok, permissions} <- Permissions.to_list(claims["scope"]) do
+      scope = %Scope{
+        user_id: claims["sub"],
+        username: nil,
+        roles: roles,
+        permissions: permissions
+      }
 
-    permissions =
-      claims
-      |> Map.get("scope", "")
-      |> String.split(" ", trim: true)
-
-    %Scope{
-      user_id: claims["sub"],
-      # username: claims["sub"],
-      # roles: List.first(roles),
-      roles: [Roles.admin()],
-      permissions: permissions
-    }
+      {:ok, scope}
+    end
   end
 end
