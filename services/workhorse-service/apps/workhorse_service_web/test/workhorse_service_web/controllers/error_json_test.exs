@@ -2,7 +2,9 @@ defmodule WorkhorseServiceWeb.ErrorJSONTest do
   use WorkhorseServiceWeb.ConnCase, async: true
 
   test "renders 404" do
-    assert WorkhorseServiceWeb.ErrorJSON.render("404.json", %{}) == %{errors: %{detail: "Not Found"}}
+    assert WorkhorseServiceWeb.ErrorJSON.render("404.json", %{}) == %{
+             errors: %{detail: "Not Found"}
+           }
   end
 
   test "renders 500" do
