@@ -31,7 +31,7 @@ defmodule WorkhorseServiceWeb.Plugs.Authenticate do
       })
 
     conn
-    |> put_resp_content_type("application/json")
+    |> put_resp_content_type(MIME.type("json"))
     |> send_resp(:unauthorized, payload)
     |> halt()
   end
