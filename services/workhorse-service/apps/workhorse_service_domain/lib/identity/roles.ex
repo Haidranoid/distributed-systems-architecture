@@ -5,6 +5,8 @@ defmodule WorkhorseServiceDomain.Identity.Roles do
 
   @roles_as_strings Enum.map(@roles, &Atom.to_string/1)
 
+  @error_message :invalid_roles
+
   for role <- @roles do
     def unquote(role)(), do: unquote(role)
   end
@@ -30,13 +32,14 @@ defmodule WorkhorseServiceDomain.Identity.Roles do
 
   Returns an error if any role is unknown.
   """
+  @spec to_atoms([String.t()] | term()) :: {:ok, [t()]} | {:error, :invalid_roles}
   def to_atoms(roles) when is_list(roles) do
     if roles != [] and Enum.all?(roles, &(&1 in @roles_as_strings)) do
       {:ok, Enum.map(roles, &String.to_existing_atom/1)}
     else
-      {:error, :invalid_roles}
+      {:error, @error_message}
     end
   end
 
-  def to_atoms(_), do: {:error, :invalid_roles}
+  def to_atoms(_), do: {:error, @error_message}
 end
