@@ -1,8 +1,17 @@
 defmodule WorkhorseServiceJobs.Jobs.Job do
   use Ecto.Schema
   import Ecto.Changeset
+  import WorkhorseServiceJobs.Utils.Validation
 
-  @type status :: :created | :canceled | :scheduled | :running | :stopped | :successful | :failed
+  @type status ::
+          :created
+          | :scheduled
+          | :queued
+          | :running
+          | :successful
+          | :failed
+          | :canceled
+          | :stopped
 
   @type t :: %__MODULE__{
           id: integer() | nil,
@@ -17,7 +26,7 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
 
   schema "jobs" do
     field(:status, Ecto.Enum,
-      values: [:created, :canceled, :scheduled, :running, :stopped, :successful, :failed],
+      values: [:created, :scheduled, :queued, :running, :successful, :failed, :canceled, :stopped],
       default: :created
     )
 
@@ -29,6 +38,28 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     timestamps()
   end
 
+  @spec create_changeset(t(), map()) :: Ecto.Changeset.t()
+  def create_changeset(job, attrs) do
+    job
+    |> cast(attrs, [:name])
+    |> validate_required([:name])
+  end
+
+  @spec schedule_changeset(t(), map()) :: Ecto.Changeset.t()
+  def schedule_changeset(job, attrs) do
+    job
+    |> cast(attrs, [:scheduled_at])
+    |> put_change(:status, :scheduled)
+    |> validate_required([:scheduled_at])
+    |> validate_future_date(:scheduled_at)
+  end
+
+  @spec cancel_changeset(t()) :: Ecto.Changeset.t()
+  def cancel_changeset(job) do
+    job
+    |> change(status: :canceled)
+  end
+
   @doc false
   def changeset(job, attrs) do
     job
@@ -36,17 +67,15 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     |> validate_required([:name, :status, :scheduled_at, :started_at, :completed_at])
   end
 
-  # CREATE 
-  def create_changeset(job, attrs) do
-    job
-    |> cast(attrs, [:name])
-    |> validate_required([:name])
-  end
-
-  # UPDATE 
+  @spec update_changeset(t(), map()) :: Ecto.Changeset.t()
   def update_changeset(job, attrs) do
     job
-    |> cast(attrs, [:name, :status])
-    |> validate_required([:name, :status])
+    |> cast(attrs, list_status())
+    |> validate_required(list_status())
+  end
+
+  @spec list_status() :: [status()]
+  def list_status do
+    Ecto.Enum.values(%__MODULE__{}, :status)
   end
 end

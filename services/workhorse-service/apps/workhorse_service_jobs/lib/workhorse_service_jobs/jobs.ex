@@ -56,6 +56,34 @@ defmodule WorkhorseServiceJobs.Jobs do
   end
 
   @doc """
+  Schedules a job.
+
+  """
+  def schedule_job(%Job{status: :created} = job, attrs) do
+    job
+    |> Job.schedule_changeset(attrs)
+    |> Repo.update()
+  end
+
+  def schedule_job(%Job{}, _attrs) do
+    {:error, :invalid_transition}
+  end
+
+  @doc """
+  Cancels a job.
+
+  """
+  def cancel_job(%Job{status: status} = job) when status in [:created, :scheduled, :queued] do
+    job
+    |> Job.cancel_changeset()
+    |> Repo.update()
+  end
+
+  def cancel_job(%Job{}) do
+    {:error, :invalid_transition}
+  end
+
+  @doc """
   Updates a job.
 
   ## Examples
@@ -102,17 +130,17 @@ defmodule WorkhorseServiceJobs.Jobs do
     Job.changeset(job, attrs)
   end
 
-  @doc """
-  Returns the list of valid job statuses.
+  # @doc """
+  # Returns the list of valid job statuses.
 
-  ## Examples
+  # ## Examples
 
-      iex> list_status()
-      [:created, :canceled, :scheduled, :running, :stopped, :successful, :failed]
+  #    iex> list_status()
+  #    [:created, :scheduled, :queued, :running, :successful, :failed, :canceled, :stopped]
 
-  """
-  @spec list_status() :: [Job.status()]
-  def list_status, do: Ecto.Enum.values(Job, :status)
+  # """
+  # @spec list_status() :: [Job.status()]
+  # def list_status, do: Ecto.Enum.values(Job, :status)
 
   @doc """
   Casts a status string or a list of status strings into valid job status atoms.
