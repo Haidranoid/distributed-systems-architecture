@@ -52,6 +52,7 @@ defmodule WorkhorseService.Umbrella.MixProject do
     [
       # run `mix setup` in all child apps
       setup: ["cmd mix setup"],
+      test: ["cmd mix test --max-cases 4"],
       precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"],
       "phx.routes": "phx.routes WorkhorseServiceWeb.Router"
     ]

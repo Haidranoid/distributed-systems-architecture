@@ -108,7 +108,7 @@ defmodule WorkhorseServiceJobs.Jobs do
   ## Examples
 
       iex> list_status()
-      [:created, :scheduled, :canceled, :running, :failed, :success]
+      [:created, :canceled, :scheduled, :running, :stopped, :successful, :failed]
 
   """
   @spec list_status() :: [Job.status()]
