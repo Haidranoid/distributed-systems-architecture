@@ -1,4 +1,4 @@
-package org.dsa.shared.starter.web.utils;
+package org.dsa.shared.starter.web.security;
 
 import lombok.NonNull;
 import org.springframework.core.convert.converter.Converter;
@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-public class JwtAuthenticationConverter implements Converter<Jwt, AbstractAuthenticationToken> {
+public class JwtAuthConverter implements Converter<Jwt, AbstractAuthenticationToken> {
 
   private final JwtGrantedAuthoritiesConverter scopesConverter =
       new JwtGrantedAuthoritiesConverter();

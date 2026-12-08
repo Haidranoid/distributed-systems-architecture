@@ -1,13 +1,14 @@
 package org.dsa.services.authenticationservice.configuration;
 
 import lombok.RequiredArgsConstructor;
-import org.dsa.shared.starter.web.utils.JsonWebTokenDecoder;
-import org.dsa.shared.starter.web.utils.JwtAuthenticationConverter;
+import org.dsa.shared.starter.web.security.JwtAuthConverter;
+import org.dsa.shared.starter.web.security.JwtDecoder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -40,8 +41,8 @@ public class SecurityConfiguration {
   @Bean
   public SecurityFilterChain securityFilterChain(
       HttpSecurity http,
-      JsonWebTokenDecoder jsonWebTokenDecoder,
-      JwtAuthenticationConverter jwtAuthenticationConverter) {
+      NimbusJwtDecoder nimbusJwtDecoder,
+      JwtAuthConverter jwtAuthConverter) {
     http.csrf(AbstractHttpConfigurer::disable)
         .httpBasic(AbstractHttpConfigurer::disable)
         .sessionManagement(session -> session.sessionCreationPolicy(STATELESS))
@@ -58,8 +59,8 @@ public class SecurityConfiguration {
             oauth2 ->
                 oauth2.jwt(
                     jwt ->
-                        jwt.decoder(jsonWebTokenDecoder.getNimbusDecoder())
-                            .jwtAuthenticationConverter(jwtAuthenticationConverter)));
+                        jwt.decoder(nimbusJwtDecoder)
+                            .jwtAuthenticationConverter(jwtAuthConverter)));
     return http.build();
   }
 

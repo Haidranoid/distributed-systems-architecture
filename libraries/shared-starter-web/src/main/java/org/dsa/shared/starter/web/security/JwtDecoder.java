@@ -1,6 +1,7 @@
-package org.dsa.shared.starter.web.utils;
+package org.dsa.shared.starter.web.security;
 
-import lombok.Getter;
+import lombok.Data;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
 import org.springframework.security.oauth2.core.OAuth2TokenValidator;
 import org.springframework.security.oauth2.jwt.*;
@@ -9,19 +10,15 @@ import java.security.PublicKey;
 import java.security.interfaces.RSAPublicKey;
 import java.util.List;
 
-@Getter
-public class JsonWebTokenDecoder {
-  private final NimbusJwtDecoder nimbusDecoder;
+@Data
+@RequiredArgsConstructor
+public class JwtDecoder {
 
-  public JsonWebTokenDecoder(String issuer, String expectedAudience, PublicKey publicKey) {
-    this.nimbusDecoder = this.generateNimbusJwtDecoder(issuer, expectedAudience, publicKey);
-  }
+  private final String issuer;
+  private final String expectedAudience;
+  private final PublicKey publicKey;
 
-  private NimbusJwtDecoder generateNimbusJwtDecoder(
-      String issuer,
-      String expectedAudience,
-      PublicKey publicKey
-  ) {
+  public NimbusJwtDecoder getNimbusJwtDecoder() {
     NimbusJwtDecoder decoder =
         NimbusJwtDecoder.withPublicKey((RSAPublicKey) publicKey).build();
 

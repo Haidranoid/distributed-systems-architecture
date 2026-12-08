@@ -11,7 +11,15 @@ public record JwtProperties(
     String algorithm,
     Long accessTokenExpiration,
     Long refreshTokenExpiration,
-    String privateKey,
-    String publicKey,
-    List<String> audience) {
+    Signing signing,
+    Verification verification,
+    List<String> audience
+) {
+  public record Signing(String privateKey) {
+  }
+
+  public record Verification(String publicKey) {
+  }
 }
+
+

@@ -4,20 +4,16 @@ import org.dsa.services.authenticationservice.constant.TokenType;
 import org.dsa.services.authenticationservice.dto.response.AccountResponse;
 import org.dsa.services.authenticationservice.fixture.AuthenticationDtoFixtures;
 import org.dsa.services.authenticationservice.mapper.AuthenticationMapper;
-import org.dsa.services.authenticationservice.messaging.producer.AuthEventProducer;
 import org.dsa.services.authenticationservice.properties.Endpoints;
 import org.dsa.services.authenticationservice.repository.TokenRepository;
 import org.dsa.services.authenticationservice.service.AuthenticationService;
-import org.dsa.services.authenticationservice.service.JwtSignerService;
 import org.dsa.shared.core.contracts.Permission;
 import org.dsa.shared.core.exception.InvalidCredentialsException;
-import org.dsa.shared.core.messaging.events.UserLoggedInEvent;
-import org.dsa.shared.core.messaging.events.UserSignedUpEvent;
+import org.dsa.shared.starter.web.security.JwtSigner;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.client.RestTemplate;
@@ -37,7 +33,7 @@ import static org.mockito.Mockito.when;
 class AuthenticationServiceTest {
 
   @Mock
-  private JwtSignerService jwtSignerService;
+  private JwtSigner jwtSigner;
   @Mock
   private RestTemplate restTemplate;
   @Mock
@@ -53,7 +49,7 @@ class AuthenticationServiceTest {
   private AuthenticationService authenticationService;
 
   @Test
-  void login_whenCredentialsAreValid_shouldReturnAuthResponseDto() {
+  void login_whenCredentialsAreValid_shouldReturnAuthResponseDto() throws Exception {
     var loginDto = AuthenticationDtoFixtures.loginWithUsernameAndPassword();
     var accountAuthenticated = AuthenticationDtoFixtures.loginAuthAccountDto(1L);
     var accessToken = AuthenticationDtoFixtures.randomAccessToken();
@@ -76,10 +72,10 @@ class AuthenticationServiceTest {
         AccountResponse.class))
         .thenReturn(accountAuthenticated);
 
-    when(jwtSignerService.generateAccessToken(String.valueOf(accountAuthenticated.id()), claims))
+    when(jwtSigner.buildAccessToken(String.valueOf(accountAuthenticated.id()), claims))
         .thenReturn(accessToken);
 
-    when(jwtSignerService.generateRefreshToken(String.valueOf(accountAuthenticated.id())))
+    when(jwtSigner.buildRefreshToken(String.valueOf(accountAuthenticated.id())))
         .thenReturn(refreshToken);
 
     when(authMapper.mapToAuthResponseDto(accountAuthenticated, accessToken, refreshToken))
@@ -137,7 +133,7 @@ class AuthenticationServiceTest {
   }
 
   @Test
-  void signup_whenUserIsNotDuplicated_shouldReturnAuthResponseDto() {
+  void signup_whenUserIsNotDuplicated_shouldReturnAuthResponseDto() throws Exception {
     var signupDto = AuthenticationDtoFixtures.managerSignupDto();
     var accountCreated = AuthenticationDtoFixtures.signupAuthAccountDto(1L);
     var accessToken = AuthenticationDtoFixtures.randomAccessToken();
@@ -148,10 +144,10 @@ class AuthenticationServiceTest {
         endpoints.accountsServiceInternalEndpoint(), signupDto, AccountResponse.class))
         .thenReturn(accountCreated);
 
-    when(jwtSignerService.generateAccessToken(accountCreated.username(), new HashMap<>()))
+    when(jwtSigner.buildAccessToken(accountCreated.id().toString(), new HashMap<>()))
         .thenReturn(accessToken);
 
-    when(jwtSignerService.generateRefreshToken(accountCreated.username())).thenReturn(refreshToken);
+    when(jwtSigner.buildRefreshToken(accountCreated.id().toString())).thenReturn(refreshToken);
 
     when(authMapper.mapToAuthResponseDto(accountCreated, accessToken, refreshToken))
         .thenReturn(authResponseDto);
@@ -163,7 +159,7 @@ class AuthenticationServiceTest {
         .publish(
             UserSignedUpEvent.builder()
                 .accountId(accountCreated.id())
-                .username(accountCreated.username())
+                .username(accountCreated.id().toString())
                 .email(accountCreated.email())
                 .build());
     */
@@ -175,7 +171,7 @@ class AuthenticationServiceTest {
   }
 
   @Test
-  void signup_whenUserIsNotDuplicated_shouldSaveAccountToken() {
+  void signup_whenUserIsNotDuplicated_shouldSaveAccountToken() throws Exception {
     var signupDto = AuthenticationDtoFixtures.managerSignupDto();
     var accountCreated = AuthenticationDtoFixtures.signupAuthAccountDto(1L);
     var accessToken = AuthenticationDtoFixtures.randomAccessToken();
@@ -186,10 +182,10 @@ class AuthenticationServiceTest {
         endpoints.accountsServiceInternalEndpoint(), signupDto, AccountResponse.class))
         .thenReturn(accountCreated);
 
-    when(jwtSignerService.generateAccessToken(accountCreated.username(), new HashMap<>()))
+    when(jwtSigner.buildAccessToken(accountCreated.id().toString(), new HashMap<>()))
         .thenReturn(accessToken);
 
-    when(jwtSignerService.generateRefreshToken(accountCreated.username())).thenReturn(refreshToken);
+    when(jwtSigner.buildRefreshToken(accountCreated.id().toString())).thenReturn(refreshToken);
 
     when(authMapper.mapToAuthResponseDto(accountCreated, accessToken, refreshToken))
         .thenReturn(authResponseDto);
@@ -201,7 +197,7 @@ class AuthenticationServiceTest {
         .publish(
             UserSignedUpEvent.builder()
                 .accountId(accountCreated.id())
-                .username(accountCreated.username())
+                .username(accountCreated.id().toString())
                 .email(accountCreated.email())
                 .build());
     */

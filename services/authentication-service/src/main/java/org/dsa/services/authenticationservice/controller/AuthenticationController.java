@@ -22,7 +22,7 @@ public class AuthenticationController {
 
   @PostMapping("/login")
   @ResponseStatus(HttpStatus.ACCEPTED)
-  public AuthenticationResponse login(@Valid @RequestBody LoginRequest loginRequest) {
+  public AuthenticationResponse login(@Valid @RequestBody LoginRequest loginRequest) throws Exception {
     log.info("login request body: {}", loginRequest);
 
     var loginResponse = authenticationService.login(loginRequest);
@@ -33,7 +33,7 @@ public class AuthenticationController {
 
   @PostMapping("/signup")
   @ResponseStatus(HttpStatus.CREATED)
-  public AuthenticationResponse signup(@Valid @RequestBody SignupRequest signupRequest) {
+  public AuthenticationResponse signup(@Valid @RequestBody SignupRequest signupRequest) throws Exception {
     log.info("signup request body: {}", signupRequest);
 
     var signupResponse = authenticationService.signup(signupRequest);

@@ -5,7 +5,8 @@ import org.junit.jupiter.api.Test;
 class SharedStarterWebApplicationTests {
 
   @Test
-  void contextLoads() {}
+  void contextLoads() {
+  }
 
   /*
   private final ApplicationContextRunner contextRunner =
