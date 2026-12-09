@@ -130,18 +130,6 @@ defmodule WorkhorseServiceJobs.Jobs do
     Job.changeset(job, attrs)
   end
 
-  # @doc """
-  # Returns the list of valid job statuses.
-
-  # ## Examples
-
-  #    iex> list_status()
-  #    [:created, :scheduled, :queued, :running, :successful, :failed, :canceled, :stopped]
-
-  # """
-  # @spec list_status() :: [Job.status()]
-  # def list_status, do: Ecto.Enum.values(Job, :status)
-
   @doc """
   Casts a status string or a list of status strings into valid job status atoms.
 

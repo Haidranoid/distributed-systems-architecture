@@ -1,4 +1,4 @@
-defmodule WorkhorseServiceJobs.Utils.Validation do
+defmodule WorkhorseServiceJobs.Jobs.Utils do
   import Ecto.Changeset
 
   def validate_future_date(changeset, field) do

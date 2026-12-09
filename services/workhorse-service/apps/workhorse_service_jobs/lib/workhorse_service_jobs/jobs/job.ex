@@ -1,7 +1,7 @@
 defmodule WorkhorseServiceJobs.Jobs.Job do
   use Ecto.Schema
   import Ecto.Changeset
-  import WorkhorseServiceJobs.Utils.Validation
+  import WorkhorseServiceJobs.Jobs.Utils
 
   @type status ::
           :created
@@ -38,6 +38,19 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     timestamps()
   end
 
+  @doc """
+  Returns the list of valid job statuses.
+
+  ## Examples
+
+     iex> list_status()
+     [:created, :scheduled, :queued, :running, :successful, :failed, :canceled, :stopped]
+
+  """
+  @spec list_status() :: [status()]
+  def list_status, do: Ecto.Enum.values(%__MODULE__{}, :status)
+
+  # Create Changeset
   @spec create_changeset(t(), map()) :: Ecto.Changeset.t()
   def create_changeset(job, attrs) do
     job
@@ -45,6 +58,7 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     |> validate_required([:name])
   end
 
+  # Schedule Changeset
   @spec schedule_changeset(t(), map()) :: Ecto.Changeset.t()
   def schedule_changeset(job, attrs) do
     job
@@ -54,12 +68,16 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     |> validate_future_date(:scheduled_at)
   end
 
+  # Cancel Changeset
   @spec cancel_changeset(t()) :: Ecto.Changeset.t()
   def cancel_changeset(job) do
     job
     |> change(status: :canceled)
   end
 
+  #########################################################
+  ## Generated
+  #########################################################
   @doc false
   def changeset(job, attrs) do
     job
@@ -72,10 +90,5 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     job
     |> cast(attrs, list_status())
     |> validate_required(list_status())
-  end
-
-  @spec list_status() :: [status()]
-  def list_status do
-    Ecto.Enum.values(%__MODULE__{}, :status)
   end
 end
