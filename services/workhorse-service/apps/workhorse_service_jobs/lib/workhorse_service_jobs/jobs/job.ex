@@ -50,7 +50,7 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
   @spec list_status() :: [status()]
   def list_status, do: Ecto.Enum.values(%__MODULE__{}, :status)
 
-  # Create Changeset
+  @doc false
   @spec create_changeset(t(), map()) :: Ecto.Changeset.t()
   def create_changeset(job, attrs) do
     job
@@ -58,7 +58,7 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     |> validate_required([:name])
   end
 
-  # Schedule Changeset
+  @doc false
   @spec schedule_changeset(t(), map()) :: Ecto.Changeset.t()
   def schedule_changeset(job, attrs) do
     job
@@ -68,7 +68,17 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     |> validate_future_date(:scheduled_at)
   end
 
-  # Cancel Changeset
+  @doc false
+  @spec start_changeset(t()) :: Ecto.Changeset.t()
+  def start_changeset(job) do
+    job
+    |> change(
+      status: :running,
+      started_at: DateTime.utc_now() |> DateTime.truncate(:second)
+    )
+  end
+
+  @doc false
   @spec cancel_changeset(t()) :: Ecto.Changeset.t()
   def cancel_changeset(job) do
     job
