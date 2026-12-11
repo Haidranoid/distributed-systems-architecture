@@ -3,16 +3,6 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
   import Ecto.Changeset
   import WorkhorseServiceJobs.Jobs.Utils
 
-  @type status ::
-          :created
-          | :scheduled
-          | :queued
-          | :running
-          | :successful
-          | :failed
-          | :canceled
-          | :stopped
-
   @type t :: %__MODULE__{
           id: integer() | nil,
           name: String.t() | nil,
@@ -37,18 +27,6 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
 
     timestamps()
   end
-
-  @doc """
-  Returns the list of valid job statuses.
-
-  ## Examples
-
-     iex> list_status()
-     [:created, :scheduled, :queued, :running, :successful, :failed, :canceled, :stopped]
-
-  """
-  @spec list_status() :: [status()]
-  def list_status, do: Ecto.Enum.values(%__MODULE__{}, :status)
 
   @doc false
   @spec create_changeset(t(), map()) :: Ecto.Changeset.t()
