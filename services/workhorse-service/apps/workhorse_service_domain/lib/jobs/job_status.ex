@@ -44,12 +44,6 @@ defmodule WorkhorseServiceDomain.Jobs.JobStatus do
   def transitions(status), do: Map.get(@transitions, status, [])
 
   @spec can_transition?(t(), t()) :: boolean()
-  def can_transition?(current, target) do
-    if not valid?(current), do: false
-
-    case transitions(current) do
-      valid_transitions when valid_transitions == [] -> false
-      valid_transitions -> target in valid_transitions
-    end
-  end
+  def can_transition?(current, target),
+    do: valid?(current) and Enum.member?(transitions(current), target)
 end
