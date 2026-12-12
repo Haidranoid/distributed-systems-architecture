@@ -1,6 +1,6 @@
 defmodule WorkhorseServiceDomain.Identity do
   @moduledoc """
-  The Identity context.
+  The WorkhorseServiceDomain.Identity context.
   """
 
   alias WorkhorseServiceDomain.Identity.Scope
