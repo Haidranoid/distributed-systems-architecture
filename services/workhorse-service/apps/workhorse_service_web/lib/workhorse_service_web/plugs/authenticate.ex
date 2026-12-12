@@ -52,6 +52,4 @@ defmodule WorkhorseServiceWeb.Plugs.Authenticate do
     |> String.replace("_", " ")
     |> String.capitalize()
   end
-
-  defp error_to_string(_), do: "Unknown Error"
 end
