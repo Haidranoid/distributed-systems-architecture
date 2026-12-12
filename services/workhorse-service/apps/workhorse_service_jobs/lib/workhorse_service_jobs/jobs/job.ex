@@ -2,11 +2,12 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
   use Ecto.Schema
   import Ecto.Changeset
   import WorkhorseServiceJobs.Jobs.Utils
+  alias WorkhorseServiceDomain.Jobs.JobStatus
 
   @type t :: %__MODULE__{
           id: integer() | nil,
           name: String.t() | nil,
-          status: status() | nil,
+          status: JobStatus.t() | nil,
           scheduled_at: DateTime.t() | nil,
           started_at: DateTime.t() | nil,
           completed_at: DateTime.t() | nil,
@@ -76,7 +77,7 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
   @spec update_changeset(t(), map()) :: Ecto.Changeset.t()
   def update_changeset(job, attrs) do
     job
-    |> cast(attrs, list_status())
-    |> validate_required(list_status())
+    |> cast(attrs, JobStatus.all())
+    |> validate_required(JobStatus.all())
   end
 end

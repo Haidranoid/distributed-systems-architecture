@@ -1,3 +1,4 @@
 alias WorkhorseService.Auth.Jwt
 alias WorkhorseServiceDomain.Identity
+alias WorkhorseServiceDomain.Jobs.JobStatus
 alias WorkhorseServiceJobs.Jobs

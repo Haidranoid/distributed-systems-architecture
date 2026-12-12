@@ -7,6 +7,7 @@ defmodule WorkhorseServiceJobs.Jobs do
   alias WorkhorseServiceJobs.Repo
 
   alias WorkhorseServiceJobs.Jobs.Job
+  alias WorkhorseServiceDomain.Jobs.JobStatus
 
   @doc """
   Returns the list of jobs.
@@ -147,7 +148,7 @@ defmodule WorkhorseServiceJobs.Jobs do
       []
 
   """
-  @spec cast_status(String.t() | [String.t()] | term()) :: [Job.status()]
+  @spec cast_status(String.t() | [String.t()] | term()) :: [JobStatus.t()]
   def cast_status(status) when is_binary(status), do: validate_status(status)
 
   def cast_status(list_status) when is_list(list_status),
