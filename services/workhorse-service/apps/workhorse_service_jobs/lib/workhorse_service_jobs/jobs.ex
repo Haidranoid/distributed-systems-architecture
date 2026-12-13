@@ -7,7 +7,7 @@ defmodule WorkhorseServiceJobs.Jobs do
   alias WorkhorseServiceJobs.Repo
 
   alias WorkhorseServiceJobs.Jobs.Job
-  # alias WorkhorseServiceDomain.Jobs
+  alias WorkhorseServiceDomain.Jobs, as: DomainJobs
 
   @doc """
   Returns the list of jobs.
@@ -60,46 +60,42 @@ defmodule WorkhorseServiceJobs.Jobs do
   Schedules a job.
 
   """
-  def schedule_job(%Job{status: :created} = job, attrs) do
-    job
-    |> Job.schedule_changeset(attrs)
-    |> Repo.update()
+  def schedule_job(%Job{} = job, attrs) do
+    if DomainJobs.valid_transition?(job.status, :scheduled) do
+      job
+      |> Job.schedule_changeset(attrs)
+      |> Repo.update()
+    else
+      {:error, :invalid_transition}
+    end
   end
 
-  def schedule_job(%Job{}, _attrs) do
-    {:error, :invalid_transition}
+  @doc """
+  Starts a job.
+
+  """
+  def start_job(%Job{} = job) do
+    if DomainJobs.valid_transition?(job.status, :running) do
+      job
+      |> Job.start_changeset()
+      |> Repo.update()
+    else
+      {:error, :invalid_transition}
+    end
   end
 
   @doc """
   Cancels a job.
 
   """
-  def cancel_job(%Job{status: status} = job) when status in [:created, :scheduled, :queued] do
-    job
-    |> Job.cancel_changeset()
-    |> Repo.update()
-  end
-
-  def cancel_job(%Job{}) do
-    {:error, :invalid_transition}
-  end
-
-  @doc """
-  Updates a job.
-
-  ## Examples
-
-      iex> update_job(job, %{field: new_value})
-      {:ok, %Job{}}
-
-      iex> update_job(job, %{field: bad_value})
-      {:error, %Ecto.Changeset{}}
-
-  """
-  def update_job(%Job{} = job, attrs) do
-    job
-    |> Job.update_changeset(attrs)
-    |> Repo.update()
+  def cancel_job(%Job{} = job) do
+    if DomainJobs.valid_transition?(job.status, :canceled) do
+      job
+      |> Job.cancel_changeset()
+      |> Repo.update()
+    else
+      {:error, :invalid_transition}
+    end
   end
 
   @doc """
@@ -118,16 +114,36 @@ defmodule WorkhorseServiceJobs.Jobs do
     Repo.delete(job)
   end
 
-  @doc """
-  Returns an `%Ecto.Changeset{}` for tracking job changes.
+  # @doc """
+  # Returns an `%Ecto.Changeset{}` for tracking job changes.
 
-  ## Examples
+  ### Examples
 
-      iex> change_job(job)
-      %Ecto.Changeset{data: %Job{}}
+  #    iex> change_job(job)
+  #    %Ecto.Changeset{data: %Job{}}
 
-  """
-  def change_job(%Job{} = job, attrs \\ %{}) do
-    Job.changeset(job, attrs)
-  end
+  # """
+  # def change_job(%Job{} = job, attrs \\ %{}) do
+  #  Job.changeset(job, attrs)
+  # end
+
+  # @doc """
+  # Updates a job.
+  #
+  # ## Examples
+  #
+  #     iex> update_job(job, %{field: new_value})
+  #     {:ok, %Job{}}
+  #
+  #     iex> update_job(job, %{field: bad_value})
+  #     {:error, %Ecto.Changeset{}}
+  #
+  # """
+  # def update_job(%Job{} = job, attrs) do
+  #   job
+  #   |> Job.update_changeset(attrs)
+  #   |> Repo.update()
+  # end
+  #
+  #
 end

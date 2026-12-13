@@ -25,13 +25,13 @@ defmodule WorkhorseServiceWeb.JobController do
     render(conn, :show, job: job)
   end
 
-  def update(conn, %{"id" => id, "job" => job_params}) do
-    job = Jobs.get_job!(id)
-
-    with {:ok, %Job{} = job} <- Jobs.update_job(job, job_params) do
-      render(conn, :show, job: job)
-    end
-  end
+  # def update(conn, %{"id" => id, "job" => job_params}) do
+  #   job = Jobs.get_job!(id)
+  #
+  #   with {:ok, %Job{} = job} <- Jobs.update_job(job, job_params) do
+  #     render(conn, :show, job: job)
+  #   end
+  # end
 
   def delete(conn, %{"id" => id}) do
     job = Jobs.get_job!(id)

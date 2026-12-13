@@ -42,26 +42,26 @@ defmodule WorkhorseServiceWeb.JobControllerTest do
     end
   end
 
-  describe "update job" do
-    setup [:create_job]
-
-    test "renders job when data is valid", %{conn: conn, job: %Job{id: id} = job} do
-      conn = put(conn, ~p"/api/v1/jobs/#{job}", job: @update_attrs)
-      assert %{"id" => ^id} = json_response(conn, 200)["data"]
-
-      conn = get(conn, ~p"/api/v1/jobs/#{id}")
-
-      assert %{
-               "id" => ^id,
-               "name" => "some updated name"
-             } = json_response(conn, 200)["data"]
-    end
-
-    test "renders errors when data is invalid", %{conn: conn, job: job} do
-      conn = put(conn, ~p"/api/v1/jobs/#{job}", job: @invalid_attrs)
-      assert json_response(conn, 422)["errors"] != %{}
-    end
-  end
+  # describe "update job" do
+  #   setup [:create_job]
+  #
+  #   test "renders job when data is valid", %{conn: conn, job: %Job{id: id} = job} do
+  #     conn = put(conn, ~p"/api/v1/jobs/#{job}", job: @update_attrs)
+  #     assert %{"id" => ^id} = json_response(conn, 200)["data"]
+  #
+  #     conn = get(conn, ~p"/api/v1/jobs/#{id}")
+  #
+  #     assert %{
+  #              "id" => ^id,
+  #              "name" => "some updated name"
+  #            } = json_response(conn, 200)["data"]
+  #   end
+  #
+  #   test "renders errors when data is invalid", %{conn: conn, job: job} do
+  #     conn = put(conn, ~p"/api/v1/jobs/#{job}", job: @invalid_attrs)
+  #     assert json_response(conn, 422)["errors"] != %{}
+  #   end
+  # end
 
   describe "delete job" do
     setup [:create_job]

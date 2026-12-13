@@ -1,7 +1,7 @@
 defmodule WorkhorseServiceJobs.Jobs.Job do
   use Ecto.Schema
   import Ecto.Changeset
-  import WorkhorseServiceJobs.Jobs.Utils
+  import WorkhorseServiceJobs.Jobs.ChangesetValidations
   alias WorkhorseServiceDomain.Jobs
 
   @type t :: %__MODULE__{
@@ -29,7 +29,6 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     timestamps()
   end
 
-  @doc false
   @spec create_changeset(t(), map()) :: Ecto.Changeset.t()
   def create_changeset(job, attrs) do
     job
@@ -37,7 +36,6 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     |> validate_required([:name])
   end
 
-  @doc false
   @spec schedule_changeset(t(), map()) :: Ecto.Changeset.t()
   def schedule_changeset(job, attrs) do
     job
@@ -47,7 +45,6 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     |> validate_future_date(:scheduled_at)
   end
 
-  @doc false
   @spec start_changeset(t()) :: Ecto.Changeset.t()
   def start_changeset(job) do
     job
@@ -57,27 +54,9 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     )
   end
 
-  @doc false
   @spec cancel_changeset(t()) :: Ecto.Changeset.t()
   def cancel_changeset(job) do
     job
     |> change(status: :canceled)
-  end
-
-  #########################################################
-  ## Generated
-  #########################################################
-  @doc false
-  def changeset(job, attrs) do
-    job
-    |> cast(attrs, [:name, :status, :scheduled_at, :started_at, :completed_at])
-    |> validate_required([:name, :status, :scheduled_at, :started_at, :completed_at])
-  end
-
-  @spec update_changeset(t(), map()) :: Ecto.Changeset.t()
-  def update_changeset(job, attrs) do
-    job
-    |> cast(attrs, Jobs.all_statuses())
-    |> validate_required(Jobs.all_statuses())
   end
 end

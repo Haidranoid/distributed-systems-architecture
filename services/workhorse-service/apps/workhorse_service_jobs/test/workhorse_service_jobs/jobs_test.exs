@@ -47,30 +47,30 @@ defmodule WorkhorseServiceJobs.JobsTest do
       assert {:error, %Ecto.Changeset{}} = Jobs.create_job(@invalid_attrs)
     end
 
-    test "update_job/2 with valid data updates the job" do
-      job = job_fixture()
+    # test "update_job/2 with valid data updates the job" do
+    #   job = job_fixture()
+    #
+    #   update_attrs = %{
+    #     name: "some updated name",
+    #     status: "some updated status",
+    #     started_at: ~U[2026-11-22 19:22:00Z],
+    #     scheduled_at: ~U[2026-11-22 19:22:00Z],
+    #     completed_at: ~U[2026-11-22 19:22:00Z]
+    #   }
+    #
+    #   assert {:ok, %Job{} = job} = Jobs.update_job(job, update_attrs)
+    #   assert job.name == "some updated name"
+    #   assert job.status == "some updated status"
+    #   assert job.started_at == ~U[2026-11-22 19:22:00Z]
+    #   assert job.scheduled_at == ~U[2026-11-22 19:22:00Z]
+    #   assert job.completed_at == ~U[2026-11-22 19:22:00Z]
+    # end
 
-      update_attrs = %{
-        name: "some updated name",
-        status: "some updated status",
-        started_at: ~U[2026-11-22 19:22:00Z],
-        scheduled_at: ~U[2026-11-22 19:22:00Z],
-        completed_at: ~U[2026-11-22 19:22:00Z]
-      }
-
-      assert {:ok, %Job{} = job} = Jobs.update_job(job, update_attrs)
-      assert job.name == "some updated name"
-      assert job.status == "some updated status"
-      assert job.started_at == ~U[2026-11-22 19:22:00Z]
-      assert job.scheduled_at == ~U[2026-11-22 19:22:00Z]
-      assert job.completed_at == ~U[2026-11-22 19:22:00Z]
-    end
-
-    test "update_job/2 with invalid data returns error changeset" do
-      job = job_fixture()
-      assert {:error, %Ecto.Changeset{}} = Jobs.update_job(job, @invalid_attrs)
-      assert job == Jobs.get_job!(job.id)
-    end
+    # test "update_job/2 with invalid data returns error changeset" do
+    #   job = job_fixture()
+    #   assert {:error, %Ecto.Changeset{}} = Jobs.update_job(job, @invalid_attrs)
+    #   assert job == Jobs.get_job!(job.id)
+    # end
 
     test "delete_job/1 deletes the job" do
       job = job_fixture()
@@ -78,9 +78,9 @@ defmodule WorkhorseServiceJobs.JobsTest do
       assert_raise Ecto.NoResultsError, fn -> Jobs.get_job!(job.id) end
     end
 
-    test "change_job/1 returns a job changeset" do
-      job = job_fixture()
-      assert %Ecto.Changeset{} = Jobs.change_job(job)
-    end
+    # test "change_job/1 returns a job changeset" do
+    #   job = job_fixture()
+    #   assert %Ecto.Changeset{} = Jobs.change_job(job)
+    # end
   end
 end

@@ -42,12 +42,11 @@ defmodule WorkhorseServiceDomain.Jobs do
   def cast_status(_), do: []
 
   @spec to_status(String.t()) :: [Statuses.t()]
-  defp to_status(status) when is_binary(status) do
-    status
-    |> String.to_atom()
-    |> then(fn atom ->
-      atom in all_statuses()
-    end)
+  def to_status(status) when is_binary(status) do
+    case Enum.find(all_statuses(), &(Atom.to_string(&1) == status)) do
+      nil -> []
+      valid_status -> [valid_status]
+    end
   end
 
   #########################################################
@@ -56,14 +55,11 @@ defmodule WorkhorseServiceDomain.Jobs do
   @spec all_transitions() :: Transitions.t()
   def all_transitions(), do: Transitions.all()
 
-  @spec valid_transition?(term()) :: boolean()
-  def valid_transition?(status), do: status in all_transitions()
+  @spec valid_transition?(term(), term()) :: boolean()
+  def valid_transition?(current, target) do
+    valid_status?(current) and Enum.member?(transitions_from(current), target)
+  end
 
   @spec transitions_from(term()) :: [Statuses.t()]
   def transitions_from(status), do: Map.get(Transitions.all(), status, [])
-
-  @spec can_transition?(Transitions.t(), Transitions.t()) :: boolean()
-  def can_transition?(current, target) do
-    valid_status?(current) and transitions_from(current) |> Enum.member?(target)
-  end
 end
