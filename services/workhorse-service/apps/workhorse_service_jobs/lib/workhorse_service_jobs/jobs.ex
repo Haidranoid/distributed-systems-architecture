@@ -3,7 +3,7 @@ defmodule WorkhorseServiceJobs.Jobs do
   The Jobs context.
   """
 
-  import Ecto.Query, warn: false
+  # import Ecto.Query, warn: false
   alias WorkhorseServiceJobs.Repo
 
   alias WorkhorseServiceJobs.Jobs.Job
@@ -60,6 +60,8 @@ defmodule WorkhorseServiceJobs.Jobs do
   Schedules a job.
 
   """
+  @spec schedule_job(Job.t(), map()) ::
+          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def schedule_job(%Job{} = job, attrs) do
     if DomainJobs.valid_transition?(job.status, :scheduled) do
       job
@@ -74,6 +76,8 @@ defmodule WorkhorseServiceJobs.Jobs do
   Starts a job.
 
   """
+  @spec start_job(Job.t()) ::
+          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def start_job(%Job{} = job) do
     if DomainJobs.valid_transition?(job.status, :running) do
       job
@@ -88,6 +92,8 @@ defmodule WorkhorseServiceJobs.Jobs do
   Cancels a job.
 
   """
+  @spec cancel_job(Job.t()) ::
+          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def cancel_job(%Job{} = job) do
     if DomainJobs.valid_transition?(job.status, :canceled) do
       job
