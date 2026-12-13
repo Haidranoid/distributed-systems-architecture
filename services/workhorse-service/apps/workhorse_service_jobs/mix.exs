@@ -12,14 +12,18 @@ defmodule WorkhorseServiceJobs.MixProject do
       elixir: "~> 1.20",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
-      deps: deps()
+      deps: deps(),
+      aliases: aliases()
     ]
   end
 
-  # Run "mix help compile.app" to learn about applications.
+  # Configuration for the OTP application.
+  #
+  # Type `mix help compile.app` for more information.
   def application do
     [
-      extra_applications: [:logger]
+      mod: {WorkhorseServiceJobs.Application, []},
+      extra_applications: [:logger, :runtime_tools]
     ]
   end
 
@@ -37,5 +41,18 @@ defmodule WorkhorseServiceJobs.MixProject do
       # {:sibling_app_in_umbrella, in_umbrella: true}
       {:workhorse_service_domain, in_umbrella: true}
     ]
+  end
+
+  # Aliases are shortcuts or tasks specific to the current project.
+  # For example, to install project dependencies and perform other setup tasks, run:
+  #
+  #     $ mix setup
+  #
+  # See the documentation for `Mix` for more info on aliases.
+  #
+  # Aliases listed here are available only for this project
+  # and cannot be accessed from applications inside the apps/ folder.
+  defp aliases do
+    []
   end
 end
