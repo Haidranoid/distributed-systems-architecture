@@ -22,7 +22,4 @@ defmodule WorkhorseServiceDomain.Jobs.Statuses do
 
   @spec all() :: [t()]
   def all, do: @statuses
-
-  @spec valid?(term()) :: boolean()
-  def valid?(status), do: status in @statuses
 end

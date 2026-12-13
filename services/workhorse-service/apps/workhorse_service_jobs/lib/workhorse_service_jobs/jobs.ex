@@ -7,7 +7,7 @@ defmodule WorkhorseServiceJobs.Jobs do
   alias WorkhorseServiceJobs.Repo
 
   alias WorkhorseServiceJobs.Jobs.Job
-  alias WorkhorseServiceDomain.Jobs
+  # alias WorkhorseServiceDomain.Jobs
 
   @doc """
   Returns the list of jobs.

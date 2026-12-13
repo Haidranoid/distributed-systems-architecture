@@ -16,7 +16,4 @@ defmodule WorkhorseServiceDomain.Jobs.Transitions do
 
   @spec all() :: t()
   def all, do: @transitions
-
-  @spec valid?(term()) :: boolean()
-  def valid?(transition), do: Map.has_key?(@transitions, transition)
 end
