@@ -95,7 +95,20 @@ defmodule WorkhorseServiceJobs.JobsTest do
     end
 
     test "returns an error when scheduled_at is past" do
-      assert true == true
+      job_created = JobsFixtures.create_job()
+      past_schedule_date = JobsFixtures.create_utc_date(-2)
+
+      attrs = %{scheduled_at: past_schedule_date}
+
+      assert {:error, %Ecto.Changeset{errors: errors} = changeset} =
+               Jobs.schedule_job(job_created, attrs)
+
+      assert errors != []
+
+      assert Enum.any?(errors, fn error ->
+               {field, _reasons} = error
+               field == :scheduled_at
+             end)
     end
 
     test "returns an error when scheduled_at is equal to the current one" do
