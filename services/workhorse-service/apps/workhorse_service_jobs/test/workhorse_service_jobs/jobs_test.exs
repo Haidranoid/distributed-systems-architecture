@@ -1,8 +1,33 @@
 defmodule WorkhorseServiceJobs.JobsTest do
+  alias WorkhorseServiceJobs.JobsFixtures
   use WorkhorseServiceJobs.DataCase, async: true
 
   alias WorkhorseServiceJobs.Jobs
   alias WorkhorseServiceJobs.Jobs.Job
+  alias WorkhorseServiceJobs.JobsFixtures
+
+  describe "list_jobs/0" do
+    test "returns a list with all the jobs" do
+      jobs = Jobs.list_jobs()
+
+      assert is_list(jobs)
+      assert Enum.all?(jobs, &is_struct(&1, Job))
+    end
+  end
+
+  describe "get_job!/1" do
+    test "returns a job with a valid id" do
+      job_created = JobsFixtures.create_job(%{name: "Public post"})
+
+      assert job = Jobs.get_job!(job_created.id)
+
+      assert job.name == "Public post"
+      assert job.status == :created
+      assert job.scheduled_at == nil
+      assert job.started_at == nil
+      assert job.completed_at == nil
+    end
+  end
 
   describe "create_job/1" do
     test "creates a job with valid attributes" do

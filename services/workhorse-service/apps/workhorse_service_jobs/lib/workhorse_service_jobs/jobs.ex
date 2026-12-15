@@ -18,6 +18,7 @@ defmodule WorkhorseServiceJobs.Jobs do
       [%Job{}, ...]
 
   """
+  @spec list_jobs() :: [Job.t()]
   def list_jobs do
     Repo.all(Job)
   end
@@ -36,6 +37,7 @@ defmodule WorkhorseServiceJobs.Jobs do
       ** (Ecto.NoResultsError)
 
   """
+  @spec get_job!(term()) :: Job.t() | Ecto.NoResultsError
   def get_job!(id), do: Repo.get!(Job, id)
 
   @doc """
