@@ -103,12 +103,8 @@ defmodule WorkhorseServiceJobs.JobsTest do
       assert {:error, %Ecto.Changeset{errors: errors} = changeset} =
                Jobs.schedule_job(job_created, attrs)
 
-      assert errors != []
-
-      assert Enum.any?(errors, fn error ->
-               {field, _reasons} = error
-               field == :scheduled_at
-             end)
+      assert is_list(errors) and errors != []
+      assert Enum.any?(errors, fn {field, _reasons} = error -> field == :scheduled_at end)
     end
 
     test "returns an error when scheduled_at is equal to the current one" do
