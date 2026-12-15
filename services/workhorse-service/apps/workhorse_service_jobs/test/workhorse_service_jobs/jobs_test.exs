@@ -7,16 +7,26 @@ defmodule WorkhorseServiceJobs.JobsTest do
   alias WorkhorseServiceJobs.JobsFixtures
 
   describe "list_jobs/0" do
-    test "returns a list with all the jobs" do
+    test "returns an empty list" do
+      jobs = Jobs.list_jobs()
+
+      assert jobs == []
+    end
+
+    test "returns a list with 2 jobs" do
+      JobsFixtures.create_job(%{name: "Job 1"})
+      JobsFixtures.create_job(%{name: "Job 2"})
+
       jobs = Jobs.list_jobs()
 
       assert is_list(jobs)
+      assert length(jobs) == 2
       assert Enum.all?(jobs, &is_struct(&1, Job))
     end
   end
 
   describe "get_job!/1" do
-    test "returns a job with a valid id" do
+    test "returns a job with using a valid job.id" do
       job_created = JobsFixtures.create_job(%{name: "Public post"})
 
       assert job = Jobs.get_job!(job_created.id)
@@ -26,6 +36,19 @@ defmodule WorkhorseServiceJobs.JobsTest do
       assert job.scheduled_at == nil
       assert job.started_at == nil
       assert job.completed_at == nil
+    end
+
+    test "raises an exception when the job is not found" do
+      # Match only the exception module
+      assert_raise Ecto.NoResultsError, fn ->
+        Jobs.get_job!(1)
+      end
+
+      # Match both the exception module and message (String or Regex)
+      # assert_raise ArgumentError, ~r/invalid status/, fn ->
+      assert_raise Ecto.Query.CastError, ~r/cannot be cast to type :id/, fn ->
+        Jobs.get_job!("one")
+      end
     end
   end
 
