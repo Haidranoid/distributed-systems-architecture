@@ -1,6 +1,8 @@
 defmodule WorkhorseServiceJobsTest do
   use ExUnit.Case, async: true
   alias WorkhorseServiceJobs.Repo
+  alias WorkhorseServiceJobs.Jobs.Job
+
   doctest WorkhorseServiceJobs
 
   setup tags do
@@ -12,5 +14,12 @@ defmodule WorkhorseServiceJobsTest do
 
   test "greets the world" do
     assert WorkhorseServiceJobs.hello() == :world
+  end
+
+  test "returns the list of jobs" do
+    result = WorkhorseServiceJobs.Jobs.list_jobs()
+
+    assert is_list(result)
+    assert Enum.all?(result, &is_struct(&1, Job))
   end
 end

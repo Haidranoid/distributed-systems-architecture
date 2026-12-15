@@ -43,13 +43,14 @@ defmodule WorkhorseServiceJobs.Jobs do
 
   ## Examples
 
-      iex> create_job(%{field: value})
+      iex> create_job(%{name: "Generate report"})
       {:ok, %Job{}}
 
-      iex> create_job(%{field: bad_value})
+      iex> create_job(%{name: :invalid_value})
       {:error, %Ecto.Changeset{}}
 
   """
+  @spec create_job(map()) :: {:ok, %Job{}} | {:error, %Ecto.Changeset{}}
   def create_job(attrs) do
     %Job{}
     |> Job.create_changeset(attrs)
