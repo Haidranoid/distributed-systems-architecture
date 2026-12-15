@@ -63,7 +63,7 @@ defmodule WorkhorseServiceJobs.Jobs do
   @spec schedule_job(Job.t(), map()) ::
           {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def schedule_job(%Job{} = job, attrs) do
-    if DomainJobs.valid_transition?(job.status, :scheduled) do
+    if DomainJobs.can_transition?(job.status, :scheduled) do
       job
       |> Job.schedule_changeset(attrs)
       |> Repo.update()
@@ -79,7 +79,7 @@ defmodule WorkhorseServiceJobs.Jobs do
   @spec start_job(Job.t()) ::
           {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def start_job(%Job{} = job) do
-    if DomainJobs.valid_transition?(job.status, :running) do
+    if DomainJobs.can_transition?(job.status, :running) do
       job
       |> Job.start_changeset()
       |> Repo.update()
@@ -95,7 +95,7 @@ defmodule WorkhorseServiceJobs.Jobs do
   @spec cancel_job(Job.t()) ::
           {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def cancel_job(%Job{} = job) do
-    if DomainJobs.valid_transition?(job.status, :canceled) do
+    if DomainJobs.can_transition?(job.status, :canceled) do
       job
       |> Job.cancel_changeset()
       |> Repo.update()
