@@ -6,8 +6,8 @@ defmodule WorkhorseServiceDomain.Jobs.Transitions do
   @transitions %{
     created: [:scheduled, :queued, :canceled],
     scheduled: [:queued, :canceled],
-    queued: [:running, :canceled],
-    running: [:successful, :failed, :stopped],
+    queued: [:started, :canceled],
+    started: [:successful, :failed, :stopped],
     stopped: [],
     successful: [],
     failed: [],

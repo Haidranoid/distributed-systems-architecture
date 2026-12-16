@@ -6,10 +6,14 @@ defmodule WorkhorseServiceJobs.JobsFixtures do
 
   alias WorkhorseServiceJobs.Jobs
 
+  def utc_datetime?(value) do
+    match?(%DateTime{time_zone: "Etc/UTC"}, value)
+  end
+
   @doc """
   Generate a job.
   """
-  def job_fixture(attrs \\ %{name: "Generate report"}) do
+  def job_created_fixture(attrs \\ %{name: "Generate report"}) do
     {:ok, job} =
       attrs
       |> Jobs.create_job()
@@ -27,5 +31,21 @@ defmodule WorkhorseServiceJobs.JobsFixtures do
       |> DateTime.truncate(:second)
 
     utc_date
+  end
+
+  def job_scheduled_fixture(attrs \\ %{scheduled_at: utc_date_fixture()}) do
+    {:ok, job} =
+      job_created_fixture()
+      |> Jobs.schedule_job(attrs)
+
+    job
+  end
+
+  def job_queued_fixture() do
+    {:ok, job} =
+      job_scheduled_fixture()
+      |> Jobs.queue_job()
+
+    job
   end
 end

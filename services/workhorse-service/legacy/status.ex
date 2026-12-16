@@ -1,7 +1,7 @@
 defmodule WorkhorseServiceJobs.Jobs.Status do
-  @type t :: :created | :scheduled | :canceled | :running | :failure | :success
+  @type t :: :created | :scheduled | :canceled | :started | :failure | :success
 
-  @status [:created, :scheduled, :canceled, :running, :failure, :success]
+  @status [:created, :scheduled, :canceled, :started, :failure, :success]
   # @status_as_strings Enum.map(@status, &Atom.to_string/1)
 
   for status <- @status do

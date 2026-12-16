@@ -14,8 +14,8 @@ defmodule WorkhorseServiceJobs.JobsTest do
     end
 
     test "returns a list with 2 jobs" do
-      job_fixture(%{name: "Job 1"})
-      job_fixture(%{name: "Job 2"})
+      job_created_fixture(%{name: "Job 1"})
+      job_created_fixture(%{name: "Job 2"})
 
       jobs = Jobs.list_jobs()
 
@@ -27,7 +27,7 @@ defmodule WorkhorseServiceJobs.JobsTest do
 
   describe "get_job!/1" do
     test "returns a single job" do
-      job_created = job_fixture(%{name: "Public post"})
+      job_created = job_created_fixture(%{name: "Public post"})
 
       assert job = Jobs.get_job!(job_created.id)
 
@@ -95,7 +95,7 @@ defmodule WorkhorseServiceJobs.JobsTest do
     end
 
     test "returns an error when scheduled_at is in the past date" do
-      job_created = job_fixture()
+      job_created = job_created_fixture()
       past_schedule_date = utc_date_fixture(-2)
 
       attrs = %{scheduled_at: past_schedule_date}
@@ -110,7 +110,7 @@ defmodule WorkhorseServiceJobs.JobsTest do
     end
 
     test "returns an error when scheduled_at is equal to the present" do
-      job_created = job_fixture()
+      job_created = job_created_fixture()
       now_schedule_date = utc_date_fixture(0, :second)
 
       attrs = %{scheduled_at: now_schedule_date}
@@ -121,9 +121,44 @@ defmodule WorkhorseServiceJobs.JobsTest do
     end
   end
 
+  describe "start_job/1" do
+    test "starts a job with status equal to :queued" do
+      job_in_queue = job_queued_fixture()
+
+      assert job_in_queue.status == :queued
+
+      assert {:ok, %Job{} = job_started} = Jobs.start_job(job_in_queue)
+
+      assert job_started.name == "Generate report"
+      assert job_started.status == :started
+      assert job_started.scheduled_at == job_in_queue.scheduled_at
+      assert job_started.completed_at == nil
+
+      assert utc_datetime?(job_started.started_at)
+    end
+
+    test "returns :invalid_transition when job.status is :scheduled and tries to be started" do
+      job_scheduled = job_scheduled_fixture()
+
+      assert job_scheduled.status == :scheduled
+
+      assert {:error, :invalid_transition} = Jobs.start_job(job_scheduled)
+    end
+
+    test "returns :invalid_transition when job.status is :canceled and tries to be started" do
+      job_created = job_created_fixture()
+
+      assert {:ok, %Job{status: status} = job_canceled} = Jobs.cancel_job(job_created)
+
+      assert status == :canceled
+
+      assert {:error, :invalid_transition} = Jobs.start_job(job_created)
+    end
+  end
+
   describe "stop_job/1" do
     test "returns :invalid_transition when job.status is :created and tries to be stopped" do
-      job_created = job_fixture()
+      job_created = job_created_fixture()
 
       assert {:error, :invalid_transition} = Jobs.stop_job(job_created)
     end

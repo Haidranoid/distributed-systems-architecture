@@ -75,12 +75,25 @@ defmodule WorkhorseServiceJobs.Jobs do
   end
 
   @doc """
+  Queues a job.
+  """
+  @spec queue_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  def queue_job(%Job{} = job) do
+    if DomainJobs.can_transition?(job.status, :queued) do
+      job
+      |> Job.queue_changeset()
+      |> Repo.update()
+    else
+      {:error, :invalid_transition}
+    end
+  end
+
+  @doc """
   Starts a job.
   """
-  @spec start_job(Job.t()) ::
-          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec start_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def start_job(%Job{} = job) do
-    if DomainJobs.can_transition?(job.status, :running) do
+    if DomainJobs.can_transition?(job.status, :started) do
       job
       |> Job.start_changeset()
       |> Repo.update()
@@ -92,8 +105,7 @@ defmodule WorkhorseServiceJobs.Jobs do
   @doc """
   Stops a job.
   """
-  @spec stop_job(Job.t()) ::
-          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec stop_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def stop_job(%Job{} = job) do
     if DomainJobs.can_transition?(job.status, :stopped) do
       job
@@ -107,8 +119,7 @@ defmodule WorkhorseServiceJobs.Jobs do
   @doc """
   Cancels a job.
   """
-  @spec cancel_job(Job.t()) ::
-          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec cancel_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def cancel_job(%Job{} = job) do
     if DomainJobs.can_transition?(job.status, :canceled) do
       job

@@ -2,12 +2,12 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
   use Ecto.Schema
   import Ecto.Changeset
   import WorkhorseServiceJobs.Jobs.ChangesetValidations
-  alias WorkhorseServiceDomain.Jobs
+  alias WorkhorseServiceDomain.Jobs.Statuses
 
   @type t :: %__MODULE__{
           id: integer() | nil,
           name: String.t() | nil,
-          status: Jobs.Statuses.t() | nil,
+          status: Statuses.t() | nil,
           scheduled_at: DateTime.t() | nil,
           started_at: DateTime.t() | nil,
           completed_at: DateTime.t() | nil,
@@ -17,7 +17,7 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
 
   schema "jobs" do
     field(:status, Ecto.Enum,
-      values: [:created, :scheduled, :queued, :running, :successful, :failed, :canceled, :stopped],
+      values: Statuses.all(),
       default: :created
     )
 
@@ -45,11 +45,17 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     |> validate_future_date(:scheduled_at)
   end
 
+  @spec queue_changeset(t()) :: Ecto.Changeset.t()
+  def queue_changeset(job) do
+    job
+    |> change(status: :queued)
+  end
+
   @spec start_changeset(t()) :: Ecto.Changeset.t()
   def start_changeset(job) do
     job
     |> change(
-      status: :running,
+      status: :started,
       started_at: DateTime.utc_now() |> DateTime.truncate(:second)
     )
   end

@@ -3,7 +3,7 @@ defmodule WorkhorseServiceDomain.Jobs.Statuses do
           :created
           | :scheduled
           | :queued
-          | :running
+          | :started
           | :successful
           | :failed
           | :canceled
@@ -13,7 +13,7 @@ defmodule WorkhorseServiceDomain.Jobs.Statuses do
     :created,
     :scheduled,
     :queued,
-    :running,
+    :started,
     :successful,
     :failed,
     :canceled,

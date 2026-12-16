@@ -21,8 +21,8 @@ defmodule WorkhorseServiceDomain.Jobs do
 
   ## Examples
 
-      iex> cast_status("running")
-      [:running]
+      iex> cast_status("started")
+      [:started]
 
       iex> cast_status(["created", "invalid", "success"])
       [:created, :success]
