@@ -9,7 +9,7 @@ defmodule WorkhorseServiceJobs.JobsFixtures do
   @doc """
   Generate a job.
   """
-  def create_job(attrs \\ %{name: "Generate report"}) do
+  def job_fixture(attrs \\ %{name: "Generate report"}) do
     {:ok, job} =
       attrs
       |> Jobs.create_job()
@@ -18,11 +18,9 @@ defmodule WorkhorseServiceJobs.JobsFixtures do
   end
 
   @doc """
-  Generates the date to be used in a job.
-
-  Uses the UTC format and the amount and unit passed are added/substracted relative to now
+  Generates a UTC date to be used in a job.
   """
-  def create_utc_date(amount \\ 1, unit \\ :day) do
+  def utc_date_fixture(amount \\ 1, unit \\ :day) do
     utc_date =
       DateTime.utc_now()
       |> DateTime.add(amount, unit)

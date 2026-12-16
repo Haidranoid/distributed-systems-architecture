@@ -61,7 +61,6 @@ defmodule WorkhorseServiceJobs.Jobs do
 
   @doc """
   Schedules a job.
-
   """
   @spec schedule_job(Job.t(), map()) ::
           {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
@@ -77,7 +76,6 @@ defmodule WorkhorseServiceJobs.Jobs do
 
   @doc """
   Starts a job.
-
   """
   @spec start_job(Job.t()) ::
           {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
@@ -92,8 +90,22 @@ defmodule WorkhorseServiceJobs.Jobs do
   end
 
   @doc """
-  Cancels a job.
+  Stops a job.
+  """
+  @spec stop_job(Job.t()) ::
+          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  def stop_job(%Job{} = job) do
+    if DomainJobs.can_transition?(job.status, :stopped) do
+      job
+      |> Job.stop_changeset()
+      |> Repo.update()
+    else
+      {:error, :invalid_transition}
+    end
+  end
 
+  @doc """
+  Cancels a job.
   """
   @spec cancel_job(Job.t()) ::
           {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}

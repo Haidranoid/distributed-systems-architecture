@@ -59,4 +59,10 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     job
     |> change(status: :canceled)
   end
+
+  @spec stop_changeset(t()) :: Ecto.Changeset.t()
+  def stop_changeset(job) do
+    job
+    |> change(status: :stopped)
+  end
 end

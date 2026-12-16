@@ -1,10 +1,10 @@
 defmodule WorkhorseServiceJobs.JobsTest do
-  alias WorkhorseServiceJobs.JobsFixtures
   use WorkhorseServiceJobs.DataCase, async: true
+
+  import WorkhorseServiceJobs.JobsFixtures
 
   alias WorkhorseServiceJobs.Jobs
   alias WorkhorseServiceJobs.Jobs.Job
-  alias WorkhorseServiceJobs.JobsFixtures
 
   describe "list_jobs/0" do
     test "returns an empty list" do
@@ -14,8 +14,8 @@ defmodule WorkhorseServiceJobs.JobsTest do
     end
 
     test "returns a list with 2 jobs" do
-      JobsFixtures.create_job(%{name: "Job 1"})
-      JobsFixtures.create_job(%{name: "Job 2"})
+      job_fixture(%{name: "Job 1"})
+      job_fixture(%{name: "Job 2"})
 
       jobs = Jobs.list_jobs()
 
@@ -26,8 +26,8 @@ defmodule WorkhorseServiceJobs.JobsTest do
   end
 
   describe "get_job!/1" do
-    test "returns a job with using a valid job.id" do
-      job_created = JobsFixtures.create_job(%{name: "Public post"})
+    test "returns a single job" do
+      job_created = job_fixture(%{name: "Public post"})
 
       assert job = Jobs.get_job!(job_created.id)
 
@@ -94,25 +94,38 @@ defmodule WorkhorseServiceJobs.JobsTest do
       assert job_scheduled.completed_at == nil
     end
 
-    test "returns an error when scheduled_at is past" do
-      job_created = JobsFixtures.create_job()
-      past_schedule_date = JobsFixtures.create_utc_date(-2)
+    test "returns an error when scheduled_at is in the past date" do
+      job_created = job_fixture()
+      past_schedule_date = utc_date_fixture(-2)
 
       attrs = %{scheduled_at: past_schedule_date}
 
-      assert {:error, %Ecto.Changeset{errors: errors} = changeset} =
-               Jobs.schedule_job(job_created, attrs)
+      # assert {:error, %Ecto.Changeset{errors: errors} = changeset} = Jobs.schedule_job(job_created, attrs)
+      # assert is_list(errors) and errors != []
+      # assert Enum.any?(errors, fn {field, _reasons} = error -> field == :scheduled_at end)
 
-      assert is_list(errors) and errors != []
-      assert Enum.any?(errors, fn {field, _reasons} = error -> field == :scheduled_at end)
+      assert {:error, changeset} = Jobs.schedule_job(job_created, attrs)
+
+      assert %{scheduled_at: ["must be a future date"]} = errors_on(changeset)
     end
 
-    test "returns an error when scheduled_at is equal to the current one" do
-      assert true == true
-    end
+    test "returns an error when scheduled_at is equal to the present" do
+      job_created = job_fixture()
+      now_schedule_date = utc_date_fixture(0, :second)
 
-    test "returns an error when status transition is not allowed" do
-      assert true == true
+      attrs = %{scheduled_at: now_schedule_date}
+
+      assert {:error, changeset} = Jobs.schedule_job(job_created, attrs)
+
+      assert %{scheduled_at: ["must be a future date"]} = errors_on(changeset)
+    end
+  end
+
+  describe "stop_job/1" do
+    test "returns :invalid_transition when job.status is :created and tries to be stopped" do
+      job_created = job_fixture()
+
+      assert {:error, :invalid_transition} = Jobs.stop_job(job_created)
     end
   end
 end
