@@ -10,11 +10,16 @@ defmodule WorkhorseServiceSchedulers.Application do
     children = [
       # Starts a worker by calling: WorkhorseServiceSchedulers.Worker.start_link(arg)
       # {WorkhorseServiceSchedulers.Worker, arg}
+      WorkhorseServiceSchedulers.Scheduler
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
     # for other strategies and supported options
-    opts = [strategy: :one_for_one, name: WorkhorseServiceSchedulers.Supervisor]
+    opts = [
+      strategy: :one_for_one,
+      name: WorkhorseServiceSchedulers.Supervisor
+    ]
+
     Supervisor.start_link(children, opts)
   end
 end
