@@ -148,11 +148,11 @@ defmodule WorkhorseServiceJobs.JobsTest do
     test "returns :invalid_transition when status is :canceled and tries to be started" do
       job_created = job_created_fixture()
 
-      assert {:ok, %Job{status: status}} = Jobs.cancel_job(job_created)
+      assert {:ok, %Job{} = job_canceled} = Jobs.cancel_job(job_created)
 
-      assert status == :canceled
+      assert job_canceled.status == :canceled
 
-      assert {:error, :invalid_transition} = Jobs.start_job(job_created)
+      assert {:error, :invalid_transition} = Jobs.start_job(job_canceled)
     end
   end
 

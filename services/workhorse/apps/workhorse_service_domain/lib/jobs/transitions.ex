@@ -4,13 +4,13 @@ defmodule WorkhorseServiceDomain.Jobs.Transitions do
   @type t :: %{required(Statuses.t()) => [Statuses.t()]}
 
   @transitions %{
-    created: [:scheduled, :queued, :canceled],
+    created: [:scheduled, :canceled],
     scheduled: [:queued, :canceled],
     queued: [:started, :canceled],
-    started: [:completed, :failed, :stopped],
-    stopped: [],
+    started: [:completed, :failed, :stopped, :canceled],
     completed: [],
     failed: [],
+    stopped: [],
     canceled: []
   }
 

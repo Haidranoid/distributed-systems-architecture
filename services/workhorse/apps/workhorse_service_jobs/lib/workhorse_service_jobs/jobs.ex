@@ -37,7 +37,7 @@ defmodule WorkhorseServiceJobs.Jobs do
       ** (Ecto.NoResultsError)
 
   """
-  @spec get_job!(term()) :: Job.t() | Ecto.NoResultsError
+  @spec get_job!(term()) :: Job.t()
   def get_job!(id), do: Repo.get!(Job, id)
 
   @doc """
@@ -96,6 +96,36 @@ defmodule WorkhorseServiceJobs.Jobs do
     if DomainJobs.can_transition?(job.status, :started) do
       job
       |> Job.start_changeset()
+      |> Repo.update()
+    else
+      {:error, :invalid_transition}
+    end
+  end
+
+  @doc """
+  Completes a job.
+  """
+  @spec complete_job(Job.t()) ::
+          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  def complete_job(%Job{} = job) do
+    if DomainJobs.can_transition?(job.status, :completed) do
+      job
+      |> Job.complete_changeset()
+      |> Repo.update()
+    else
+      {:error, :invalid_transition}
+    end
+  end
+
+  @doc """
+  Fails a job.
+  """
+  @spec fail_job(Job.t()) ::
+          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  def fail_job(%Job{} = job) do
+    if DomainJobs.can_transition?(job.status, :failed) do
+      job
+      |> Job.fail_changeset()
       |> Repo.update()
     else
       {:error, :invalid_transition}
