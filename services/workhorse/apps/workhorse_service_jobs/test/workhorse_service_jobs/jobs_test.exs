@@ -53,7 +53,7 @@ defmodule WorkhorseServiceJobs.JobsTest do
   end
 
   describe "create_job/1" do
-    test "creates a job with valid attributes" do
+    test "creates a job when name is valid" do
       attrs = %{name: "Generate report"}
 
       assert {:ok, %Job{} = job} = Jobs.create_job(attrs)
@@ -73,7 +73,7 @@ defmodule WorkhorseServiceJobs.JobsTest do
   end
 
   describe "schedule_job/2" do
-    test "schedules a job with a future date" do
+    test "schedules a job when is a future date" do
       {:ok, %Job{} = job_created} =
         Jobs.create_job(%{name: "Generate report"})
 
@@ -94,7 +94,7 @@ defmodule WorkhorseServiceJobs.JobsTest do
       assert job_scheduled.completed_at == nil
     end
 
-    test "returns an error when scheduled_at is in the past date" do
+    test "returns an error when scheduled_at is a past date" do
       job_created = job_created_fixture()
       past_schedule_date = utc_date_fixture(-2)
 
@@ -109,7 +109,7 @@ defmodule WorkhorseServiceJobs.JobsTest do
       assert %{scheduled_at: ["must be a future date"]} = errors_on(changeset)
     end
 
-    test "returns an error when scheduled_at is equal to the present" do
+    test "returns an error when scheduled_at is now" do
       job_created = job_created_fixture()
       now_schedule_date = utc_date_fixture(0, :second)
 
@@ -122,7 +122,7 @@ defmodule WorkhorseServiceJobs.JobsTest do
   end
 
   describe "start_job/1" do
-    test "starts a job with status equal to :queued" do
+    test "starts a job when status is :queued" do
       job_in_queue = job_queued_fixture()
 
       assert job_in_queue.status == :queued
@@ -137,7 +137,7 @@ defmodule WorkhorseServiceJobs.JobsTest do
       assert utc_datetime?(job_started.started_at)
     end
 
-    test "returns :invalid_transition when job.status is :scheduled and tries to be started" do
+    test "returns :invalid_transition when status is :scheduled and tries to be started" do
       job_scheduled = job_scheduled_fixture()
 
       assert job_scheduled.status == :scheduled
@@ -145,10 +145,10 @@ defmodule WorkhorseServiceJobs.JobsTest do
       assert {:error, :invalid_transition} = Jobs.start_job(job_scheduled)
     end
 
-    test "returns :invalid_transition when job.status is :canceled and tries to be started" do
+    test "returns :invalid_transition when status is :canceled and tries to be started" do
       job_created = job_created_fixture()
 
-      assert {:ok, %Job{status: status} = job_canceled} = Jobs.cancel_job(job_created)
+      assert {:ok, %Job{status: status}} = Jobs.cancel_job(job_created)
 
       assert status == :canceled
 
@@ -157,7 +157,7 @@ defmodule WorkhorseServiceJobs.JobsTest do
   end
 
   describe "stop_job/1" do
-    test "returns :invalid_transition when job.status is :created and tries to be stopped" do
+    test "returns :invalid_transition when status is :created and tries to be stopped" do
       job_created = job_created_fixture()
 
       assert {:error, :invalid_transition} = Jobs.stop_job(job_created)

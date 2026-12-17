@@ -60,15 +60,39 @@ defmodule WorkhorseServiceJobs.Jobs.Job do
     )
   end
 
+  @spec complete_changeset(t()) :: Ecto.Changeset.t()
+  def complete_changeset(job) do
+    job
+    |> change(
+      status: :completed,
+      completed_at: DateTime.utc_now() |> DateTime.truncate(:second)
+    )
+  end
+
+  @spec fail_changeset(t()) :: Ecto.Changeset.t()
+  def fail_changeset(job) do
+    job
+    |> change(
+      status: :failed,
+      completed_at: DateTime.utc_now() |> DateTime.truncate(:second)
+    )
+  end
+
   @spec cancel_changeset(t()) :: Ecto.Changeset.t()
   def cancel_changeset(job) do
     job
-    |> change(status: :canceled)
+    |> change(
+    status: :canceled,
+      completed_at: DateTime.utc_now() |> DateTime.truncate(:second)
+    )
   end
 
   @spec stop_changeset(t()) :: Ecto.Changeset.t()
   def stop_changeset(job) do
     job
-    |> change(status: :stopped)
+    |> change(
+    status: :stopped,
+      completed_at: DateTime.utc_now() |> DateTime.truncate(:second)
+    )
   end
 end
