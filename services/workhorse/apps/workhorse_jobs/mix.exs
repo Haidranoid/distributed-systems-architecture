@@ -49,6 +49,10 @@ defmodule WorkhorseJobs.MixProject do
   defp aliases do
     [
       setup: ["deps.get", "ecto.setup"],
+      "setup.test": [
+        "cmd env MIX_ENV=test mix ecto.create -r WorkhorseJobs.Repo",
+        "cmd env MIX_ENV=test mix ecto.migrate -r WorkhorseJobs.Repo"
+      ],
       "ecto.setup": ["ecto.create", "ecto.migrate"],
       test: ["ecto.create --quiet", "ecto.migrate --quiet", "test"]
       # MIX_ENV=test mix ecto.create -r WorkhorseJobs.Repo
