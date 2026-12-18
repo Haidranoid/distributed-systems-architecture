@@ -10,7 +10,7 @@ Una configuración habitual en `test/test_helper.exs` es:
 ExUnit.start(max_cases: 4)
 
 Ecto.Adapters.SQL.Sandbox.mode(
-  WorkhorseServiceJobs.Repo,
+  WorkhorseJobs.Repo,
   :manual
 )
 ```
@@ -127,7 +127,7 @@ Para un proyecto Umbrella como Workhorse Service, una configuración inicial raz
 ExUnit.start(max_cases: 4)
 
 Ecto.Adapters.SQL.Sandbox.mode(
-  WorkhorseServiceJobs.Repo,
+  WorkhorseJobs.Repo,
   :manual
 )
 ```
@@ -140,7 +140,7 @@ En versiones modernas de Ecto SQL se puede utilizar `start_owner!/2` y `stop_own
 setup tags do
   pid =
     Ecto.Adapters.SQL.Sandbox.start_owner!(
-      WorkhorseServiceJobs.Repo,
+      WorkhorseJobs.Repo,
       shared: not tags[:async]
     )
 
@@ -181,7 +181,7 @@ ExUnit.start(max_cases: 4)
 
 ```elixir
 # config/test.exs
-config :workhorse_service_jobs, WorkhorseServiceJobs.Repo,
+config :workhorse_jobs, WorkhorseJobs.Repo,
   pool: Ecto.Adapters.SQL.Sandbox,
   pool_size: 10
 ```
@@ -205,7 +205,7 @@ grep -R "use Ecto.Repo" apps/
 Para localizar referencias a los repositorios:
 
 ```bash
-grep -R "WorkhorseServiceJobs.Repo\|WorkhorseService.Repo" apps/*/lib/
+grep -R "WorkhorseJobs.Repo\|WorkhorseService.Repo" apps/*/lib/
 ```
 
 También se puede consultar el límite de conexiones de PostgreSQL:
@@ -262,7 +262,7 @@ En el `test_helper.exs` de la aplicación que posee el Repo:
 ExUnit.start(max_cases: 4)
 
 Ecto.Adapters.SQL.Sandbox.mode(
-  WorkhorseServiceJobs.Repo,
+  WorkhorseJobs.Repo,
   :auto
 )
 ```
@@ -277,7 +277,7 @@ En `test_helper.exs`:
 ExUnit.start(max_cases: 4)
 
 Ecto.Adapters.SQL.Sandbox.mode(
-  WorkhorseServiceJobs.Repo,
+  WorkhorseJobs.Repo,
   :manual
 )
 ```
@@ -288,7 +288,7 @@ Después, cada test o módulo de pruebas debe adquirir ownership. Una opción mo
 setup tags do
   owner =
     Ecto.Adapters.SQL.Sandbox.start_owner!(
-      WorkhorseServiceJobs.Repo,
+      WorkhorseJobs.Repo,
       shared: not tags[:async]
     )
 
@@ -307,12 +307,12 @@ Si varios módulos necesitan la misma configuración, se puede colocar el `setup
 `test/support/data_case.ex`
 
 ```elixir
-defmodule WorkhorseServiceJobs.DataCase do
+defmodule WorkhorseJobs.DataCase do
   use ExUnit.CaseTemplate
 
   using do
     quote do
-      alias WorkhorseServiceJobs.Repo
+      alias WorkhorseJobs.Repo
       import Ecto
       import Ecto.Changeset
       import Ecto.Query
@@ -322,7 +322,7 @@ defmodule WorkhorseServiceJobs.DataCase do
   setup tags do
     owner =
       Ecto.Adapters.SQL.Sandbox.start_owner!(
-        WorkhorseServiceJobs.Repo,
+        WorkhorseJobs.Repo,
         shared: not tags[:async]
       )
 
@@ -338,11 +338,11 @@ end
 Los módulos que necesiten acceso a la base de datos pueden utilizarlo así:
 
 ```elixir
-defmodule WorkhorseServiceJobsTest do
-  use WorkhorseServiceJobs.DataCase, async: true
+defmodule WorkhorseJobsTest do
+  use WorkhorseJobs.DataCase, async: true
 
   test "example" do
-    # El test puede utilizar WorkhorseServiceJobs.Repo.
+    # El test puede utilizar WorkhorseJobs.Repo.
   end
 end
 ```
@@ -362,11 +362,11 @@ Este modo se establece con `mode/2`, normalmente en un contexto de prueba síncr
 # En un módulo de pruebas síncronas o en su setup:
 setup do
   :ok = Ecto.Adapters.SQL.Sandbox.checkout(
-    WorkhorseServiceJobs.Repo
+    WorkhorseJobs.Repo
   )
 
   Ecto.Adapters.SQL.Sandbox.mode(
-    WorkhorseServiceJobs.Repo,
+    WorkhorseJobs.Repo,
     {:shared, self()}
   )
 

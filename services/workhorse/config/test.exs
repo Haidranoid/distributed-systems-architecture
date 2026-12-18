@@ -14,11 +14,11 @@ config :workhorse_service, WorkhorseService.Repo,
   # pool_size: System.schedulers_online() * 2
   pool_size: 4
 
-config :workhorse_service_jobs, WorkhorseServiceJobs.Repo,
+config :workhorse_jobs, WorkhorseJobs.Repo,
   username: "postgres",
   password: "postgres",
   hostname: "localhost",
-  database: "workhorse_service_jobs_test#{System.get_env("MIX_TEST_PARTITION")}",
+  database: "workhorse_jobs_test#{System.get_env("MIX_TEST_PARTITION")}",
   pool: Ecto.Adapters.SQL.Sandbox,
   # pool_size: System.schedulers_online() * 2
   pool_size: 8

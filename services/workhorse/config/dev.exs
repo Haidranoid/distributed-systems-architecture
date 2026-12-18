@@ -17,11 +17,11 @@ config :workhorse_service, WorkhorseService.Repo,
   pool_size: 10
 
 # Umbrella - Configure your database
-config :workhorse_service_jobs, WorkhorseServiceJobs.Repo,
+config :workhorse_jobs, WorkhorseJobs.Repo,
   username: "postgres",
   password: "postgres",
   hostname: "localhost",
-  database: "workhorse_service_jobs_dev",
+  database: "workhorse_jobs_dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
   pool_size: 10

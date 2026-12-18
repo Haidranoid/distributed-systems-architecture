@@ -1,8 +1,8 @@
 defmodule WorkhorseServiceWeb.JobControllerTest do
   use WorkhorseServiceWeb.ConnCase
 
-  import WorkhorseServiceJobs.JobsFixtures
-  alias WorkhorseServiceJobs.Jobs.Job
+  import WorkhorseJobs.JobsFixtures
+  alias WorkhorseJobs.Jobs.Job
 
   @create_attrs %{
     name: "some name"

@@ -14,8 +14,8 @@ config :workhorse_service,
   ecto_repos: [WorkhorseService.Repo]
 
 # Umbrella - Configure Mix tasks and generators
-config :workhorse_service_jobs,
-  ecto_repos: [WorkhorseServiceJobs.Repo]
+config :workhorse_jobs,
+  ecto_repos: [WorkhorseJobs.Repo]
 
 # Configure the mailer
 #
@@ -27,9 +27,9 @@ config :workhorse_service_jobs,
 config :workhorse_service, WorkhorseService.Mailer, adapter: Swoosh.Adapters.Local
 
 config :workhorse_service_web,
-  # ecto_repos: [WorkhorseService.Repo, WorkhorseServiceJobs.Repo],
+  # ecto_repos: [WorkhorseService.Repo, WorkhorseJobs.Repo],
   # generators: [context_app: :workhorse_service]
-  generators: [context_app: :workhorse_service_jobs]
+  generators: [context_app: :workhorse_jobs]
 
 # Configures the endpoint
 config :workhorse_service_web, WorkhorseServiceWeb.Endpoint,

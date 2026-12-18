@@ -1,4 +1,4 @@
-defmodule WorkhorseServiceJobs.Jobs.Status do
+defmodule WorkhorseJobs.Jobs.Status do
   @type t :: :created | :scheduled | :canceled | :started | :failure | :success
 
   @status [:created, :scheduled, :canceled, :started, :failure, :success]
@@ -21,7 +21,7 @@ defmodule WorkhorseServiceJobs.Jobs.Status do
   @spec from_strings([String.t()]) :: [t()]
   def from_strings(statuses) when is_list(statuses) do
     Enum.flat_map(statuses, fn status ->
-      case Ecto.Enum.cast_value(WorkhorseServiceJobs.Jobs.Job, :status, status) do
+      case Ecto.Enum.cast_value(WorkhorseJobs.Jobs.Job, :status, status) do
         {:ok, valid_atom} -> [valid_atom]
         :error -> []
       end

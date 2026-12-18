@@ -1,5 +1,5 @@
 defmodule WorkhorseServiceWeb.JobJSON do
-  alias WorkhorseServiceJobs.Jobs.Job
+  alias WorkhorseJobs.Jobs.Job
   # alias WorkhorseServiceWeb.Responses.Jobs.JobResponse
 
   @doc """

@@ -1,8 +1,8 @@
 defmodule WorkhorseServiceWeb.JobController do
   use WorkhorseServiceWeb, :controller
 
-  alias WorkhorseServiceJobs.Jobs
-  alias WorkhorseServiceJobs.Jobs.Job
+  alias WorkhorseJobs.Jobs
+  alias WorkhorseJobs.Jobs.Job
 
   action_fallback WorkhorseServiceWeb.FallbackController
 
