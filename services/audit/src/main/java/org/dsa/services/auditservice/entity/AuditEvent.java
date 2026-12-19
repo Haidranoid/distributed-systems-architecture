@@ -2,6 +2,8 @@ package org.dsa.services.auditservice.entity;
 
 import jakarta.persistence.*;
 import java.time.Instant;
+import java.util.UUID;
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
@@ -19,7 +21,11 @@ public class AuditEvent {
   @Id @GeneratedValue private Long id;
 
   @NonNull
-  @Column(nullable = false, updatable = false, length = 100)
+  @Column(nullable = false, updatable = false, unique = true)
+  private UUID eventId;
+
+  @NonNull
+  @Column(nullable = false, updatable = false)
   private String eventType;
 
   @NonNull

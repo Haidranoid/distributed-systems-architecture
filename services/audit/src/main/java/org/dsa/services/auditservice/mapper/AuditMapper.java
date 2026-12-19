@@ -1,6 +1,5 @@
 package org.dsa.services.auditservice.mapper;
 
-import java.time.Instant;
 import lombok.RequiredArgsConstructor;
 import org.dsa.services.auditservice.entity.AuditEvent;
 import org.dsa.shared.core.messaging.contracts.KafkaEvent;
@@ -17,8 +16,9 @@ public class AuditMapper {
   public AuditEvent toEntity(KafkaEvent event) {
     try {
       return AuditEvent.builder()
+          .eventId(event.eventId())
           .eventType(event.getClass().getSimpleName())
-          .occurredAt(Instant.now())
+          .occurredAt(event.occurredAt())
           .payload(objectMapper.writeValueAsString(event))
           .build();
     } catch (JacksonException e) {
