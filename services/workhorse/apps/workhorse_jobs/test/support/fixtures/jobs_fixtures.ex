@@ -13,7 +13,18 @@ defmodule WorkhorseJobs.JobsFixtures do
   @doc """
   Generate a job.
   """
-  def job_created_fixture(attrs \\ %{name: "Generate report"}) do
+  def job_created_fixture(attrs \\ %{}) do
+    default_attrs = %{
+      event_id: Ecto.UUID.generate(),
+      task: "publish_post",
+      payload: %{
+        post_id: 123,
+        scheduled_at: "2026-12-20T15:00:00Z"
+      }
+    }
+
+    attrs = Map.merge(default_attrs, attrs)
+
     {:ok, job} =
       attrs
       |> Jobs.create_job()

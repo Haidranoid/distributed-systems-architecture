@@ -7,7 +7,6 @@ defmodule WorkhorseJobs.Jobs.Job do
   @type t :: %__MODULE__{
           id: integer() | nil,
           status: Statuses.t() | nil,
-          name: String.t() | nil,
           event_id: Ecto.UUID.t() | nil,
           task: String.t() | nil,
           payload: map() | nil,
@@ -24,7 +23,6 @@ defmodule WorkhorseJobs.Jobs.Job do
       default: :created
     )
 
-    field(:name, :string)
     field(:event_id, Ecto.UUID)
     field(:task, :string)
     field(:payload, :map)
@@ -38,8 +36,9 @@ defmodule WorkhorseJobs.Jobs.Job do
   @spec create_changeset(t(), map()) :: Ecto.Changeset.t()
   def create_changeset(job, attrs) do
     job
-    |> cast(attrs, [:name])
-    |> validate_required([:name])
+    |> cast(attrs, [:event_id, :task, :payload])
+    |> validate_required([:event_id, :task, :payload])
+    |> unique_constraint(:event_id)
   end
 
   @spec schedule_changeset(t(), map()) :: Ecto.Changeset.t()
