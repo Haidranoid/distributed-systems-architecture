@@ -1,5 +1,5 @@
-defmodule WorhorseDomain.Jobs.Transitions do
-  alias WorhorseDomain.Jobs.Statuses
+defmodule WorkhorseDomain.Jobs.Transitions do
+  alias WorkhorseDomain.Jobs.Statuses
 
   @type t :: %{required(Statuses.t()) => [Statuses.t()]}
 

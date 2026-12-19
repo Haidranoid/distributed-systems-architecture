@@ -1,5 +1,5 @@
-defmodule WorhorseDomain.Identity.Scope do
-  alias WorhorseDomain.Identity.Roles
+defmodule WorkhorseDomain.Identity.Scope do
+  alias WorkhorseDomain.Identity.Roles
 
   @type t :: %__MODULE__{
           user_id: String.t(),

@@ -1,5 +1,5 @@
-defmodule WorhorseDomain.Identity.Permissions do
-  alias WorhorseDomain.Identity.Scope
+defmodule WorkhorseDomain.Identity.Permissions do
+  alias WorkhorseDomain.Identity.Scope
 
   @spec to_list(Scope.t() | term()) :: {:ok, [String.t()]} | {:error, :invalid_scope}
   def to_list(%Scope{permissions: permissions}) when is_binary(permissions) do

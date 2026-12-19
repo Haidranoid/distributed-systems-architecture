@@ -1,4 +1,4 @@
-defmodule WorhorseDomain.Identity.Roles do
+defmodule WorkhorseDomain.Identity.Roles do
   @type t :: :admin | :manager | :user
 
   @roles [:admin, :manager, :user]

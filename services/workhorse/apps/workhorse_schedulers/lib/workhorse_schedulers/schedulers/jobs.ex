@@ -1,4 +1,4 @@
-defmodule WorkhorseSchedulers.Scheduler do
+defmodule WorkhorseSchedulers.Schedulers.Jobs do
   use GenServer
 
   require Logger

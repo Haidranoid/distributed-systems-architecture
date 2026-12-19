@@ -1,9 +1,9 @@
-defmodule WorhorseDomain.Jobs do
+defmodule WorkhorseDomain.Jobs do
   @moduledoc """
-  The WorhorseDomain.Jobs context.
+  The WorkhorseDomain.Jobs context.
   """
-  alias WorhorseDomain.Jobs.Statuses
-  alias WorhorseDomain.Jobs.Transitions
+  alias WorkhorseDomain.Jobs.Statuses
+  alias WorkhorseDomain.Jobs.Transitions
 
   #########################################################
   ### statuses

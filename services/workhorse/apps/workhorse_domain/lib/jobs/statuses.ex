@@ -1,4 +1,4 @@
-defmodule WorhorseDomain.Jobs.Statuses do
+defmodule WorkhorseDomain.Jobs.Statuses do
   @type t ::
           :created
           | :scheduled

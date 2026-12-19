@@ -2,12 +2,15 @@ defmodule WorkhorseJobs.Jobs.Job do
   use Ecto.Schema
   import Ecto.Changeset
   import WorkhorseJobs.Jobs.ChangesetValidations
-  alias WorhorseDomain.Jobs.Statuses
+  alias WorkhorseDomain.Jobs.Statuses
 
   @type t :: %__MODULE__{
           id: integer() | nil,
-          name: String.t() | nil,
           status: Statuses.t() | nil,
+          name: String.t() | nil,
+          event_id: Ecto.UUID.t() | nil,
+          task: String.t() | nil,
+          payload: map() | nil,
           scheduled_at: DateTime.t() | nil,
           started_at: DateTime.t() | nil,
           completed_at: DateTime.t() | nil,
@@ -22,6 +25,9 @@ defmodule WorkhorseJobs.Jobs.Job do
     )
 
     field(:name, :string)
+    field(:event_id, Ecto.UUID)
+    field(:task, :string)
+    field(:payload, :map)
     field(:scheduled_at, :utc_datetime)
     field(:started_at, :utc_datetime)
     field(:completed_at, :utc_datetime)

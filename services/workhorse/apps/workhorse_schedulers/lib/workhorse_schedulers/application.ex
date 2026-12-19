@@ -8,9 +8,12 @@ defmodule WorkhorseSchedulers.Application do
   @impl true
   def start(_type, _args) do
     children = [
+      {
+        DynamicSupervisor,
+        strategy: :one_for_one, name: WorkhorseSchedulers.Schedulers.DynamicSupervisor
+      }
       # Starts a worker by calling: WorkhorseSchedulers.Worker.start_link(arg)
       # {WorkhorseSchedulers.Worker, arg}
-      WorkhorseSchedulers.Scheduler
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html

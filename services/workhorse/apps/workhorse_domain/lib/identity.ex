@@ -1,11 +1,11 @@
-defmodule WorhorseDomain.Identity do
+defmodule WorkhorseDomain.Identity do
   @moduledoc """
-  The WorhorseDomain.Identity context.
+  The WorkhorseDomain.Identity context.
   """
 
-  alias WorhorseDomain.Identity.Scope
-  alias WorhorseDomain.Identity.Roles
-  alias WorhorseDomain.Identity.Permissions
+  alias WorkhorseDomain.Identity.Scope
+  alias WorkhorseDomain.Identity.Roles
+  alias WorkhorseDomain.Identity.Permissions
 
   def build_scope(claims) when is_map(claims) do
     with {:ok, roles} <- Roles.to_atoms(claims["roles"]),
