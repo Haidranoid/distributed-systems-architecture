@@ -3,7 +3,7 @@ defmodule WorkhorseJobs.Jobs do
   The Jobs context.
   """
 
-  # import Ecto.Query, warn: false
+  import Ecto.Query, warn: false
   alias WorkhorseJobs.Repo
 
   alias WorkhorseJobs.Jobs.Job
@@ -18,7 +18,7 @@ defmodule WorkhorseJobs.Jobs do
       [%Job{}, ...]
 
   """
-  @spec list_jobs() :: [Job.t()]
+  @spec list_jobs() :: [%Job{}]
   def list_jobs do
     Repo.all(Job)
   end
@@ -37,7 +37,7 @@ defmodule WorkhorseJobs.Jobs do
       ** (Ecto.NoResultsError)
 
   """
-  @spec get_job!(term()) :: Job.t()
+  @spec get_job!(term()) :: %Job{}
   def get_job!(id), do: Repo.get!(Job, id)
 
   @doc """
@@ -62,8 +62,8 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Schedules a job.
   """
-  @spec schedule_job(Job.t(), map()) ::
-          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec schedule_job(%Job{}, map()) ::
+          {:ok, %Job{}} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def schedule_job(%Job{} = job, attrs) do
     if DomainJobs.can_transition?(job.status, :scheduled) do
       job
@@ -77,7 +77,7 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Queues a job.
   """
-  @spec queue_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec queue_job(%Job{}) :: {:ok, %Job{}} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def queue_job(%Job{} = job) do
     if DomainJobs.can_transition?(job.status, :queued) do
       job
@@ -91,7 +91,7 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Starts a job.
   """
-  @spec start_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec start_job(%Job{}) :: {:ok, %Job{}} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def start_job(%Job{} = job) do
     if DomainJobs.can_transition?(job.status, :started) do
       job
@@ -105,8 +105,8 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Completes a job.
   """
-  @spec complete_job(Job.t()) ::
-          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec complete_job(%Job{}) ::
+          {:ok, %Job{}} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def complete_job(%Job{} = job) do
     if DomainJobs.can_transition?(job.status, :completed) do
       job
@@ -120,8 +120,8 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Fails a job.
   """
-  @spec fail_job(Job.t()) ::
-          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec fail_job(%Job{}) ::
+          {:ok, %Job{}} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def fail_job(%Job{} = job) do
     if DomainJobs.can_transition?(job.status, :failed) do
       job
@@ -135,7 +135,7 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Stops a job.
   """
-  @spec stop_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec stop_job(%Job{}) :: {:ok, %Job{}} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def stop_job(%Job{} = job) do
     if DomainJobs.can_transition?(job.status, :stopped) do
       job
@@ -149,7 +149,7 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Cancels a job.
   """
-  @spec cancel_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec cancel_job(%Job{}) :: {:ok, %Job{}} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def cancel_job(%Job{} = job) do
     if DomainJobs.can_transition?(job.status, :canceled) do
       job
@@ -158,6 +158,21 @@ defmodule WorkhorseJobs.Jobs do
     else
       {:error, :invalid_transition}
     end
+  end
+
+  @doc """
+  Returns the list of due jobs.
+  """
+  @spec list_due_jobs(DateTime.t()) :: [%Job{}]
+  def list_due_jobs(%DateTime{} = now) do
+    query =
+      from(job in Job,
+        where: job.status == :scheduled,
+        where: job.scheduled_at <= ^now,
+        order_by: [asc: job.scheduled_at]
+      )
+
+    Repo.all(query)
   end
 
   @doc """
