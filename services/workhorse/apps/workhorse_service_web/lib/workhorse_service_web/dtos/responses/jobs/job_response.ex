@@ -4,7 +4,7 @@ defmodule WorkhorseServiceWeb.Dtos.Responses.Jobs.JobResponse do
   def to_response(%Job{} = job) do
     %{
       id: job.id,
-      name: job.name,
+      # name: job.name,
       # status: job.status,
       # scheduled_at: job.scheduled_at,
       # started_at: job.started_at,
