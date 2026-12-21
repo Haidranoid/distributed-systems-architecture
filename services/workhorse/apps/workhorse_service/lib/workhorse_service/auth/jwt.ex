@@ -1,5 +1,5 @@
 defmodule WorkhorseService.Auth.Jwt do
-  import WorkhorseService.Auth.Utils
+  use WorkhorseService.Utils, :auth
 
   @config_app :workhorse_service
 
