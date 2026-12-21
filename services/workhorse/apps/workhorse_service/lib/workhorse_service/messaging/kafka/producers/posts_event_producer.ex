@@ -1,0 +1,2 @@
+defmodule WorkhorseService.Messaging.Kafka.Producers.PostsEventProducer do
+end

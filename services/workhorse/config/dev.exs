@@ -6,6 +6,13 @@ config :workhorse_service,
   jwt_audience: "workhorse-service",
   jwt_public_key_path: "apps/workhorse_service/priv/keys/authentication-public.key"
 
+# Configure Kafka
+config :workhorse_service,
+  kafka_group_id: "workhorse-service",
+  kafka_hosts: [localhost: 9092],
+  # kafka_topics: [WorkhorseService.Messaging.Kafka.Contracts.Topics.posts_topic()],
+  kafka_concurrency: 1
+
 # Configure your database
 config :workhorse_service, WorkhorseService.Repo,
   username: "postgres",
