@@ -1,23 +1,21 @@
 package org.dsa.services.authenticationservice.messaging.producer;
 
 import lombok.RequiredArgsConstructor;
-import org.dsa.shared.core.messaging.kafka.contracts.KafkaProducerTopic;
 import org.dsa.shared.core.messaging.kafka.event.auth.AuthEvent;
-import org.dsa.shared.core.messaging.kafka.producer.KafkaEventProducer;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
+import static org.dsa.shared.core.messaging.kafka.contracts.KafkaTopic.AUTHENTICATION_SERVICE_TOPIC;
+
+
 @Component
 @RequiredArgsConstructor
-public class AuthProducer {
+public class AuthEventProducer {
 
   private final KafkaTemplate<String, AuthEvent> kafkaTemplate;
 
-  public void publishAuthEvent() {
-    kafkaTemplate.send()
-  }
-
-  public AuthProducer(KafkaTemplate<String, AuthEvent> kafkaTemplate) {
-    super(KafkaProducerTopic.AUTHENTICATION_SERVICE_TOPIC, kafkaTemplate);
+  public void publish(AuthEvent event) {
+    final String eventId = event.getEventId().toString();
+    kafkaTemplate.send(AUTHENTICATION_SERVICE_TOPIC, eventId, event);
   }
 }

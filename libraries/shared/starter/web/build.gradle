@@ -103,7 +103,7 @@ dependencyManagement {
 }
 
 dependencies {
-    api 'org.dsa.shared:core:2.1.0'
+    api 'org.dsa.shared:core:2.2.0'
     api 'org.springframework.boot:spring-boot-starter-security-oauth2-resource-server'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
