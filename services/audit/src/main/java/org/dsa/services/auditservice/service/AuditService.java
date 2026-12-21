@@ -5,7 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.dsa.services.auditservice.entity.AuditEvent;
 import org.dsa.services.auditservice.mapper.AuditMapper;
 import org.dsa.services.auditservice.repository.AuditRepository;
-import org.dsa.shared.core.messaging.contracts.KafkaEvent;
+import org.dsa.shared.core.messaging.kafka.contract.Event;
 import org.springframework.stereotype.Service;
 
 @Slf4j
@@ -16,7 +16,7 @@ public class AuditService {
   private final AuditRepository auditRepository;
   private final AuditMapper auditMapper;
 
-  public void register(KafkaEvent event) {
+  public void register(Event event) {
 
     AuditEvent entity = auditMapper.toEntity(event);
 
