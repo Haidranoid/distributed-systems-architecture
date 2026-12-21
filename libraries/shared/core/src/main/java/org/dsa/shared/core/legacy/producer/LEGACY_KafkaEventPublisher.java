@@ -1,4 +1,4 @@
-package org.dsa.shared.core.messaging.producers;
+package org.dsa.shared.core.legacy.producer;
 
 // import org.springframework.kafka.core.KafkaTemplate;
 

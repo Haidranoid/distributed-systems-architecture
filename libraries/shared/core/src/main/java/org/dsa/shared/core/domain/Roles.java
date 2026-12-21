@@ -1,4 +1,4 @@
-package org.dsa.shared.core.contracts;
+package org.dsa.shared.core.domain;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static org.dsa.shared.core.contracts.Permission.*;
+import static org.dsa.shared.core.domain.Permission.*;
 
 @Getter
 @RequiredArgsConstructor

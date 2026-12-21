@@ -1,4 +1,4 @@
-package org.dsa.shared.core.contracts;
+package org.dsa.shared.core.domain;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
