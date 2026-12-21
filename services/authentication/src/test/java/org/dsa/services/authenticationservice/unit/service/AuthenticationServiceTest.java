@@ -7,7 +7,7 @@ import org.dsa.services.authenticationservice.mapper.AuthenticationMapper;
 import org.dsa.services.authenticationservice.properties.Endpoints;
 import org.dsa.services.authenticationservice.repository.TokenRepository;
 import org.dsa.services.authenticationservice.service.AuthenticationService;
-import org.dsa.shared.core.contracts.Permission;
+import org.dsa.shared.core.domain.Permission;
 import org.dsa.shared.core.exception.InvalidCredentialsException;
 import org.dsa.shared.starter.web.security.JwtSigner;
 import org.junit.jupiter.api.Test;

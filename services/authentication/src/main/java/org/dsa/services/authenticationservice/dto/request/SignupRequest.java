@@ -7,7 +7,7 @@ import lombok.Builder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import org.dsa.services.authenticationservice.constant.FieldType;
-import org.dsa.shared.core.contracts.Roles;
+import org.dsa.shared.core.domain.Roles;
 import org.jspecify.annotations.NonNull;
 
 @Builder

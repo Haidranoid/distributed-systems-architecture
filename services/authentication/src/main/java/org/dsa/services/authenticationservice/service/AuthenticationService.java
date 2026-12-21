@@ -11,7 +11,7 @@ import org.dsa.services.authenticationservice.entity.Token;
 import org.dsa.services.authenticationservice.mapper.AuthenticationMapper;
 import org.dsa.services.authenticationservice.properties.Endpoints;
 import org.dsa.services.authenticationservice.repository.TokenRepository;
-import org.dsa.shared.core.contracts.Permission;
+import org.dsa.shared.core.domain.Permission;
 import org.dsa.shared.core.exception.InvalidCredentialsException;
 import org.dsa.shared.starter.web.security.JwtSigner;
 import org.springframework.http.HttpStatus;
@@ -20,7 +20,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

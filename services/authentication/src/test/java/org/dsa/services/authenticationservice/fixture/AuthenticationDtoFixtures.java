@@ -6,7 +6,7 @@ import org.dsa.services.authenticationservice.dto.request.SignupRequest;
 import org.dsa.services.authenticationservice.dto.response.AccountResponse;
 import org.dsa.services.authenticationservice.dto.response.AuthenticationResponse;
 import org.dsa.services.authenticationservice.entity.Token;
-import org.dsa.shared.core.contracts.Roles;
+import org.dsa.shared.core.domain.Roles;
 
 public class AuthenticationDtoFixtures {
 

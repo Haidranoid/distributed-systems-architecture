@@ -5,8 +5,7 @@ import org.dsa.shared.core.messaging.kafka.event.auth.AuthEvent;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
-import static org.dsa.shared.core.messaging.kafka.contracts.KafkaTopic.AUTHENTICATION_SERVICE_TOPIC;
-
+import static org.dsa.shared.core.messaging.kafka.contract.Topic.AUTHENTICATION_TOPIC;
 
 @Component
 @RequiredArgsConstructor
@@ -16,6 +15,6 @@ public class AuthEventProducer {
 
   public void publish(AuthEvent event) {
     final String eventId = event.getEventId().toString();
-    kafkaTemplate.send(AUTHENTICATION_SERVICE_TOPIC, eventId, event);
+    kafkaTemplate.send(AUTHENTICATION_TOPIC, eventId, event);
   }
 }
