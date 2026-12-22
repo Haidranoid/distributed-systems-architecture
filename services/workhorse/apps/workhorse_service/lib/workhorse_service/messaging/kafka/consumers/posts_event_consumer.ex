@@ -1,6 +1,7 @@
 defmodule WorkhorseService.Messaging.Kafka.Consumers.PostsEventConsumer do
   use Broadway
 
+  alias WorkhorseService.Messaging.Kafka.Contracts.EventEnvelope
   alias Broadway.Message
   alias WorkhorseJobs.Jobs
   alias WorkhorseService.Messaging.Kafka.Events.PostPublicationScheduledEvent
@@ -31,8 +32,9 @@ defmodule WorkhorseService.Messaging.Kafka.Consumers.PostsEventConsumer do
 
   @impl true
   def handle_message(_processor, %Message{} = message, _context) do
-    with {:ok, map} <- Jason.decode(message.data),
-         {:ok, event} <- deserialize_event(map),
+    with {:ok, json_map} <- Jason.decode(message.data),
+         {:ok, event_envelope} <- deserialize_envelope(json_map),
+         {:ok, event} <- deserialize_event(event_envelope),
          {:ok, job} <- process_event(event) do
       IO.inspect(job, label: "Job created and scheduled")
       message
@@ -43,25 +45,27 @@ defmodule WorkhorseService.Messaging.Kafka.Consumers.PostsEventConsumer do
     end
   end
 
-  defp deserialize_event(%{"eventType" => event_type} = map) do
-    case event_type do
+  defp deserialize_envelope(json_map), do: EventEnvelope.from_json_map(json_map)
+
+  defp deserialize_event(%EventEnvelope{} = event) do
+    case event.event_type do
       "PostPublicationScheduledEvent" ->
-        PostPublicationScheduledEvent.from_map(map)
+        with {:ok, payload} <- PostPublicationScheduledEvent.from_envelope(event) do
+          {:ok, %{event | payload: payload}}
+        end
 
       _ ->
-        {:error, {:invalid_event, event_type}}
+        {:error, {:invalid_event, event.event_type}}
     end
   end
 
-  defp deserialize_event(_map), do: {:error, :invalid_event}
-
-  defp process_event(%PostPublicationScheduledEvent{} = event) do
-    with {:ok, scheduled_at, _offset} <- DateTime.from_iso8601(event.scheduled_at) do
+  defp process_event(%EventEnvelope{payload: %PostPublicationScheduledEvent{} = payload} = event) do
+    with {:ok, scheduled_at, _offset} <- DateTime.from_iso8601(payload.scheduled_at) do
       attrs = %{
         event_id: event.event_id,
         task: "publish_post",
         payload: %{
-          post_id: event.post_id
+          post_id: payload.post_id
         }
       }
 

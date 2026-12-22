@@ -2,6 +2,7 @@ defmodule WorkhorseServiceTest.Messaging.Kafka.Events.PostPublicationScheduledEv
   use ExUnit.Case, async: true
   use WorkhorseService.Utils, :messaging
 
+  alias WorkhorseService.Messaging.Kafka.Contracts.EventEnvelope
   alias WorkhorseService.Messaging.Kafka.Events.PostPublicationScheduledEvent
 
   describe "PostPublicationScheduledEvent" do
@@ -16,13 +17,17 @@ defmodule WorkhorseServiceTest.Messaging.Kafka.Events.PostPublicationScheduledEv
       json = File.read!(path)
 
       assert {:ok, map} = Jason.decode(json)
-      assert {:ok, event} = PostPublicationScheduledEvent.from_map(map)
+
+      assert {:ok, %EventEnvelope{} = event} = EventEnvelope.from_json_map(map)
+
+      assert {:ok, %PostPublicationScheduledEvent{} = payload} =
+               PostPublicationScheduledEvent.from_envelope(event)
 
       assert event.event_id == "019b7f3a-8c21-7d45-a912-123456789abc"
       assert event.event_type == "PostPublicationScheduledEvent"
       assert event.occurred_at == "2026-12-18T20:00:00Z"
-      assert event.post_id == 12345
-      assert event.scheduled_at == "2026-12-20T15:00:00Z"
+      assert payload.post_id == 12345
+      assert payload.scheduled_at == "2026-12-20T15:00:00Z"
     end
   end
 end

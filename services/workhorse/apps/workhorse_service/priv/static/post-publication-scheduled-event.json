@@ -2,6 +2,8 @@
   "eventId": "019b7f3a-8c21-7d45-a912-123456789abc",
   "eventType": "PostPublicationScheduledEvent",
   "occurredAt": "2026-12-18T20:00:00Z",
-  "postId": 12345,
-  "scheduledAt": "2026-12-20T15:00:00Z"
+  "payload": {
+    "postId": 12345,
+    "scheduledAt": "2026-12-20T15:00:00Z"
+  }
 }
