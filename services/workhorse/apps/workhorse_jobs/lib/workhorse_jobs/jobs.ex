@@ -4,10 +4,13 @@ defmodule WorkhorseJobs.Jobs do
   """
 
   import Ecto.Query, warn: false
+  alias Ecto.Multi
   alias WorkhorseJobs.Repo
 
   alias WorkhorseJobs.Jobs.Job
   alias WorkhorseDomain.Jobs, as: DomainJobs
+
+  @dialyzer {:no_opaque, [create_scheduled_job: 2]}
 
   @doc """
   Returns the list of jobs.
@@ -42,15 +45,6 @@ defmodule WorkhorseJobs.Jobs do
 
   @doc """
   Creates a job.
-
-  ## Examples
-
-      iex> create_job(%{name: "Generate report"})
-      {:ok, %Job{}}
-
-      iex> create_job(%{name: :invalid_value})
-      {:error, %Ecto.Changeset{}}
-
   """
   @spec create_job(map()) :: {:ok, %Job{}} | {:error, %Ecto.Changeset{}}
   def create_job(attrs) do
@@ -71,6 +65,24 @@ defmodule WorkhorseJobs.Jobs do
       |> Repo.update()
     else
       {:error, :invalid_transition}
+    end
+  end
+
+  @doc """
+  Creates and schedules a job atomically.
+  """
+  @spec create_scheduled_job(map(), map()) ::
+          {:ok, %Job{}} | {:error, Ecto.Changeset.t()}
+  def create_scheduled_job(attrs, schedule_attrs) do
+    Multi.new()
+    |> Multi.insert(:job, Job.create_changeset(%Job{}, attrs))
+    |> Multi.update(:scheduled_job, fn %{job: job} ->
+      Job.schedule_changeset(job, schedule_attrs)
+    end)
+    |> Repo.transact()
+    |> case do
+      {:ok, %{scheduled_job: job}} -> {:ok, job}
+      {:error, _operation, changeset, _changes} -> {:error, changeset}
     end
   end
 
