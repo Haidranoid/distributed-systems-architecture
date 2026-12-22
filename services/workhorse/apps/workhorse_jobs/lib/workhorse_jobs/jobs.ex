@@ -7,8 +7,8 @@ defmodule WorkhorseJobs.Jobs do
   alias Ecto.Multi
   alias WorkhorseJobs.Repo
 
-  alias WorkhorseJobs.Jobs.Job
   alias WorkhorseDomain.Jobs, as: DomainJobs
+  alias WorkhorseJobs.Jobs.Job
 
   @dialyzer {:no_opaque, [create_scheduled_job: 2]}
 
@@ -21,7 +21,7 @@ defmodule WorkhorseJobs.Jobs do
       [%Job{}, ...]
 
   """
-  @spec list_jobs() :: [%Job{}]
+  @spec list_jobs() :: [Job.t()]
   def list_jobs do
     Repo.all(Job)
   end
@@ -40,13 +40,13 @@ defmodule WorkhorseJobs.Jobs do
       ** (Ecto.NoResultsError)
 
   """
-  @spec get_job!(term()) :: %Job{}
+  @spec get_job!(term()) :: Job.t()
   def get_job!(id), do: Repo.get!(Job, id)
 
   @doc """
   Creates a job.
   """
-  @spec create_job(map()) :: {:ok, %Job{}} | {:error, %Ecto.Changeset{}}
+  @spec create_job(map()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t()}
   def create_job(attrs) do
     %Job{}
     |> Job.create_changeset(attrs)
@@ -56,8 +56,8 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Schedules a job.
   """
-  @spec schedule_job(%Job{}, map()) ::
-          {:ok, %Job{}} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec schedule_job(Job.t(), map()) ::
+          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def schedule_job(%Job{} = job, attrs) do
     if DomainJobs.can_transition?(job.status, :scheduled) do
       job
@@ -72,7 +72,7 @@ defmodule WorkhorseJobs.Jobs do
   Creates and schedules a job atomically.
   """
   @spec create_scheduled_job(map(), map()) ::
-          {:ok, %Job{}} | {:error, Ecto.Changeset.t()}
+          {:ok, Job.t()} | {:error, Ecto.Changeset.t()}
   def create_scheduled_job(attrs, schedule_attrs) do
     Multi.new()
     |> Multi.insert(:job, Job.create_changeset(%Job{}, attrs))
@@ -89,7 +89,7 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Queues a job.
   """
-  @spec queue_job(%Job{}) :: {:ok, %Job{}} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec queue_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def queue_job(%Job{} = job) do
     if DomainJobs.can_transition?(job.status, :queued) do
       job
@@ -103,7 +103,7 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Starts a job.
   """
-  @spec start_job(%Job{}) :: {:ok, %Job{}} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec start_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def start_job(%Job{} = job) do
     if DomainJobs.can_transition?(job.status, :started) do
       job
@@ -117,8 +117,8 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Completes a job.
   """
-  @spec complete_job(%Job{}) ::
-          {:ok, %Job{}} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec complete_job(Job.t()) ::
+          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def complete_job(%Job{} = job) do
     if DomainJobs.can_transition?(job.status, :completed) do
       job
@@ -132,8 +132,8 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Fails a job.
   """
-  @spec fail_job(%Job{}) ::
-          {:ok, %Job{}} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec fail_job(Job.t()) ::
+          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def fail_job(%Job{} = job) do
     if DomainJobs.can_transition?(job.status, :failed) do
       job
@@ -147,7 +147,7 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Stops a job.
   """
-  @spec stop_job(%Job{}) :: {:ok, %Job{}} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec stop_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def stop_job(%Job{} = job) do
     if DomainJobs.can_transition?(job.status, :stopped) do
       job
@@ -161,7 +161,7 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Cancels a job.
   """
-  @spec cancel_job(%Job{}) :: {:ok, %Job{}} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  @spec cancel_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def cancel_job(%Job{} = job) do
     if DomainJobs.can_transition?(job.status, :canceled) do
       job
@@ -175,7 +175,7 @@ defmodule WorkhorseJobs.Jobs do
   @doc """
   Returns the list of due jobs.
   """
-  @spec list_due_jobs(DateTime.t()) :: [%Job{}]
+  @spec list_due_jobs(DateTime.t()) :: [Job.t()]
   def list_due_jobs(%DateTime{} = now) do
     query =
       from(job in Job,

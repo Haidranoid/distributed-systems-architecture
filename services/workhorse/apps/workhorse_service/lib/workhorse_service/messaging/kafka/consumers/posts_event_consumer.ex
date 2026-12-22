@@ -1,11 +1,14 @@
 defmodule WorkhorseService.Messaging.Kafka.Consumers.PostsEventConsumer do
+  @moduledoc """
+  PostPublicationScheduledEvent
+  """
   use Broadway
 
-  alias WorkhorseService.Messaging.Kafka.Contracts.EventEnvelope
   alias Broadway.Message
   alias WorkhorseJobs.Jobs
-  alias WorkhorseService.Messaging.Kafka.Events.PostPublicationScheduledEvent
+  alias WorkhorseService.Messaging.Kafka.Contracts.EventEnvelope
   alias WorkhorseService.Messaging.Kafka.Contracts.Topics
+  alias WorkhorseService.Messaging.Kafka.Events.PostPublicationScheduledEvent
   require Logger
 
   @config_app :workhorse_service
