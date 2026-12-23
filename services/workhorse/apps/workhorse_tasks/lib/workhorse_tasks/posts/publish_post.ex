@@ -1,5 +1,5 @@
 defmodule WorkhorseTasks.Posts.PublishPost do
-  @behaviour WorkhorseTasks.Task
+  @behaviour WorkhorseTasks.Behaviors.Task
 
   @impl true
   def execute(_payload) do

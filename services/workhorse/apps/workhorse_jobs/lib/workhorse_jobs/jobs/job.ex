@@ -1,7 +1,7 @@
 defmodule WorkhorseJobs.Jobs.Job do
   use Ecto.Schema
   import Ecto.Changeset
-  import WorkhorseJobs.Jobs.ChangesetValidations
+  # import WorkhorseJobs.Jobs.ChangesetValidations
   alias WorkhorseDomain.Jobs.Statuses
 
   @type t :: %__MODULE__{
