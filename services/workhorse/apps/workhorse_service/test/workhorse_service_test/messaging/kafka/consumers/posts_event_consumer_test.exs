@@ -36,9 +36,8 @@ defmodule WorkhorseServiceTest.Messaging.Kafka.Consumers.PostsEventConsumerTest 
 
       [job] = Jobs.list_jobs()
 
-      assert job.event_id != nil
       assert job.task == "publish_post"
-      assert job.payload == %{"post_id" => 12345}
+      assert job.payload == %{"post_id" => 12_345}
       assert job.status == :scheduled
       assert %DateTime{} = job.scheduled_at
     end

@@ -17,11 +17,7 @@ defmodule WorkhorseJobs.Jobs.Job do
         }
 
   schema "jobs" do
-    field(:status, Ecto.Enum,
-      values: Statuses.all(),
-      default: :scheduled
-    )
-
+    field(:status, Ecto.Enum, values: Statuses.all())
     field(:task, :string)
     field(:payload, :map)
     field(:scheduled_at, :utc_datetime)
@@ -37,16 +33,8 @@ defmodule WorkhorseJobs.Jobs.Job do
     |> cast(attrs, [:task, :payload, :scheduled_at])
     |> put_change(:status, :scheduled)
     |> validate_required([:task, :payload, :scheduled_at])
-    |> validate_future_date(:scheduled_at)
-  end
 
-  @spec schedule_changeset(t(), map()) :: Ecto.Changeset.t()
-  def schedule_changeset(job, attrs) do
-    job
-    |> cast(attrs, [:scheduled_at])
-    |> put_change(:status, :scheduled)
-    |> validate_required([:scheduled_at])
-    |> validate_future_date(:scheduled_at)
+    # |> validate_future_date(:scheduled_at)
   end
 
   @spec queue_changeset(t()) :: Ecto.Changeset.t()

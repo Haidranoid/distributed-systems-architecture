@@ -4,13 +4,13 @@ defmodule WorkhorseJobs.Jobs do
   """
 
   import Ecto.Query, warn: false
-  alias Ecto.Multi
+  # alias Ecto.Multi
   alias WorkhorseJobs.Repo
 
   alias WorkhorseDomain.Jobs, as: DomainJobs
   alias WorkhorseJobs.Jobs.Job
 
-  @dialyzer {:no_opaque, [create_scheduled_job: 2]}
+  # @dialyzer {:no_opaque, [create_scheduled_job: 2]}
 
   @doc """
   Returns the list of jobs.
@@ -53,23 +53,23 @@ defmodule WorkhorseJobs.Jobs do
     |> Repo.insert()
   end
 
-  @doc """
-  Creates and schedules a job atomically.
-  """
-  @spec create_scheduled_job(map(), map()) ::
-          {:ok, Job.t()} | {:error, Ecto.Changeset.t()}
-  def create_scheduled_job(attrs, schedule_attrs) do
-    Multi.new()
-    |> Multi.insert(:job, Job.create_changeset(%Job{}, attrs))
-    |> Multi.update(:scheduled_job, fn %{job: job} ->
-      Job.schedule_changeset(job, schedule_attrs)
-    end)
-    |> Repo.transact()
-    |> case do
-      {:ok, %{scheduled_job: job}} -> {:ok, job}
-      {:error, _operation, changeset, _changes} -> {:error, changeset}
-    end
-  end
+  # @doc """
+  # Creates and schedules a job atomically.
+  # """
+  # @spec create_scheduled_job(map(), map()) ::
+  #         {:ok, Job.t()} | {:error, Ecto.Changeset.t()}
+  # def create_scheduled_job(attrs, schedule_attrs) do
+  #   Multi.new()
+  #   |> Multi.insert(:job, Job.create_changeset(%Job{}, attrs))
+  #   |> Multi.update(:scheduled_job, fn %{job: job} ->
+  #     Job.schedule_changeset(job, schedule_attrs)
+  #   end)
+  #   |> Repo.transact()
+  #   |> case do
+  #     {:ok, %{scheduled_job: job}} -> {:ok, job}
+  #     {:error, _operation, changeset, _changes} -> {:error, changeset}
+  #   end
+  # end
 
   @doc """
   Queues a job.

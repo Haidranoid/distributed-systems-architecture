@@ -62,17 +62,17 @@ defmodule WorkhorseService.Messaging.Kafka.Consumers.PostsEventConsumer do
     end
   end
 
-  defp process_event(%EventEnvelope{payload: %PostPublicationScheduledEvent{} = payload} = event) do
+  defp process_event(%EventEnvelope{payload: %PostPublicationScheduledEvent{} = payload}) do
     with {:ok, scheduled_at, _offset} <- DateTime.from_iso8601(payload.scheduled_at) do
       attrs = %{
-        event_id: event.event_id,
         task: "publish_post",
         payload: %{
           post_id: payload.post_id
-        }
+        },
+        scheduled_at: scheduled_at
       }
 
-      Jobs.create_scheduled_job(attrs, %{scheduled_at: scheduled_at})
+      Jobs.create_job(attrs)
     end
   end
 end
