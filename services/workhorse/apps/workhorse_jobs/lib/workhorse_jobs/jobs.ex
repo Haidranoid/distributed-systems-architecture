@@ -54,21 +54,6 @@ defmodule WorkhorseJobs.Jobs do
   end
 
   @doc """
-  Schedules a job.
-  """
-  @spec schedule_job(Job.t(), map()) ::
-          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
-  def schedule_job(%Job{} = job, attrs) do
-    if DomainJobs.can_transition?(job.status, :scheduled) do
-      job
-      |> Job.schedule_changeset(attrs)
-      |> Repo.update()
-    else
-      {:error, :invalid_transition}
-    end
-  end
-
-  @doc """
   Creates and schedules a job atomically.
   """
   @spec create_scheduled_job(map(), map()) ::

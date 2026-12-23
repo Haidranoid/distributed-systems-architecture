@@ -7,7 +7,6 @@ defmodule WorkhorseJobs.Jobs.Job do
   @type t :: %__MODULE__{
           id: integer() | nil,
           status: Statuses.t() | nil,
-          event_id: Ecto.UUID.t() | nil,
           task: String.t() | nil,
           payload: map() | nil,
           scheduled_at: DateTime.t() | nil,
@@ -20,10 +19,9 @@ defmodule WorkhorseJobs.Jobs.Job do
   schema "jobs" do
     field(:status, Ecto.Enum,
       values: Statuses.all(),
-      default: :created
+      default: :scheduled
     )
 
-    field(:event_id, Ecto.UUID)
     field(:task, :string)
     field(:payload, :map)
     field(:scheduled_at, :utc_datetime)
@@ -36,9 +34,10 @@ defmodule WorkhorseJobs.Jobs.Job do
   @spec create_changeset(t(), map()) :: Ecto.Changeset.t()
   def create_changeset(job, attrs) do
     job
-    |> cast(attrs, [:event_id, :task, :payload])
-    |> validate_required([:event_id, :task, :payload])
-    |> unique_constraint(:event_id)
+    |> cast(attrs, [:task, :payload, :scheduled_at])
+    |> put_change(:status, :scheduled)
+    |> validate_required([:task, :payload, :scheduled_at])
+    |> validate_future_date(:scheduled_at)
   end
 
   @spec schedule_changeset(t(), map()) :: Ecto.Changeset.t()

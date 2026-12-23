@@ -1,7 +1,9 @@
 defmodule WorkhorseDomain.Jobs.Statuses do
+  @moduledoc """
+  Jobs statuses.  
+  """
   @type t ::
-          :created
-          | :scheduled
+          :scheduled
           | :queued
           | :started
           | :completed
@@ -10,7 +12,6 @@ defmodule WorkhorseDomain.Jobs.Statuses do
           | :stopped
 
   @statuses [
-    :created,
     :scheduled,
     :queued,
     :started,
