@@ -1,10 +1,12 @@
 defmodule WorkhorseDomain.Jobs.Transitions do
+  @moduledoc """
+  Jobs transitions.
+  """
   alias WorkhorseDomain.Jobs.Statuses
 
   @type t :: %{required(Statuses.t()) => [Statuses.t()]}
 
   @transitions %{
-    created: [:scheduled, :canceled],
     scheduled: [:queued, :canceled],
     queued: [:started, :canceled],
     started: [:completed, :failed, :stopped, :canceled],
@@ -15,5 +17,5 @@ defmodule WorkhorseDomain.Jobs.Transitions do
   }
 
   @spec all() :: t()
-  def all(), do: @transitions
+  def all, do: @transitions
 end
