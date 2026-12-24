@@ -26,7 +26,7 @@ defmodule WorkhorseServiceTest.Messaging.Kafka.Events.PostPublicationScheduledEv
       assert event.event_id == "019b7f3a-8c21-7d45-a912-123456789abc"
       assert event.event_type == "PostPublicationScheduledEvent"
       assert event.occurred_at == "2026-12-18T20:00:00Z"
-      assert payload.post_id == 12345
+      assert payload.post_id == 12_345
       assert payload.scheduled_at == "2026-12-20T15:00:00Z"
     end
   end

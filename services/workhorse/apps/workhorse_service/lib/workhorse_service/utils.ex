@@ -1,13 +1,15 @@
 defmodule WorkhorseService.Utils do
+  @moduledoc false
+
   def auth do
     quote do
-      import WorkhorseService.Utils.AuthUtils
+      import WorkhorseService.Auth.Utils
     end
   end
 
   def messaging do
     quote do
-      import WorkhorseService.Utils.MessagingUtils
+      import WorkhorseService.Messaging.Utils
     end
   end
 

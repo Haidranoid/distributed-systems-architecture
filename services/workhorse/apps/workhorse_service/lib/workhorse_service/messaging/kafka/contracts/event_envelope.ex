@@ -1,4 +1,6 @@
-defmodule WorkhorseService.Contracts.Messaging.Kafka.Events.EventEnvelope do
+defmodule WorkhorseService.Messaging.Kafka.Contracts.EventEnvelope do
+  @moduledoc false
+
   @enforce_keys [:event_id, :event_type, :occurred_at, :payload]
 
   defstruct [

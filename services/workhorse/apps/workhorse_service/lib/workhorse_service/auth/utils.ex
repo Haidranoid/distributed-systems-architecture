@@ -1,4 +1,4 @@
-defmodule WorkhorseService.Utils.AuthUtils do
+defmodule WorkhorseService.Auth.Utils do
   def validate_claims(claims, config_app) do
     issuer = Application.fetch_env!(config_app, :jwt_issuer)
     audience = Application.fetch_env!(config_app, :jwt_audience)
