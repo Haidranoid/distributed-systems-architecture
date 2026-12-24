@@ -3,8 +3,6 @@ defmodule WorkhorseWorkers.Tasks.Posts.PublishPost do
   PublishPost Task.
   """
 
-  alias WorkhorseWorkers.Tasks.Posts.PublishPost
-
   @behaviour WorkhorseWorkers.Tasks.Contracts.TaskBehavior
 
   @impl true

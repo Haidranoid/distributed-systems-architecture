@@ -1,5 +1,3 @@
 defmodule WorkhorseWorkers.Workers do
-  @moduledoc """
-  Workers context.
-  """
+  @moduledoc false
 end
