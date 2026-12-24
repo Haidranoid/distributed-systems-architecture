@@ -1,4 +1,4 @@
-defmodule WorkhorseWorkers.Contracts.Tasks.TaskBehavior do
+defmodule WorkhorseWorkers.Tasks.Contracts.TaskExecutable do
   @moduledoc """
   Defines the contract that all executable tasks must implements.
   """
