@@ -3,7 +3,7 @@ defmodule WorkhorseWorkers.Tasks.Posts.PublishPost do
   PublishPost Task.
   """
 
-  @behaviour WorkhorseWorkers.Tasks.Contracts.TaskBehavior
+  @behaviour WorkhorseWorkers.Contracts.Tasks.TaskBehavior
 
   @impl true
   def execute(_payload) do

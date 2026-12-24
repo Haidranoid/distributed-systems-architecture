@@ -1,7 +1,7 @@
 defmodule WorkhorseService.Messaging.Kafka.Events.PostPublicationScheduledEvent do
-  alias WorkhorseService.Messaging.Kafka.Contracts.EventEnvelope
+  alias WorkhorseService.Contracts.Messaging.Kafka.Events.EventEnvelope
 
-  @behaviour WorkhorseService.Messaging.Kafka.Contracts.KafkaEventBehavior
+  @behaviour WorkhorseService.Contracts.Messaging.Kafka.Events.EventBehavior
 
   @enforce_keys [:post_id, :scheduled_at]
   defstruct [

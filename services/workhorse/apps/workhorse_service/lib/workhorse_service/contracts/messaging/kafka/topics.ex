@@ -1,4 +1,4 @@
-defmodule WorkhorseService.Messaging.Kafka.Contracts.Topics do
+defmodule WorkhorseService.Contracts.Messaging.Kafka.Topics do
   @type t :: :accounts_topic | :authentication_topic | :posts_topic
 
   @topics [:accounts_topic, :authentication_topic, :posts_topic]
