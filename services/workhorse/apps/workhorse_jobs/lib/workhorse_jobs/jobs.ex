@@ -27,6 +27,35 @@ defmodule WorkhorseJobs.Jobs do
   end
 
   @doc """
+  Returns the list of jobs due.
+  """
+  @spec list_jobs_due(DateTime.t()) :: [Job.t()]
+  def list_jobs_due(%DateTime{} = now) do
+    query =
+      from(job in Job,
+        where: job.status == :scheduled,
+        where: job.scheduled_at <= ^now,
+        order_by: [asc: job.scheduled_at]
+      )
+
+    Repo.all(query)
+  end
+
+  @doc """
+  Returns the list of jobs in queue.
+  """
+  @spec list_jobs_in_queue() :: [Job.t()]
+  def list_jobs_in_queue() do
+    query =
+      from(job in Job,
+        where: job.status == :queued,
+        order_by: [asc: job.scheduled_at]
+      )
+
+    Repo.all(query)
+  end
+
+  @doc """
   Gets a single job.
 
   Raises `Ecto.NoResultsError` if the Job does not exist.
@@ -155,21 +184,6 @@ defmodule WorkhorseJobs.Jobs do
     else
       {:error, :invalid_transition}
     end
-  end
-
-  @doc """
-  Returns the list of due jobs.
-  """
-  @spec list_due_jobs(DateTime.t()) :: [Job.t()]
-  def list_due_jobs(%DateTime{} = now) do
-    query =
-      from(job in Job,
-        where: job.status == :scheduled,
-        where: job.scheduled_at <= ^now,
-        order_by: [asc: job.scheduled_at]
-      )
-
-    Repo.all(query)
   end
 
   @doc """
