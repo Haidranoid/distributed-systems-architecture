@@ -1,26 +1,11 @@
-defmodule WorkhorseService.Auth.Utils do
-  def validate_claims(claims, config_app) do
-    issuer = Application.fetch_env!(config_app, :jwt_issuer)
-    audience = Application.fetch_env!(config_app, :jwt_audience)
+defmodule WorkhorseCore.Utils.Auth.Jwt do
+  @moduledoc false
 
-    now = System.system_time(:second)
-
-    with :ok <- validate_issuer(claims, issuer),
-         :ok <- validate_audience(claims, audience),
-         :ok <- validate_expiration(claims, now),
-         :ok <- validate_issued_at(claims, now),
-         :ok <- validate_subject(claims),
-         :ok <- validate_roles(claims),
-         :ok <- validate_scope(claims) do
-      :ok
-    end
-  end
-
-  defp validate_issuer(claims, expected_issuer) do
+  def validate_issuer(claims, expected_issuer) do
     if claims["iss"] == expected_issuer, do: :ok, else: {:error, :invalid_issuer}
   end
 
-  defp validate_audience(claims, expected_audience) do
+  def validate_audience(claims, expected_audience) do
     audiences =
       case claims["aud"] do
         audience when is_binary(audience) ->
@@ -36,7 +21,7 @@ defmodule WorkhorseService.Auth.Utils do
     if expected_audience in audiences, do: :ok, else: {:error, :invalid_audience}
   end
 
-  defp validate_expiration(claims, now) do
+  def validate_expiration(claims, now) do
     case claims["exp"] do
       exp when is_integer(exp) and exp > now ->
         :ok
@@ -46,7 +31,7 @@ defmodule WorkhorseService.Auth.Utils do
     end
   end
 
-  defp validate_issued_at(claims, now) do
+  def validate_issued_at(claims, now) do
     case claims["iat"] do
       iat when is_integer(iat) and iat <= now ->
         :ok
@@ -56,7 +41,7 @@ defmodule WorkhorseService.Auth.Utils do
     end
   end
 
-  defp validate_subject(claims) do
+  def validate_subject(claims) do
     case claims["sub"] do
       sub when is_binary(sub) ->
         if String.trim(sub) != "" do
@@ -70,7 +55,7 @@ defmodule WorkhorseService.Auth.Utils do
     end
   end
 
-  defp validate_roles(claims) do
+  def validate_roles(claims) do
     case claims["roles"] do
       roles when is_list(roles) and roles != [] ->
         if Enum.all?(roles, &(is_binary(&1) and String.trim(&1) != "")) do
@@ -84,7 +69,7 @@ defmodule WorkhorseService.Auth.Utils do
     end
   end
 
-  defp validate_scope(claims) do
+  def validate_scope(claims) do
     case claims["scope"] do
       scope when is_binary(scope) ->
         if String.trim(scope) != "" do

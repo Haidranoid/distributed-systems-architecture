@@ -1,4 +1,4 @@
-defmodule WorkhorseService.Messaging.Utils do
+defmodule WorkhorseCore.Utils.Core do
   def get_static_dir do
     :workhorse_service
     |> :code.priv_dir()

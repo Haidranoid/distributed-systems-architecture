@@ -1,4 +1,8 @@
-defmodule WorkhorseJobs.Jobs.ChangesetValidations do
+defmodule WorkhorseJobs.Utils.Ecto do
+  @moduledoc """
+  Ecto Utils.
+  """
+
   import Ecto.Changeset
 
   @spec validate_future_date(Ecto.Changeset.t(), atom()) :: Ecto.Changeset.t()
