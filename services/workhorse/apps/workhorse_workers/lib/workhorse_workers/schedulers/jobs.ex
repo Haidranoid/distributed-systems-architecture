@@ -1,7 +1,7 @@
 defmodule WorkhorseWorkers.Schedulers.Jobs do
   use GenServer
 
-  require Logger
+  # require Logger
 
   @interval :timer.seconds(5)
 

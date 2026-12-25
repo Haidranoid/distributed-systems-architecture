@@ -1,9 +1,9 @@
 defmodule WorkhorseSchedulers.Schedulers.Jobs do
   use GenServer
 
-  require Logger
-
   alias WorkhorseJobs.Jobs
+
+  require Logger
 
   @interval :timer.seconds(5)
 
