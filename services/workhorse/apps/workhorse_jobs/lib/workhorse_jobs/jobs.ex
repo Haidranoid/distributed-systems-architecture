@@ -45,7 +45,7 @@ defmodule WorkhorseJobs.Jobs do
   Returns the list of jobs in queue.
   """
   @spec list_jobs_in_queue() :: [Job.t()]
-  def list_jobs_in_queue() do
+  def list_jobs_in_queue do
     query =
       from(job in Job,
         where: job.status == :queued,
@@ -53,6 +53,15 @@ defmodule WorkhorseJobs.Jobs do
       )
 
     Repo.all(query)
+  end
+
+  @doc """
+  Returns the list of jobs started.
+  """
+  @spec list_jobs_started() :: [Job.t()]
+  def list_jobs_started do
+    from(job in Job, where: job.status == :started)
+    |> Repo.all()
   end
 
   @doc """

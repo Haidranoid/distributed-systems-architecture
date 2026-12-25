@@ -1,11 +1,11 @@
 defmodule WorkhorseWorkers.Tasks.Posts.PublishPost do
   @moduledoc """
-  PublishPost Task.
+  PublishPostTask.
   """
 
-  # @behaviour WorkhorseCore.Contracts.Tasks.Executable
+  @behaviour WorkhorseWorkers.Contracts.Tasks.Executable
 
-  # @impl true
+  @impl true
   def execute(_payload) do
     # Integration with posts service
     :ok

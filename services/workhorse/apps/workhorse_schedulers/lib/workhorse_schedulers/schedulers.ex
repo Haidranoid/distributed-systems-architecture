@@ -1,4 +1,6 @@
 defmodule WorkhorseSchedulers.Schedulers do
+  @moduledoc false
+
   alias WorkhorseSchedulers.Schedulers.Jobs
 
   @supervisor WorkhorseSchedulers.Schedulers.DynamicSupervisor

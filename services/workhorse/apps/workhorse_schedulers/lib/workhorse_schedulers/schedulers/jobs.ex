@@ -43,7 +43,6 @@ defmodule WorkhorseSchedulers.Schedulers.Jobs do
     end)
 
     schedule_work()
-
     {:noreply, state}
   end
 end
