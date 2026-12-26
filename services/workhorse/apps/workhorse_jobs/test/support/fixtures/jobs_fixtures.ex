@@ -19,7 +19,7 @@ defmodule WorkhorseJobs.JobsFixtures do
       scheduled_at: generate_utc_datetime(),
       payload: %{
         post_id: 123,
-        scheduled_at: "2026-12-20T15:00:00Z"
+        scheduled_at: generate_utc_datetime()
       }
     }
 

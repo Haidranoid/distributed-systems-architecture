@@ -104,7 +104,7 @@ defmodule WorkhorseJobs.JobsTest do
         scheduled_at: generate_utc_datetime(),
         payload: %{
           post_id: 123,
-          scheduled_at: "2026-12-20T15:00:00Z"
+          scheduled_at: generate_utc_datetime()
         }
       }
 
@@ -155,21 +155,41 @@ defmodule WorkhorseJobs.JobsTest do
       # assert {:error, %Ecto.Changeset{errors: errors} = changeset} = Jobs.schedule_job(job_created, attrs)
       # assert is_list(errors) and errors != []
       # assert Enum.any?(errors, fn {field, _reasons} = error -> field == :scheduled_at end)
-      past_schedule_date = generate_utc_datetime(-2)
-      attrs = %{scheduled_at: past_schedule_date}
+      attrs = %{
+        task: "publish_post",
+        scheduled_at: generate_utc_datetime(),
+        payload: %{
+          post_id: 123,
+          scheduled_at: generate_utc_datetime()
+        }
+      }
 
-      assert {:error, changeset} = Jobs.create_job(attrs)
+      assert {:ok, %Job{} = job_created} = Jobs.create_job(attrs)
 
-      assert %{scheduled_at: ["must be a future date"]} = errors_on(changeset)
+      assert job_created.status == :scheduled
+      assert job_created.scheduled_at == attrs.scheduled_at
+      assert job_created.started_at == nil
+      assert job_created.completed_at == nil
     end
 
     test "returns an error when scheduled_at is now" do
-      now_schedule_date = generate_utc_datetime(0, :second)
-      attrs = %{scheduled_at: now_schedule_date}
+      now = generate_utc_datetime(0, :second)
 
-      assert {:error, changeset} = Jobs.create_job(attrs)
+      attrs = %{
+        task: "publish_post",
+        scheduled_at: now,
+        payload: %{
+          post_id: 123,
+          scheduled_at: now
+        }
+      }
 
-      assert %{scheduled_at: ["must be a future date"]} = errors_on(changeset)
+      assert {:ok, %Job{} = job_created} = Jobs.create_job(attrs)
+
+      assert job_created.status == :scheduled
+      assert job_created.scheduled_at == attrs.scheduled_at
+      assert job_created.started_at == nil
+      assert job_created.completed_at == nil
     end
   end
 

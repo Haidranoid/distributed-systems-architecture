@@ -1,3 +1,4 @@
-ExUnit.start(max_cases: 4)
+# workhorse_jobs/test/test_helper.exs
 
+ExUnit.start(max_cases: 4)
 Ecto.Adapters.SQL.Sandbox.mode(WorkhorseJobs.Repo, :manual)
