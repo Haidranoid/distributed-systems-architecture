@@ -7,6 +7,8 @@ defmodule WorkhorseWorkers.Application do
 
   @impl true
   def start(_type, _args) do
+    :ok = WorkhorseWorkers.Schedulers.recover()
+
     children = [
       {
         DynamicSupervisor,
@@ -27,6 +29,19 @@ defmodule WorkhorseWorkers.Application do
       name: WorkhorseWorkers.Supervisor
     ]
 
-    Supervisor.start_link(children, opts)
+    case Supervisor.start_link(children, opts) do
+      {:ok, pid} = result ->
+        case WorkhorseWorkers.Schedulers.start(:jobs) do
+          {:ok, _scheduler_pid} ->
+            result
+
+          {:error, reason} ->
+            Supervisor.stop(pid)
+            {:error, reason}
+        end
+
+      error ->
+        error
+    end
   end
 end
