@@ -52,6 +52,13 @@ defmodule WorkhorseService.Umbrella.MixProject do
   defp aliases do
     [
       # run `mix setup` in all child apps
+      build: [
+        "deps.get",
+        "deps.update --all",
+        "deps.compile",
+        "compile",
+        "dialyzer --plt"
+      ],
       setup: ["cmd mix setup"],
       # test: ["cmd mix test --max-cases 4"],
       precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"],

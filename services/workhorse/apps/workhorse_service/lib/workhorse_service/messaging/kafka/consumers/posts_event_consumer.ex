@@ -5,9 +5,9 @@ defmodule WorkhorseService.Messaging.Kafka.Consumers.PostsEventConsumer do
   use Broadway
 
   alias Broadway.Message
-  alias WorkhorseCore.Contracts.Messaging.EventEnvelope
-  alias WorkhorseCore.Contracts.Messaging.Topics
   alias WorkhorseJobs.Jobs
+  alias WorkhorseService.Contracts.Messaging.EventEnvelope
+  alias WorkhorseService.Contracts.Messaging.Topics
   alias WorkhorseService.Messaging.Kafka.Events.PostPublicationScheduledEvent
   require Logger
 

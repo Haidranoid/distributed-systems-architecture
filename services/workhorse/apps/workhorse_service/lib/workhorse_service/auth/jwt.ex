@@ -1,7 +1,7 @@
 defmodule WorkhorseService.Auth.Jwt do
   @moduledoc false
 
-  use WorkhorseCore.Utils, :auth
+  use WorkhorseService.Utils, :auth
 
   @config_app :workhorse_service
 

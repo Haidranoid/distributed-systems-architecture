@@ -1,4 +1,4 @@
-defmodule WorkhorseCore.Contracts.Messaging.Topics do
+defmodule WorkhorseService.Contracts.Messaging.Topics do
   @moduledoc false
 
   @type t :: :accounts_topic | :authentication_topic | :posts_topic

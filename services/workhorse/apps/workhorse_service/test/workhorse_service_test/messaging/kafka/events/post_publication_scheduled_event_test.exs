@@ -1,8 +1,8 @@
 defmodule WorkhorseServiceTest.Messaging.Kafka.Events.PostPublicationScheduledEventTest do
   use ExUnit.Case, async: true
-  use WorkhorseCore.Utils, :core
+  use WorkhorseService.Utils, :core
 
-  alias WorkhorseCore.Contracts.Messaging.EventEnvelope
+  alias WorkhorseService.Contracts.Messaging.EventEnvelope
   alias WorkhorseService.Messaging.Kafka.Events.PostPublicationScheduledEvent
 
   describe "PostPublicationScheduledEvent" do

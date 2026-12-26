@@ -1,12 +1,12 @@
-defmodule WorkhorseCore.Utils do
+defmodule WorkhorseService.Utils do
   @moduledoc """
   The entrypoint for defining your interface, such
   as utils, _, _, and so on.
 
   This can be used in your application as:
 
-      use WorkhorseCore.Utils, :core
-      use WorkhorseCore.Utils, :auth
+      use WorkhorseService.Utils, :core
+      use WorkhorseService.Utils, :auth
 
   The definitions below will be executed for every _,
   _, etc, so keep them short and clean, focused
@@ -19,13 +19,13 @@ defmodule WorkhorseCore.Utils do
 
   def core do
     quote do
-      import WorkhorseCore.Utils.Core
+      import WorkhorseService.Utils.Core
     end
   end
 
   def auth do
     quote do
-      import WorkhorseCore.Utils.Auth.Jwt
+      import WorkhorseService.Utils.Auth.Jwt
 
       unquote(core())
     end

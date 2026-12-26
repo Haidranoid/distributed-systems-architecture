@@ -1,4 +1,4 @@
-defmodule WorkhorseCore.Utils.Auth.Jwt do
+defmodule WorkhorseService.Utils.Auth.Jwt do
   @moduledoc false
 
   def validate_issuer(claims, expected_issuer) do
