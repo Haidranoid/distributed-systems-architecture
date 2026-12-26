@@ -38,8 +38,7 @@ defmodule WorkhorseService.Messaging.Kafka.Consumers.PostsEventConsumer do
     with {:ok, json_map} <- Jason.decode(message.data),
          {:ok, event_envelope} <- deserialize_envelope(json_map),
          {:ok, event} <- deserialize_event(event_envelope),
-         {:ok, job} <- process_event(event) do
-      IO.inspect(job, label: "Job created and scheduled")
+         {:ok, _job} <- process_event(event) do
       message
     else
       {:error, reason} ->

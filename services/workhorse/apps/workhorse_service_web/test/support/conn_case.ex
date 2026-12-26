@@ -33,7 +33,6 @@ defmodule WorkhorseServiceWeb.ConnCase do
 
   setup tags do
     # WorkhorseService.DataCase.setup_sandbox(tags)
-    # TODO: check this
     WorkhorseJobs.DataCase.setup_sandbox(tags)
     {:ok, conn: Phoenix.ConnTest.build_conn()}
   end

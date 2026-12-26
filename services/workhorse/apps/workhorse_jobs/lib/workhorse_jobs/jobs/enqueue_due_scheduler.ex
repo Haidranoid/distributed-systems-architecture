@@ -1,4 +1,4 @@
-defmodule WorkhorseSchedulers.Schedulers.Jobs do
+defmodule WorkhorseJobs.Jobs.EnqueueDueScheduler do
   @moduledoc false
 
   use GenServer
@@ -27,6 +27,16 @@ defmodule WorkhorseSchedulers.Schedulers.Jobs do
 
   @impl true
   def handle_info(:work, state) do
+    try do
+      process_work()
+    after
+      schedule_work()
+    end
+
+    {:noreply, state}
+  end
+
+  defp process_work do
     Logger.info("Scheduler cycle executed: Jobs.list_jobs_due()")
 
     DateTime.utc_now()
@@ -34,15 +44,12 @@ defmodule WorkhorseSchedulers.Schedulers.Jobs do
     |> Jobs.list_jobs_due()
     |> Enum.each(fn job ->
       case Jobs.queue_job(job) do
-        {:ok, queue_job} ->
-          Logger.info("Job #{queue_job.id} successfully queued")
+        {:ok, queued_job} ->
+          Logger.info("Job #{queued_job.id} successfully queued")
 
         {:error, reason} ->
           Logger.error("Failed to queue Job #{job.id}: #{inspect(reason)}")
       end
     end)
-
-    schedule_work()
-    {:noreply, state}
   end
 end

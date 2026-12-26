@@ -7,12 +7,7 @@ defmodule WorkhorseWorkers.Tasks do
     "publish_post" => WorkhorseWorkers.Tasks.Posts.PublishPost
   }
 
-  @tasks [
-           @posts_tasks
-         ]
-         |> Enum.reduce(%{}, &Map.merge/2)
-
-  def all, do: @tasks
+  @tasks [@posts_tasks] |> Enum.reduce(%{}, &Map.merge/2)
 
   @spec fetch(String.t()) :: {:ok, module()} | {:error, :invalid_task}
   def fetch(task_name) when is_binary(task_name) do

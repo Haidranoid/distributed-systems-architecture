@@ -1,9 +1,7 @@
 defmodule WorkhorseWorkers.Tasks.Posts.PublishPost do
-  @moduledoc """
-  PublishPostTask.
-  """
+  @moduledoc false
 
-  @behaviour WorkhorseWorkers.Contracts.Tasks.Executable
+  @behaviour WorkhorseWorkers.Tasks.Executable
 
   @impl true
   def execute(_payload) do
