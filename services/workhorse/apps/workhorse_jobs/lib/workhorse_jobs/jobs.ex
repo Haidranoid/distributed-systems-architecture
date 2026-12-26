@@ -4,7 +4,7 @@ defmodule WorkhorseJobs.Jobs do
   """
 
   import Ecto.Query, warn: false
-  # alias Ecto.Multi
+  alias WorkhorseDomain.Jobs.Statuses
   alias WorkhorseJobs.Repo
 
   alias WorkhorseDomain.Jobs, as: DomainJobs
@@ -42,20 +42,6 @@ defmodule WorkhorseJobs.Jobs do
   end
 
   @doc """
-  Returns the list of jobs in queue.
-  """
-  @spec list_jobs_in_queue() :: [Job.t()]
-  def list_jobs_in_queue do
-    query =
-      from(job in Job,
-        where: job.status == :queued,
-        order_by: [asc: job.scheduled_at]
-      )
-
-    Repo.all(query)
-  end
-
-  @doc """
   Returns the list of jobs started.
   """
   @spec list_jobs_started() :: [Job.t()]
@@ -80,6 +66,28 @@ defmodule WorkhorseJobs.Jobs do
   """
   @spec get_job!(term()) :: Job.t()
   def get_job!(id), do: Repo.get!(Job, id)
+
+  defp queued_job_query do
+    from(job in Job,
+      where: job.status == ^Statuses.queued(),
+      order_by: job.scheduled_at,
+      limit: 1,
+      lock: "FOR UPDATE SKIP LOCKED"
+    )
+  end
+
+  @spec claim_next_job() :: {:ok, Job.t() | nil} | {:error, term()}
+  def claim_next_job do
+    Repo.transaction(fn ->
+      with %Job{} = job <- Repo.one(queued_job_query()),
+           {:ok, started_job} <- start_job(job) do
+        started_job
+      else
+        nil -> nil
+        {:error, reason} -> Repo.rollback(reason)
+      end
+    end)
+  end
 
   @doc """
   Creates a job.

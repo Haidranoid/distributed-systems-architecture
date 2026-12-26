@@ -23,4 +23,8 @@ defmodule WorkhorseDomain.Jobs.Statuses do
 
   @spec all() :: [t()]
   def all, do: @statuses
+
+  for status <- @statuses do
+    def unquote(status)(), do: unquote(status)
+  end
 end

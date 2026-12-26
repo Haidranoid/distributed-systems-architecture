@@ -38,33 +38,37 @@ defmodule WorkhorseWorkers.Schedulers.JobsScheduler do
   defp process_work do
     Logger.info("Scheduler cycle executed")
 
-    Jobs.list_jobs_in_queue()
-    |> Enum.each(&start_job/1)
-  end
+    case Jobs.claim_next_job() do
+      {:ok, nil} ->
+        :ok
 
-  defp start_job(%Job{} = job) do
-    case Jobs.start_job(job) do
-      {:ok, started_job} ->
-        Logger.info("Job #{started_job.id} successfully started")
-
-        # process =
-        Task.Supervisor.start_child(
-          WorkhorseWorkers.TaskSupervisor,
-          fn ->
-            result = run_job(started_job)
-            process_job_result(started_job, result)
-          end
-        )
-        |> case do
-          {:ok, _pid} ->
-            :ok
-
-          {:error, reason} ->
-            Logger.error("Failed to spawn Job #{started_job.id}: #{inspect(reason)}")
-        end
+      {:ok, job} ->
+        execute_claimed_job(job)
+        process_work()
 
       {:error, reason} ->
-        Logger.error("Failed to start Job #{job.id}: #{inspect(reason)}")
+        Logger.error("Failed to claim Job: #{inspect(reason)}")
+    end
+  end
+
+  defp execute_claimed_job(%Job{} = job) do
+    Logger.info("Job #{job.id} successfully started")
+
+    # process =
+    Task.Supervisor.start_child(
+      WorkhorseWorkers.TaskSupervisor,
+      fn ->
+        result = run_job(job)
+        process_job_result(job, result)
+      end
+    )
+    |> case do
+      {:ok, _pid} ->
+        :ok
+
+      {:error, reason} ->
+        Logger.error("Failed to spawn Job #{job.id}: #{inspect(reason)}")
+        Jobs.fail_job(job)
     end
   end
 
