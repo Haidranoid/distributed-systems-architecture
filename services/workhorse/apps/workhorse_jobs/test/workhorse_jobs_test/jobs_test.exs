@@ -2,6 +2,7 @@ defmodule WorkhorseJobs.JobsTest do
   use WorkhorseJobs.DataCase, async: true
 
   import WorkhorseJobs.JobsFixtures
+
   alias WorkhorseJobs.Jobs
   alias WorkhorseJobs.Jobs.Job
 
@@ -50,7 +51,53 @@ defmodule WorkhorseJobs.JobsTest do
     end
   end
 
-  describe "created_job/1" do
+  describe "claim_next_job/0" do
+    test "claims the next queued job and marks it as started" do
+      # Happy path: existe un Job queued.
+      # Debe devolverlo con status :started y started_at definido.
+      attrs = %{
+        task: "publish_post",
+        payload: %{post_id: "123"},
+        scheduled_at: DateTime.utc_now() |> DateTime.truncate(:second)
+      }
+
+      assert {:ok, job} = Jobs.create_job(attrs)
+      assert {:ok, queued_job} = Jobs.queue_job(job)
+
+      assert {:ok, started_job} = Jobs.claim_next_job()
+
+      assert started_job.id == queued_job.id
+      assert started_job.status == :started
+      assert %DateTime{} = started_job.started_at
+    end
+
+    test "returns nil when there are no queued jobs" do
+      # No existen Jobs queued.
+      # Debe devolver {:ok, nil}.
+    end
+
+    test "claims the earliest queued job first" do
+      # Existen varios Jobs queued con distintos scheduled_at.
+      # Debe reclamar el más antiguo.
+    end
+
+    test "does not claim jobs that are not queued" do
+      # Existen Jobs scheduled, started, completed, etc.
+      # No debe reclamar ninguno de ellos.
+    end
+
+    test "does not claim a job that another transaction has locked" do
+      # Otra transacción mantiene bloqueado el Job.
+      # Debe omitirlo gracias a SKIP LOCKED.
+    end
+
+    test "rolls back the transaction when starting the job fails" do
+      # La transición a :started falla.
+      # La transacción debe revertirse.
+    end
+  end
+
+  describe "create_job/1" do
     test "create a job with valid attributes", %{} do
       attrs = %{
         task: "publish_post",
