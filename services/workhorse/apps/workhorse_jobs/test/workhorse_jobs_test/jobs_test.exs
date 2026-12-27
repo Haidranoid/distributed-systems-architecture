@@ -14,8 +14,8 @@ defmodule WorkhorseJobs.JobsTest do
     end
 
     test "returns a list with 2 jobs" do
-      created_job_fixture()
-      created_job_fixture()
+      generate_scheduled_job()
+      generate_scheduled_job()
 
       jobs = Jobs.list_jobs()
 
@@ -27,7 +27,7 @@ defmodule WorkhorseJobs.JobsTest do
 
   describe "get_job!/1" do
     test "returns a single job" do
-      job_created = created_job_fixture()
+      job_created = generate_scheduled_job()
 
       assert job = Jobs.get_job!(job_created.id)
 
@@ -74,16 +74,53 @@ defmodule WorkhorseJobs.JobsTest do
     test "returns nil when there are no queued jobs" do
       # No existen Jobs queued.
       # Debe devolver {:ok, nil}.
+
+      generate_scheduled_job()
+      generate_scheduled_job()
+      generate_scheduled_job()
+
+      jobs = Jobs.list_jobs()
+
+      assert length(jobs) == 3
+      assert {:ok, nil} = Jobs.claim_next_job()
     end
 
     test "claims the earliest queued job first" do
       # Existen varios Jobs queued con distintos scheduled_at.
       # Debe reclamar el más antiguo.
+
+      _middle_job = generate_queued_job(%{scheduled_at: generate_utc_datetime(4, :hour)})
+      _latest_job = generate_queued_job(%{scheduled_at: generate_utc_datetime(2, :day)})
+      next_job = generate_queued_job(%{scheduled_at: generate_utc_datetime(20, :minute)})
+
+      # IO.inspect(newest_job, label: "1")
+      # IO.inspect(middle_job, label: "2")
+      # IO.inspect(oldest_job, label: "3")
+
+      assert {:ok, started_job} = Jobs.claim_next_job()
+
+      assert started_job.id == next_job.id
+      assert started_job.status == :started
+      assert started_job.scheduled_at == next_job.scheduled_at
+      assert %DateTime{} = started_job.started_at
     end
 
     test "does not claim jobs that are not queued" do
       # Existen Jobs scheduled, started, completed, etc.
       # No debe reclamar ninguno de ellos.
+
+      generate_scheduled_job()
+      # generate_queued_job()
+      generate_started_job()
+      generate_completed_job()
+      generate_failed_job()
+      generate_canceled_job()
+      generate_stopped_job()
+
+      jobs = Jobs.list_jobs()
+
+      assert length(jobs) == 6
+      assert {:ok, nil} = Jobs.claim_next_job()
     end
 
     test "does not claim a job that another transaction has locked" do
@@ -119,7 +156,7 @@ defmodule WorkhorseJobs.JobsTest do
     end
 
     test "creates a job when name is valid" do
-      assert job = created_job_fixture()
+      assert job = generate_scheduled_job()
 
       assert job.status == :scheduled
       assert job.scheduled_at != nil
@@ -128,14 +165,14 @@ defmodule WorkhorseJobs.JobsTest do
     end
 
     test "returns an error when name is missing" do
-      # assert {:error, changeset} = created_job_fixture()
+      # assert {:error, changeset} = generate_scheduled_job()
       assert true == true
       # assert %{name: ["can't be blank"]} = errors_on(changeset)
       # assert %{} = errors_on(changeset)
     end
 
     test "creates a job when is a future date" do
-      # {:ok, %Job{} = job_created} = created_job_fixture()
+      # {:ok, %Job{} = job_created} = generate_scheduled_job()
       schedule_date =
         DateTime.utc_now()
         |> DateTime.add(1, :day)
@@ -143,7 +180,7 @@ defmodule WorkhorseJobs.JobsTest do
 
       attrs = %{scheduled_at: schedule_date}
 
-      job_created = created_job_fixture(attrs)
+      job_created = generate_scheduled_job(attrs)
 
       assert job_created.status == :scheduled
       assert job_created.scheduled_at == schedule_date
@@ -198,7 +235,7 @@ defmodule WorkhorseJobs.JobsTest do
 
   describe "start_job/1" do
     test "starts a job when status is :queued" do
-      job_in_queue = queued_job_fixture()
+      job_in_queue = generate_queued_job()
 
       assert job_in_queue.status == :queued
 
@@ -212,7 +249,7 @@ defmodule WorkhorseJobs.JobsTest do
     end
 
     test "returns :invalid_transition when status is :canceled and tries to be started" do
-      job_created = created_job_fixture()
+      job_created = generate_scheduled_job()
 
       assert {:ok, %Job{} = job_canceled} = Jobs.cancel_job(job_created)
 
@@ -224,7 +261,7 @@ defmodule WorkhorseJobs.JobsTest do
 
   describe "stop_job/1" do
     test "returns :invalid_transition when status is :queued and tries to be stopped" do
-      job_created = created_job_fixture()
+      job_created = generate_scheduled_job()
 
       assert {:ok, job_queued} = Jobs.queue_job(job_created)
       assert {:error, :invalid_transition} = Jobs.stop_job(job_queued)

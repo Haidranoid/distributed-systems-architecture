@@ -6,14 +6,7 @@ defmodule WorkhorseJobs.JobsFixtures do
 
   alias WorkhorseJobs.Jobs
 
-  def utc_datetime?(value) do
-    match?(%DateTime{time_zone: "Etc/UTC"}, value)
-  end
-
-  @doc """
-  Generate a job.
-  """
-  def created_job_fixture(attrs \\ %{}) do
+  def generate_scheduled_job(attrs \\ %{}) do
     default_attrs = %{
       task: "publish_post",
       scheduled_at: generate_utc_datetime(),
@@ -32,9 +25,54 @@ defmodule WorkhorseJobs.JobsFixtures do
     job
   end
 
-  @doc """
-  Generates a UTC date to be used in a job.
-  """
+  def generate_queued_job(attrs \\ %{}) do
+    {:ok, job} =
+      generate_scheduled_job(attrs)
+      |> Jobs.queue_job()
+
+    job
+  end
+
+  def generate_started_job(attrs \\ %{}) do
+    {:ok, job} =
+      generate_queued_job(attrs)
+      |> Jobs.start_job()
+
+    job
+  end
+
+  def generate_completed_job(attrs \\ %{}) do
+    {:ok, job} =
+      generate_started_job(attrs)
+      |> Jobs.complete_job()
+
+    job
+  end
+
+  def generate_failed_job(attrs \\ %{}) do
+    {:ok, job} =
+      generate_started_job(attrs)
+      |> Jobs.fail_job()
+
+    job
+  end
+
+  def generate_canceled_job(attrs \\ %{}) do
+    {:ok, job} =
+      generate_scheduled_job(attrs)
+      |> Jobs.cancel_job()
+
+    job
+  end
+
+  def generate_stopped_job(attrs \\ %{}) do
+    {:ok, job} =
+      generate_started_job(attrs)
+      |> Jobs.stop_job()
+
+    job
+  end
+
   def generate_utc_datetime(amount \\ 1, unit \\ :day) do
     utc_date =
       DateTime.utc_now()
@@ -44,11 +82,7 @@ defmodule WorkhorseJobs.JobsFixtures do
     utc_date
   end
 
-  def queued_job_fixture do
-    {:ok, job} =
-      created_job_fixture()
-      |> Jobs.queue_job()
-
-    job
+  def utc_datetime?(value) do
+    match?(%DateTime{time_zone: "Etc/UTC"}, value)
   end
 end

@@ -67,19 +67,18 @@ defmodule WorkhorseJobs.Jobs do
   @spec get_job!(term()) :: Job.t()
   def get_job!(id), do: Repo.get!(Job, id)
 
-  defp queued_job_query do
-    from(job in Job,
-      where: job.status == ^Statuses.queued(),
-      order_by: job.scheduled_at,
-      limit: 1,
-      lock: "FOR UPDATE SKIP LOCKED"
-    )
-  end
-
   @spec claim_next_job() :: {:ok, Job.t() | nil} | {:error, term()}
   def claim_next_job do
+    query =
+      from(job in Job,
+        where: job.status == ^Statuses.queued(),
+        order_by: job.scheduled_at,
+        limit: 1,
+        lock: "FOR UPDATE SKIP LOCKED"
+      )
+
     Repo.transaction(fn ->
-      with %Job{} = job <- Repo.one(queued_job_query()),
+      with %Job{} = job <- Repo.one(query),
            {:ok, started_job} <- start_job(job) do
         started_job
       else
