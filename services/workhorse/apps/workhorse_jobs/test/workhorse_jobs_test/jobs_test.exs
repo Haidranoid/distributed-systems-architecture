@@ -123,11 +123,6 @@ defmodule WorkhorseJobs.JobsTest do
       assert {:ok, nil} = Jobs.claim_next_job()
     end
 
-    test "does not claim a job that another transaction has locked" do
-      # Otra transacción mantiene bloqueado el Job.
-      # Debe omitirlo gracias a SKIP LOCKED.
-    end
-
     test "rolls back the transaction when starting the job fails" do
       # La transición a :started falla.
       # La transacción debe revertirse.
