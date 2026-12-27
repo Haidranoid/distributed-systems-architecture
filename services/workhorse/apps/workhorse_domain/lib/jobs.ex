@@ -2,14 +2,34 @@ defmodule WorkhorseDomain.Jobs do
   @moduledoc """
   The WorkhorseDomain.Jobs context.
   """
+
   alias WorkhorseDomain.Jobs.Statuses
   alias WorkhorseDomain.Jobs.Transitions
 
   #########################################################
-  ### statuses
+  ### Statuses
   #########################################################
+
+  @doc """
+  Validates if a `Job` status exists. 
+  """
   @spec valid_status?(term()) :: boolean()
   def valid_status?(status), do: status in Statuses.all()
+
+  @doc """
+  Returns a map of valid job statuses for dot-access.
+
+  ## Examples
+
+      iex> Jobs.statuses().completed
+      :completed
+
+      iex> Jobs.statuses().failed
+      :failed
+
+  """
+  @spec statuses() :: %{required(Statuses.t()) => Statuses.t()}
+  def statuses, do: Map.new(Statuses.all(), &{&1, &1})
 
   @doc """
   Casts a status string or a list of status strings into valid job status atoms.
