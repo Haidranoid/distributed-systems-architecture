@@ -1,4 +1,5 @@
 defmodule WorkhorseServiceWeb.Plugs.LoadScope do
+  @moduledoc false
   import Plug.Conn
 
   alias WorkhorseDomain.Identity

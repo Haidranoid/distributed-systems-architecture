@@ -1,4 +1,5 @@
 defmodule WorkhorseDomain.Identity.Permissions do
+  @moduledoc false
   alias WorkhorseDomain.Identity.Scope
 
   @spec to_list(Scope.t() | term()) :: {:ok, [String.t()]} | {:error, :invalid_scope}

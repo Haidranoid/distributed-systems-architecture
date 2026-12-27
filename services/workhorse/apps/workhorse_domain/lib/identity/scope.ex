@@ -1,4 +1,6 @@
 defmodule WorkhorseDomain.Identity.Scope do
+  @moduledoc false
+
   alias WorkhorseDomain.Identity.Roles
 
   @type t :: %__MODULE__{

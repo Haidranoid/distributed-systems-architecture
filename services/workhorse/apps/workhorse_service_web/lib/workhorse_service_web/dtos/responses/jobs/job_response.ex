@@ -1,4 +1,6 @@
 defmodule WorkhorseServiceWeb.Dtos.Responses.Jobs.JobResponse do
+  @moduledoc false
+
   alias WorkhorseJobs.Jobs.Job
 
   def to_response(%Job{} = job) do

@@ -5,8 +5,8 @@ defmodule WorkhorseServiceWeb.Plugs.Authenticate do
 
   import Plug.Conn
 
-  alias WorkhorseService.Auth.Jwt
   alias WorkhorseDomain.Identity
+  alias WorkhorseService.Auth.Jwt
 
   def init(opts), do: opts
 

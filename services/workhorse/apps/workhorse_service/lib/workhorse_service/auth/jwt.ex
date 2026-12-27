@@ -62,9 +62,8 @@ defmodule WorkhorseService.Auth.Jwt do
          :ok <- validate_expiration(claims, now),
          :ok <- validate_issued_at(claims, now),
          :ok <- validate_subject(claims),
-         :ok <- validate_roles(claims),
-         :ok <- validate_scope(claims) do
-      :ok
+         :ok <- validate_roles(claims) do
+      validate_scope(claims)
     end
   end
 end

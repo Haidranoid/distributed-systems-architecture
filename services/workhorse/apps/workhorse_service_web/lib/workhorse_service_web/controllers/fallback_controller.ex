@@ -14,7 +14,6 @@ defmodule WorkhorseServiceWeb.FallbackController do
     |> render(:"404")
   end
 
-  # TODO: check this
   # def call(conn, {:error, %Ecto.Changeset{} = changeset}) do
   #  conn
   #  |> put_status(:unprocessable_entity)
