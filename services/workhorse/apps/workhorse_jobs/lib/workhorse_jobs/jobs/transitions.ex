@@ -1,8 +1,8 @@
-defmodule WorkhorseDomain.Jobs.Transitions do
+defmodule WorkhorseJobs.Jobs.Transitions do
   @moduledoc """
   Jobs transitions.
   """
-  alias WorkhorseDomain.Jobs.Statuses
+  alias WorkhorseJobs.Jobs.Statuses
 
   @type t :: %{required(Statuses.t()) => [Statuses.t()]}
 

@@ -1,4 +1,4 @@
-defmodule WorkhorseJobs.Jobs.EnqueueDueScheduler do
+defmodule WorkhorseJobs.Schedulers.EnqueueDueJobs do
   @moduledoc false
 
   use GenServer

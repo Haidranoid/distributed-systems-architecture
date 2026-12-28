@@ -3,7 +3,7 @@ defmodule WorkhorseJobs do
   Provides lifecycle management for WorkhorseJobs.
   """
 
-  alias WorkhorseJobs.Jobs.EnqueueDueScheduler
+  alias WorkhorseJobs.Schedulers.EnqueueDueJobs
 
   @supervisor WorkhorseJobs.DynamicSupervisor
 
@@ -14,7 +14,7 @@ defmodule WorkhorseJobs do
   def start(:jobs) do
     case find_scheduler(:jobs) do
       nil ->
-        DynamicSupervisor.start_child(@supervisor, EnqueueDueScheduler)
+        DynamicSupervisor.start_child(@supervisor, EnqueueDueJobs)
 
       pid ->
         {:error, {:already_started, pid}}
@@ -48,7 +48,7 @@ defmodule WorkhorseJobs do
     @supervisor
     |> DynamicSupervisor.which_children()
     |> Enum.find_value(fn
-      {_, pid, :worker, [EnqueueDueScheduler]} when is_pid(pid) ->
+      {_, pid, :worker, [EnqueueDueJobs]} when is_pid(pid) ->
         pid
 
       _ ->

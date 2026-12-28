@@ -1,4 +1,4 @@
-defmodule WorkhorseDomain.Jobs.Statuses do
+defmodule WorkhorseJobs.Jobs.Statuses do
   @moduledoc """
   Jobs statuses.  
   """
