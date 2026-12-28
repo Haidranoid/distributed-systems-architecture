@@ -18,12 +18,14 @@ defmodule WorkhorseJobs.DataCase do
 
   using do
     quote do
+      alias Ecto.Adapters.SQL.Sandbox
       alias WorkhorseJobs.Repo
 
       import Ecto
       import Ecto.Changeset
       import Ecto.Query
       import WorkhorseJobs.DataCase
+      import WorkhorseJobs.JobsFixtures
     end
   end
 
@@ -40,6 +42,23 @@ defmodule WorkhorseJobs.DataCase do
       Ecto.Adapters.SQL.Sandbox.start_owner!(WorkhorseJobs.Repo, shared: not tags[:async])
 
     on_exit(fn -> Ecto.Adapters.SQL.Sandbox.stop_owner(pid) end)
+  end
+
+  @doc """
+  Runs the given function outside the current SQL Sandbox transaction.
+  """
+  def unboxed_run(fun) when is_function(fun, 0) do
+    Ecto.Adapters.SQL.Sandbox.unboxed_run(WorkhorseJobs.Repo, fun)
+  end
+
+  @doc """
+  Registers a cleanup function to execute after the test.
+  The cleanup runs outside the SQL Sandbox transaction.
+  """
+  def on_exit_unboxed(fun) when is_function(fun, 0) do
+    ExUnit.Callbacks.on_exit(fn ->
+      unboxed_run(fun)
+    end)
   end
 
   @doc """
