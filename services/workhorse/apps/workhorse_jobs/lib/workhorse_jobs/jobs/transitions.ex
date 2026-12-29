@@ -18,4 +18,12 @@ defmodule WorkhorseJobs.Jobs.Transitions do
 
   @spec all() :: t()
   def all, do: @transitions
+
+  @spec transitions_from(term()) :: [Statuses.t()]
+  def transitions_from(status), do: Map.get(@transitions, status, [])
+
+  @spec can_transition?(term(), term()) :: boolean()
+  def can_transition?(current, target) do
+    Statuses.valid?(current) and Enum.member?(transitions_from(current), target)
+  end
 end

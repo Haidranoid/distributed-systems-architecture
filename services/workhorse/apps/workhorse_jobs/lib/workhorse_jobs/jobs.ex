@@ -121,7 +121,7 @@ defmodule WorkhorseJobs.Jobs do
   """
   @spec queue_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def queue_job(%Job{} = job) do
-    if can_transition?(job.status, :queued) do
+    if Transitions.can_transition?(job.status, :queued) do
       job
       |> Job.queue_changeset()
       |> Repo.update()
@@ -135,7 +135,7 @@ defmodule WorkhorseJobs.Jobs do
   """
   @spec start_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def start_job(%Job{} = job) do
-    if can_transition?(job.status, :started) do
+    if Transitions.can_transition?(job.status, :started) do
       job
       |> Job.start_changeset()
       |> Repo.update()
@@ -150,7 +150,7 @@ defmodule WorkhorseJobs.Jobs do
   @spec complete_job(Job.t()) ::
           {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def complete_job(%Job{} = job) do
-    if can_transition?(job.status, :completed) do
+    if Transitions.can_transition?(job.status, :completed) do
       job
       |> Job.complete_changeset()
       |> Repo.update()
@@ -165,7 +165,7 @@ defmodule WorkhorseJobs.Jobs do
   @spec fail_job(Job.t()) ::
           {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def fail_job(%Job{} = job) do
-    if can_transition?(job.status, :failed) do
+    if Transitions.can_transition?(job.status, :failed) do
       job
       |> Job.fail_changeset()
       |> Repo.update()
@@ -179,7 +179,7 @@ defmodule WorkhorseJobs.Jobs do
   """
   @spec stop_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def stop_job(%Job{} = job) do
-    if can_transition?(job.status, :stopped) do
+    if Transitions.can_transition?(job.status, :stopped) do
       job
       |> Job.stop_changeset()
       |> Repo.update()
@@ -193,7 +193,7 @@ defmodule WorkhorseJobs.Jobs do
   """
   @spec cancel_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def cancel_job(%Job{} = job) do
-    if can_transition?(job.status, :canceled) do
+    if Transitions.can_transition?(job.status, :canceled) do
       job
       |> Job.cancel_changeset()
       |> Repo.update()
@@ -250,75 +250,4 @@ defmodule WorkhorseJobs.Jobs do
   # end
   #
   #
-
-  #########################################################
-  ### Statuses
-  #########################################################
-
-  @doc """
-  Validates if a `Job` status exists. 
-  """
-  @spec valid_status?(term()) :: boolean()
-  def valid_status?(status), do: status in Statuses.all()
-
-  @doc """
-  Returns a map of valid job statuses for dot-access.
-
-  ## Examples
-
-      iex> Jobs.statuses().completed
-      :completed
-
-      iex> Jobs.statuses().failed
-      :failed
-
-  """
-  @spec statuses() :: %{required(Statuses.t()) => Statuses.t()}
-  def statuses, do: Map.new(Statuses.all(), &{&1, &1})
-
-  @doc """
-  Casts a status string or a list of status strings into valid job status atoms.
-
-  Any invalid or unrecognized values are ignored and filtered out.
-
-  ## Examples
-
-      iex> cast_status("started")
-      [:started]
-
-      iex> cast_status(["created", "invalid", "success"])
-      [:created, :success]
-      
-      iex> cast_status(nil)
-      []
-
-  """
-  @spec cast_status(String.t()) :: [Statuses.t()]
-  def cast_status(status) when is_binary(status), do: to_status(status)
-
-  @spec cast_status([String.t()]) :: [Statuses.t()]
-  def cast_status(statuses) when is_list(statuses),
-    do: Enum.flat_map(statuses, &cast_status/1)
-
-  @spec cast_status(term()) :: [Statuses.t()]
-  def cast_status(_), do: []
-
-  @spec to_status(String.t()) :: [Statuses.t()]
-  def to_status(status) when is_binary(status) do
-    case Enum.find(Statuses.all(), &(Atom.to_string(&1) == status)) do
-      nil -> []
-      valid_status -> [valid_status]
-    end
-  end
-
-  #########################################################
-  ### Transitions
-  #########################################################
-  @spec transitions_from(term()) :: [Statuses.t()]
-  def transitions_from(status), do: Map.get(Transitions.all(), status, [])
-
-  @spec can_transition?(term(), term()) :: boolean()
-  def can_transition?(current, target) do
-    valid_status?(current) and Enum.member?(transitions_from(current), target)
-  end
 end
