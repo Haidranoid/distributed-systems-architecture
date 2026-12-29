@@ -4,7 +4,7 @@ defmodule WorkhorseWorkers do
   """
 
   alias WorkhorseJobs.Jobs
-  alias WorkhorseWorkers.Jobs.ProcessEnqueueScheduler
+  alias WorkhorseWorkers.Schedulers.ProcessEnqueueJobs
 
   require Logger
 
@@ -17,7 +17,7 @@ defmodule WorkhorseWorkers do
   def start(:jobs) do
     case find_scheduler(:jobs) do
       nil ->
-        DynamicSupervisor.start_child(@supervisor, ProcessEnqueueScheduler)
+        DynamicSupervisor.start_child(@supervisor, ProcessEnqueueJobs)
 
       pid ->
         {:error, {:already_started, pid}}
@@ -72,7 +72,7 @@ defmodule WorkhorseWorkers do
     @supervisor
     |> DynamicSupervisor.which_children()
     |> Enum.find_value(fn
-      {_, pid, :worker, [ProcessEnqueueScheduler]} when is_pid(pid) ->
+      {_, pid, :worker, [ProcessEnqueueJobs]} when is_pid(pid) ->
         pid
 
       _ ->
