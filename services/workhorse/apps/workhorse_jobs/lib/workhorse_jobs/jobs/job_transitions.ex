@@ -1,10 +1,10 @@
-defmodule WorkhorseJobs.Jobs.Transitions do
+defmodule WorkhorseJobs.Jobs.JobTransitions do
   @moduledoc """
   Jobs transitions.
   """
-  alias WorkhorseJobs.Jobs.Statuses
+  alias WorkhorseJobs.Jobs.JobStatuses
 
-  @type t :: %{required(Statuses.t()) => [Statuses.t()]}
+  @type t :: %{required(JobStatuses.t()) => [JobStatuses.t()]}
 
   @transitions %{
     scheduled: [:queued, :canceled],
@@ -19,11 +19,11 @@ defmodule WorkhorseJobs.Jobs.Transitions do
   @spec all() :: t()
   def all, do: @transitions
 
-  @spec transitions_from(term()) :: [Statuses.t()]
+  @spec transitions_from(term()) :: [JobStatuses.t()]
   def transitions_from(status), do: Map.get(@transitions, status, [])
 
   @spec can_transition?(term(), term()) :: boolean()
   def can_transition?(current, target) do
-    Statuses.valid?(current) and Enum.member?(transitions_from(current), target)
+    JobStatuses.valid?(current) and Enum.member?(transitions_from(current), target)
   end
 end

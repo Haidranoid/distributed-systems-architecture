@@ -2,11 +2,11 @@ defmodule WorkhorseJobs.Jobs.Job do
   use Ecto.Schema
   import Ecto.Changeset
   # import WorkhorseJobs.Jobs.ChangesetValidations
-  alias WorkhorseJobs.Jobs.Statuses
+  alias WorkhorseJobs.Jobs.JobStatuses
 
   @type t :: %__MODULE__{
           id: integer() | nil,
-          status: Statuses.t() | nil,
+          status: JobStatuses.t() | nil,
           task: String.t() | nil,
           payload: map() | nil,
           scheduled_at: DateTime.t() | nil,
@@ -17,7 +17,7 @@ defmodule WorkhorseJobs.Jobs.Job do
         }
 
   schema "jobs" do
-    field(:status, Ecto.Enum, values: Statuses.all())
+    field(:status, Ecto.Enum, values: JobStatuses.all())
     field(:task, :string)
     field(:payload, :map)
     field(:scheduled_at, :utc_datetime)
