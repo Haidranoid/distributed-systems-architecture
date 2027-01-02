@@ -6,8 +6,8 @@ defmodule WorkhorseJobs.Jobs do
   import Ecto.Query, warn: false
 
   alias WorkhorseJobs.Jobs.Job
-  alias WorkhorseJobs.Jobs.JobStatuses
-  alias WorkhorseJobs.Jobs.JobTransitions
+  alias WorkhorseJobs.Jobs.JobStatus
+  alias WorkhorseJobs.Jobs.JobTransition
   alias WorkhorseJobs.Repo
 
   # @dialyzer {:no_opaque, [create_scheduled_job: 2]}
@@ -71,7 +71,7 @@ defmodule WorkhorseJobs.Jobs do
   def claim_next_job do
     query =
       from(job in Job,
-        where: job.status == ^JobStatuses.queued(),
+        where: job.status == ^JobStatus.queued(),
         order_by: job.scheduled_at,
         limit: 1,
         lock: "FOR UPDATE SKIP LOCKED"
@@ -121,7 +121,7 @@ defmodule WorkhorseJobs.Jobs do
   """
   @spec queue_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def queue_job(%Job{} = job) do
-    if JobTransitions.can_transition?(job.status, :queued) do
+    if JobTransition.valid?(job.status, :queued) do
       job
       |> Job.queue_changeset()
       |> Repo.update()
@@ -135,7 +135,7 @@ defmodule WorkhorseJobs.Jobs do
   """
   @spec start_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def start_job(%Job{} = job) do
-    if JobTransitions.can_transition?(job.status, :started) do
+    if JobTransition.valid?(job.status, :started) do
       job
       |> Job.start_changeset()
       |> Repo.update()
@@ -150,7 +150,7 @@ defmodule WorkhorseJobs.Jobs do
   @spec complete_job(Job.t()) ::
           {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def complete_job(%Job{} = job) do
-    if JobTransitions.can_transition?(job.status, :completed) do
+    if JobTransition.valid?(job.status, :completed) do
       job
       |> Job.complete_changeset()
       |> Repo.update()
@@ -165,7 +165,7 @@ defmodule WorkhorseJobs.Jobs do
   @spec fail_job(Job.t()) ::
           {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def fail_job(%Job{} = job) do
-    if JobTransitions.can_transition?(job.status, :failed) do
+    if JobTransition.valid?(job.status, :failed) do
       job
       |> Job.fail_changeset()
       |> Repo.update()
@@ -179,7 +179,7 @@ defmodule WorkhorseJobs.Jobs do
   """
   @spec stop_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def stop_job(%Job{} = job) do
-    if JobTransitions.can_transition?(job.status, :stopped) do
+    if JobTransition.valid?(job.status, :stopped) do
       job
       |> Job.stop_changeset()
       |> Repo.update()
@@ -193,7 +193,7 @@ defmodule WorkhorseJobs.Jobs do
   """
   @spec cancel_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
   def cancel_job(%Job{} = job) do
-    if JobTransitions.can_transition?(job.status, :canceled) do
+    if JobTransition.valid?(job.status, :canceled) do
       job
       |> Job.cancel_changeset()
       |> Repo.update()

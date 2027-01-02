@@ -1,7 +1,6 @@
-defmodule WorkhorseJobs.Jobs.JobStatuses do
-  @moduledoc """
-  Jobs statuses.  
-  """
+defmodule WorkhorseJobs.Jobs.JobStatus do
+  @moduledoc false
+
   @type t ::
           :scheduled
           | :queued
@@ -21,18 +20,17 @@ defmodule WorkhorseJobs.Jobs.JobStatuses do
     :stopped
   ]
 
-  @spec all() :: [t()]
-  def all, do: @statuses
-
-  for status <- @statuses do
-    def unquote(status)(), do: unquote(status)
-  end
+  # for status <- @statuses do
+  #   def unquote(status)(), do: unquote(status)
+  # end
 
   @doc """
-  Validates if a `Job` status exists. 
+  Checks whether a `JobStatus` or list of status is valid.
   """
-  @spec valid?(term()) :: boolean()
-  def valid?(status), do: status in @statuses
+  @spec valid?(atom() | term()) :: boolean()
+  def valid?(status) when is_atom(status), do: status in @statuses
+
+  def valid?(_), do: false
 
   @doc """
   Casts a status string or a list of status strings into valid job status atoms.
@@ -51,23 +49,19 @@ defmodule WorkhorseJobs.Jobs.JobStatuses do
       []
 
   """
-  @spec cast_status(String.t()) :: [t()]
-  def cast_status(status) when is_binary(status), do: to_status(status)
-
-  @spec cast_status([String.t()]) :: [t()]
-  def cast_status(statuses) when is_list(statuses),
-    do: Enum.flat_map(statuses, &cast_status/1)
-
-  @spec cast_status(term()) :: [t()]
-  def cast_status(_), do: []
-
-  @spec to_status(String.t()) :: [t()]
-  def to_status(status) when is_binary(status) do
-    case Enum.find(all(), &(Atom.to_string(&1) == status)) do
+  @spec cast([String.t() | [String.t()] | term()]) :: [t()]
+  def cast(string_status) when is_binary(string_status) do
+    case Enum.find(@statuses, &(Atom.to_string(&1) == string_status)) do
       nil -> []
       valid_status -> [valid_status]
     end
   end
+
+  def cast(list_status) when is_list(list_status) do
+    Enum.flat_map(list_status, &cast/1)
+  end
+
+  def cast(_), do: []
 
   # @doc """
   # Returns a map of valid job statuses for dot-access.
