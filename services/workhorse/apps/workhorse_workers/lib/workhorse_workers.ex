@@ -54,7 +54,7 @@ defmodule WorkhorseWorkers do
   def recover do
     Logger.info("Recovering Jobs left in :started state")
 
-    Jobs.list_jobs_started()
+    Jobs.list_started_jobs()
     |> Enum.each(&recover_job/1)
   end
 

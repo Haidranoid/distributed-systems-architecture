@@ -1,7 +1,5 @@
 defmodule WorkhorseJobs.Jobs do
-  @moduledoc """
-  The Jobs context.
-  """
+  @moduledoc false
 
   import Ecto.Query, warn: false
 
@@ -26,11 +24,8 @@ defmodule WorkhorseJobs.Jobs do
     Repo.all(Job)
   end
 
-  @doc """
-  Returns the list of jobs due.
-  """
-  @spec list_jobs_due(DateTime.t()) :: [Job.t()]
-  def list_jobs_due(%DateTime{} = now) do
+  @spec list_due_jobs(DateTime.t()) :: [Job.t()]
+  def list_due_jobs(%DateTime{} = now) do
     query =
       from(job in Job,
         where: job.status == :scheduled,
@@ -41,11 +36,8 @@ defmodule WorkhorseJobs.Jobs do
     Repo.all(query)
   end
 
-  @doc """
-  Returns the list of jobs started.
-  """
-  @spec list_jobs_started() :: [Job.t()]
-  def list_jobs_started do
+  @spec list_started_jobs() :: [Job.t()]
+  def list_started_jobs do
     from(job in Job, where: job.status == :started)
     |> Repo.all()
   end
@@ -88,9 +80,6 @@ defmodule WorkhorseJobs.Jobs do
     end)
   end
 
-  @doc """
-  Creates a job.
-  """
   @spec create_job(map()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t()}
   def create_job(attrs) do
     %Job{}
@@ -98,29 +87,9 @@ defmodule WorkhorseJobs.Jobs do
     |> Repo.insert()
   end
 
-  # @doc """
-  # Creates and schedules a job atomically.
-  # """
-  # @spec create_scheduled_job(map(), map()) ::
-  #         {:ok, Job.t()} | {:error, Ecto.Changeset.t()}
-  # def create_scheduled_job(attrs, schedule_attrs) do
-  #   Multi.new()
-  #   |> Multi.insert(:job, Job.create_changeset(%Job{}, attrs))
-  #   |> Multi.update(:scheduled_job, fn %{job: job} ->
-  #     Job.schedule_changeset(job, schedule_attrs)
-  #   end)
-  #   |> Repo.transact()
-  #   |> case do
-  #     {:ok, %{scheduled_job: job}} -> {:ok, job}
-  #     {:error, _operation, changeset, _changes} -> {:error, changeset}
-  #   end
-  # end
-
-  @doc """
-  Queues a job.
-  """
-  @spec queue_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
-  def queue_job(%Job{} = job) do
+  @spec update_to_queued_job(Job.t()) ::
+          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  def update_to_queued_job(%Job{} = job) do
     if JobTransition.valid?(job.status, :queued) do
       job
       |> Job.queue_changeset()
@@ -130,11 +99,9 @@ defmodule WorkhorseJobs.Jobs do
     end
   end
 
-  @doc """
-  Starts a job.
-  """
-  @spec start_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
-  def start_job(%Job{} = job) do
+  @spec update_to_started_job(Job.t()) ::
+          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  def update_to_started_job(%Job{} = job) do
     if JobTransition.valid?(job.status, :started) do
       job
       |> Job.start_changeset()
@@ -144,12 +111,9 @@ defmodule WorkhorseJobs.Jobs do
     end
   end
 
-  @doc """
-  Completes a job.
-  """
-  @spec complete_job(Job.t()) ::
+  @spec update_to_completed_job(Job.t()) ::
           {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
-  def complete_job(%Job{} = job) do
+  def update_to_completed_job(%Job{} = job) do
     if JobTransition.valid?(job.status, :completed) do
       job
       |> Job.complete_changeset()
@@ -159,12 +123,9 @@ defmodule WorkhorseJobs.Jobs do
     end
   end
 
-  @doc """
-  Fails a job.
-  """
-  @spec fail_job(Job.t()) ::
+  @spec update_to_failed_job(Job.t()) ::
           {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
-  def fail_job(%Job{} = job) do
+  def update_to_failed_job(%Job{} = job) do
     if JobTransition.valid?(job.status, :failed) do
       job
       |> Job.fail_changeset()
@@ -174,11 +135,9 @@ defmodule WorkhorseJobs.Jobs do
     end
   end
 
-  @doc """
-  Stops a job.
-  """
-  @spec stop_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
-  def stop_job(%Job{} = job) do
+  @spec update_to_stopped_job(Job.t()) ::
+          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  def update_to_stopped_job(%Job{} = job) do
     if JobTransition.valid?(job.status, :stopped) do
       job
       |> Job.stop_changeset()
@@ -188,11 +147,9 @@ defmodule WorkhorseJobs.Jobs do
     end
   end
 
-  @doc """
-  Cancels a job.
-  """
-  @spec cancel_job(Job.t()) :: {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
-  def cancel_job(%Job{} = job) do
+  @spec update_to_canceled_job(Job.t()) ::
+          {:ok, Job.t()} | {:error, Ecto.Changeset.t() | :invalid_transition}
+  def update_to_canceled_job(%Job{} = job) do
     if JobTransition.valid?(job.status, :canceled) do
       job
       |> Job.cancel_changeset()
@@ -217,6 +174,24 @@ defmodule WorkhorseJobs.Jobs do
   def delete_job(%Job{} = job) do
     Repo.delete(job)
   end
+
+  # @doc """
+  # Creates and schedules a job atomically.
+  # """
+  # @spec create_scheduled_job(map(), map()) ::
+  #         {:ok, Job.t()} | {:error, Ecto.Changeset.t()}
+  # def create_scheduled_job(attrs, schedule_attrs) do
+  #   Multi.new()
+  #   |> Multi.insert(:job, Job.create_changeset(%Job{}, attrs))
+  #   |> Multi.update(:scheduled_job, fn %{job: job} ->
+  #     Job.schedule_changeset(job, schedule_attrs)
+  #   end)
+  #   |> Repo.transact()
+  #   |> case do
+  #     {:ok, %{scheduled_job: job}} -> {:ok, job}
+  #     {:error, _operation, changeset, _changes} -> {:error, changeset}
+  #   end
+  # end
 
   # @doc """
   # Returns an `%Ecto.Changeset{}` for tracking job changes.

@@ -1,7 +1,5 @@
 defmodule WorkhorseJobs.Utils.Ecto do
-  @moduledoc """
-  Ecto Utils.
-  """
+  @moduledoc false
 
   import Ecto.Changeset
 

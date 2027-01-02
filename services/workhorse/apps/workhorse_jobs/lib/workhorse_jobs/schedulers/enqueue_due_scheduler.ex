@@ -37,11 +37,11 @@ defmodule WorkhorseJobs.Schedulers.EnqueueDueJobs do
   end
 
   defp process_work do
-    Logger.info("Scheduler cycle executed: Jobs.list_jobs_due()")
+    Logger.info("Scheduler cycle executed: Jobs.list_due_jobs()")
 
     DateTime.utc_now()
     |> DateTime.truncate(:second)
-    |> Jobs.list_jobs_due()
+    |> Jobs.list_due_jobs()
     |> Enum.each(fn job ->
       case Jobs.queue_job(job) do
         {:ok, queued_job} ->
